@@ -1,2 +1,1489 @@
--- This file is protected by goofyscator V9 >> goofyscator.lua.cz <<
-return ({["HF"]=(function(Bjv,zpi)return zpi[5] or {};end),["Y"]=(function(Itu,snZ,foE)local q=snZ and snZ[1];if not q then return;end;Itu.fPDL=snZ[2] or {};Itu.UyD=Itu.UyD or (Itu.raqcO)(Itu);q[0x4768]=q[0x4768] or {};local qnw=0;if qnw ~= 0 then (Itu.MOyuu)(Itu,q[0x38FB],q[0xD42],qnw);end;local BeD,Esl,Xhx={},{},{};BeD.n=0;local Tlx=0;if foE then local KeU,rli,Ys_,ZnV=1,Itu.nlo,q[0x24DF] or 0,foE.n or #foE;for yjF=1,ZnV do local DwR=foE[yjF];Xhx[(rli)(Itu,yjF - 1)]=DwR;if yjF > Ys_ then BeD[KeU]=DwR;KeU=KeU + 1;end;end;BeD.n=KeU - 1;if ZnV > 0 then Tlx=ZnV - 1;end;end;local Sc9={[0x27F5]=Xhx,[0x79A0]=Esl,[0x2A8E]=q[0xD42],[0x5EF8]=(0x36EF6F - 0x7ECC0) + 1,[0x6ECB]=0x36EF6F,[0x12C4]=0x7ECC0,[0x5793]=Tlx,[0x50B7]=BeD,[0x7CCA]=Itu.wq,[0x10C1]=q[0x4768],[0x10E5]=q,[0x300C]={},[0x4794]=0};return (Itu.DN)(Itu,Sc9,q[0x38FB]);end),["RIihn"]=(function(dtW,khG,Rez)local Xg0,Hme,nbp=dtW.bj.table.concat,dtW.UyD or (dtW.raqcO)(dtW),dtW.nf;local Ltp=Rez[5];if type(Ltp) ~= "string" or Ltp == "" then return;end;local qfI=dtW.bj;local YlC,Dma,eg2,tyY,Lmo=dtW.BTDsS,(khG[0x6ECB] or 0x36EF6F) - (khG[0x12C4] or 0x7ECC0),qfI.string.byte,qfI.string.char,qfI.table.concat;local Ha4=(khG[0x5EF8] or 1) - Dma - 1;if Ha4 < 1 then return;end;local hbb,Mo0,GlY=qfI.math.floor,#Ltp,{};local Utv,Fmh=(((Ha4 + 381 + 29) * 175) + 0x23E1 + 0x3420 + (Mo0 * 17)) % 0x10000,(Ha4 * 41) + (Mo0 * 7);for xhJ=1,Mo0 do local Lhl,mld=hbb(Utv / 128),eg2(Ltp,xhJ);local ig6=(Utv + (xhJ * 53) + Fmh + Lhl) % 256;GlY[xhJ]=tyY(YlC.bxor(mld,ig6));Utv=(Utv + (mld * 31) + (xhJ * 17) + (Ha4 * 3) + Lhl) % 0x10000;end;if GlY[1] == nil then return;end;local V=nbp(dtW,Lmo(GlY),Ha4);if type(V) ~= "table" then return;end;Rez[2]=V[2];Rez[3]=V[3];Rez[9]=V[9];Rez[5]=V[5];Rez[7]=V[7];Rez[0x2588]=V[0x2588];if Rez[0x2588] then dtW.wv=Ha4;end;Rez[1]=nil;local Ccw=Rez[2];if Ccw == nil then return;end;local sl2=(((Ha4 + 0x610E) * 0x469) + 0x3F05) % 0x1FFFF;local nrk,srq=(((Ha4 + 0x425F) * 919) + 335) % 0xFFFF,YlC.bxor(Ccw,0x3F05) - sl2;local drz=srq - nrk;local Zia=(((YlC.bxor(drz,0x72F9) * 0x775) + 0x16D59) % 0x1FFFF);local atR=Hme[Zia];if atR then local goS=dtW.Ks;if goS then atR=goS(Rez,Ha4,Zia,atR) or atR;end;Rez[1]=atR;return (atR)(dtW,khG,Rez);end;end),["sne"]=(function(Gjb,Tph)return Tph;end),["c"]=(function(frO,wbE,dkt)local Ipl=frO.wk;local ll6,uaH,lka=frO.bj.string.byte,frO.FAh,frO.BTDsS;local uko,cki,mkn,fks=0,0,0,0;if type(uaH) == "string" then uko=ll6(uaH,1) or 0;cki=ll6(uaH,2) or 0;mkn=ll6(uaH,3) or 0;fks=ll6(uaH,4) or 0;end;local bbI,Spc=(mkn * 123 + fks * 131 + 0x2794) % 0x10000,(uko * 911 + cki * 257 + 0x32AA) % 0x10000;local Vf1=(Spc + bbI + 0x1CE7) % 0x10000;local qbH=(uko * 17 + cki * 29 + mkn * 43 + fks * 59 + 0x7502) % 0x10000;local jbR=(Vf1 * 95 + qbH) % 0x10000;local xbD=(Vf1 * 897 + jbR * 7 + Spc + 0x7325) % 0x10000;local xrM=xbD;Ipl(frO,wbE,(((dkt[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,xrM);end),["E"]=(function(_rW,Fpg,Wpk)local Xf7=_rW.BTDsS;local bun;local ef9;bun,Wpk=(_rW.G)(_rW,Fpg,Wpk);ef9,Wpk=(_rW.J)(_rW,Fpg,Wpk);if bun == nil then bun=Xf7.bxor(0x53F3,170);end;return {[0x6EEA]=Xf7.bxor(bun,170),[0x4E9C]=(ef9 or 104) - 104},Wpk;end),["ldtpI"]=(function(Von,XqS)local _nb=Von.uV;if type(_nb) ~= "string" or _nb == "" then return;end;Von.uV=nil;Von.bj=XqS or Von.bj or (_ENV or (getfenv and getfenv()) or _G);_nb=(Von.QMfH)(Von,_nb);local RR=Von.bj;local IgS,vpJ=((RR and RR.string) or string).sub,((RR and RR.string) or string).byte;if #_nb < 18 then return;end;local Uux=(RR and RR.bit32) or _G.bit32;if not Uux then return;end;local Cvr,Mvd,Zdn,Fvl,FkS,_mV=29,1,167,174,101,78;local function xoL()local yww,FuE=vpJ(_nb,Mvd + 1),vpJ(_nb,Mvd);if not FuE or not yww or FuE < 65 or FuE > 80 or yww < 80 or yww > 95 then return nil;end;Mvd=Mvd + 2;return ((FuE - 65) * 16) + (yww - 80);end;local wcP=xoL();if wcP == nil then return;end;local function Fsx(OmQ)local GuS,KuH,odd=(Fvl + (OmQ * Zdn)) % 256,0,1;for axp=1,4 do local Alz=xoL();if not Alz then return nil;end;local cqG=(FkS + GuS + (axp * Cvr) + (OmQ * Zdn)) % 256;local MgW=Uux.bxor(Alz,cqG);KuH=KuH + (MgW * odd);odd=odd * 256;GuS=(GuS + MgW + _mV + (axp * OmQ)) % 256;end;return KuH;end;local _s9,_iA=Fsx(1),Fsx(2);if not _s9 or not _iA then return;end;if wcP ~= Uux.bxor(222,(_s9 + _iA + Fvl) % 256) then return;end;local thE=Mvd;local Xak=thE + _s9;local pcB=Xak + _iA - 1;if pcB ~= #_nb then return;end;Von.zogir=IgS(_nb,thE,Xak - 1);Von.MSlX=IgS(_nb,Xak,pcB);end),["Kfnc"]=(function(xt4,Rh8,FeI)local Um4,cvH,ZkP=xt4.UyD or (xt4.raqcO)(xt4),xt4.nf,xt4.bj.table.concat;local QtA=FeI[5];if type(QtA) ~= "string" or QtA == "" then return;end;local yvU=xt4.bj;local vvM,Fm7,Wm8,ruG,ekV=yvU.string.char,yvU.table.concat,(Rh8[0x6ECB] or 0x36EF6F) - (Rh8[0x12C4] or 0x7ECC0),xt4.BTDsS,yvU.string.byte;local eaj=(Rh8[0x5EF8] or 1) - Wm8 - 1;if eaj < 1 then return;end;local uuJ,ohA,Pfe,sob={},#QtA,eaj * 23,(((eaj + 381 + 17) * 175) + 0x23E1 + 0x3420 + (eaj * 19)) % 0x10000;for BsA=1,ohA do local Nhn,dk1=ekV(QtA,ohA - BsA + 1),(sob + (BsA * 11) + Pfe + ((BsA % 5) * 31)) % 256;uuJ[BsA]=vvM(ruG.bxor(Nhn,dk1));sob=(sob + (Nhn * 19) + (BsA * 29) + eaj + ((Nhn % 7) * 43)) % 0x10000;end;if uuJ[1] == nil then return;end;local Q=cvH(xt4,Fm7(uuJ),eaj);if type(Q) ~= "table" then return;end;FeI[2]=Q[2];FeI[3]=Q[3];FeI[9]=Q[9];FeI[5]=Q[5];FeI[7]=Q[7];FeI[0x2588]=Q[0x2588];if FeI[0x2588] then xt4.wv=eaj;end;FeI[1]=nil;local _c2=FeI[2];if _c2 == nil then return;end;local vu4=(((eaj + 0x610E) * 0x469) + 0x3F05) % 0x1FFFF;local OdD,IdL=ruG.bxor(_c2,0x3F05) - vu4,(((eaj + 0x425F) * 919) + 335) % 0xFFFF;local NdU=OdD - IdL;local LiM=(((ruG.bxor(NdU,0x72F9) * 0x775) + 0x16D59) % 0x1FFFF);local htM=Um4[LiM];if htM then local IoP=xt4.Ks;if IoP then htM=IoP(FeI,eaj,LiM,htM) or htM;end;FeI[1]=htM;return (htM)(xt4,Rh8,FeI);end;end),["KaNe"]=(function(zjJ,wgp,DdW)local Yba=wgp[0x79A0];local Pbo=Yba and Yba[DdW];return Pbo and Pbo[1] or nil;end),["z"]=(function(_jX,UwL,Vbi)local ygv,izd,gq2,CiW=UwL[0x27F5],(((Vbi[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,Vbi[9],UwL[0x300C];local EzN=gq2[3];do local CwU,DnA=false,izd;ygv[DnA]=CwU;local Kbh=CiW and CiW[DnA];if Kbh then Kbh[1]=CwU;end;end;end),["UeACj"]=(function(EjZ,Rjh,Tj0)end),["ZMUcr"]=(function(WiV,ufg,dhR)local Ic7=WiV.bj;local YdQ,Qbr,PdJ,Hhh,Nqf,CyT,asU,Jbd,Tt8,Rhr,cfk,dna,UlH=1,Ic7.string.byte,1,{},Ic7.string.char,Ic7.setmetatable or setmetatable,WiV.BTDsS,Ic7.table.concat,#dhR,{},Ic7.rawset or rawset,true,#ufg;if Tt8 == 0 then return {};end;while PdJ <= UlH do local keu;keu,PdJ=(WiV.G)(WiV,ufg,PdJ);if keu == nil or keu < 0 or PdJ + keu - 1 > UlH then break;end;Rhr[YdQ]=PdJ;Hhh[YdQ]=keu;PdJ=PdJ + keu;YdQ=YdQ + 1;end;local PiG={};PiG[0]=YdQ - 1;local function lno(ViK,saA)local Gd0=WiV.UyD;if not Gd0 or type(ViK) ~= "table" or ViK[1] ~= nil then return;end;local Nc8=ViK[2];if Nc8 == nil then return;end;local Acn=(((saA + 0x610E) * 0x469) + 0x3F05) % 0x1FFFF;local Kd1,Qd2=asU.bxor(Nc8,0x3F05) - Acn,(((saA + 0x425F) * 919) + 335) % 0xFFFF;local Jd3=Kd1 - Qd2;local BiQ=(((asU.bxor(Jd3,0x72F9) * 0x775) + 0x16D59) % 0x1FFFF);local Ia1=Gd0[BiQ];if Ia1 then local NoV=WiV.Ks;if NoV then Ia1=NoV(ViK,saA,BiQ,Ia1) or Ia1;end;ViK[1]=Ia1;end;end;return CyT(PiG,{["__index"]=(function(vgg,m)local chU,mhC=Hhh[m],Rhr[m];if not mhC or not chU then return nil;end;local ClR,woT,MyA,Xd4,Ocs={},((m * 669) + 0x6728) % 256,m - 2 + (((m * 357) + 0x3C86) % Tt8),(((m + 54) % 4) * 2) + 17,mhC - 1;local hn0=(m * 29) + 0x7983 + woT;for FyO=1,chU do local tbm,uzy=((MyA + FyO) % Tt8) + 1,Qbr(ufg,Ocs + FyO);local czp,abf=Qbr(dhR,tbm),(((m + 0x24F1) * 0x56F) + FyO) % 3;local Ich;if abf == 0 then Ich=(hn0 + (FyO * Xd4) + ((FyO % 3) * woT)) % 256;elseif abf == 1 then Ich=(hn0 + (FyO * (Xd4 + 2)) + ((FyO % 5) * woT) + ((FyO * FyO + m) % 251)) % 256;else Ich=(hn0 + (FyO * (Xd4 + 4)) + asU.bxor((FyO * woT) % 256,(m + FyO) % 256)) % 256;end;ClR[FyO]=Nqf(asU.bxor(asU.bxor(uzy,Ich),czp));end;local Cra=(WiV.nf)(WiV,Jbd(ClR),m);lno(Cra,m);if dna then cfk(vgg,m,Cra);Rhr[m]=nil;Hhh[m]=nil;end;return Cra;end),["__metatable"]={}});end),["Zt"]=(function(Djr,mfq,YyN)local Dqv,SoB,Oj2,ffj=YyN[9],mfq[0x300C],(((YyN[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,mfq[0x27F5];local mzv=Dqv[3];do local wfx,uni=not ffj[Oj2],Oj2;ffj[uni]=wfx;local PyS=SoB and SoB[uni];if PyS then PyS[1]=wfx;end;end;end),["B"]=(function(VyH,iby,rtF,yfz)local MlD=iby[0x79A0];local CnN=MlD and MlD[rtF];if not CnN then CnN={nil,rtF,nil,false};if MlD then MlD[rtF]=CnN;end;end;CnN[1]=yfz;local rn1=CnN[3];if rn1 and CnN[4] then rn1[(VyH.nlo)(VyH,CnN[2])]=yfz;end;end),["umPnK"]=(function(Ljd,pf_,ByR)local Lqb,HoG,Ij3,vfE=ByR[9],pf_[0x300C],(((ByR[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,pf_[0x27F5];local fzb=Lqb[3];do local bfT,cnn=-vfE[Ij3],Ij3;vfE[cnn]=bfT;local GyD=HoG and HoG[cnn];if GyD then GyD[1]=bfT;end;end;end),["RAmgD"]=(function(zz,qq,Mro)local JgZ,lls,Na2,ghB=zz.DN,zz.wk,(zz.bj.table and zz.bj.table.unpack) or zz.bj.unpack,zz.qIOu;if not Na2 then Na2=(function(Fri,dn2,FlL)dn2=dn2 or 1;FlL=FlL or #Fri;if dn2 > FlL then return;end;return Fri[dn2],Na2(Fri,dn2 + 1,FlL);end);end;local v,Z,j,T=(((Mro[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,(((((Mro[9] or {})[3] or {})))[0x4E9C] or 0),(((((Mro[9] or {})[2] or {})))[0x4E9C] or 0),Mro[5];if type(T) ~= "number" then T=(zz.J)(zz,T or "",1) or -1;Mro[5]=T;end;local Wac=ghB(zz,qq,v);local RoK=zz.IZAT and zz.IZAT[Wac];if not RoK and Z >= 0 and Z <= 3 and j >= 0 and j <= 3 then local NN,DoQ=qq[0x27F5],qq[0x300C];local function KyL(mns,gfA)NN[mns]=gfA;local QyU=DoQ and DoQ[mns];if QyU then QyU[1]=gfA;end;end;if j == 0 then if Z == 0 then Wac();elseif Z == 1 then Wac(NN[v + 1]);elseif Z == 2 then Wac(NN[v + 1],NN[v + 2]);else Wac(NN[v + 1],NN[v + 2],NN[v + 3]);end;qq[0x5793]=v - 1;return;end;local JyC,XyM,ZyF;if Z == 0 then JyC,XyM,ZyF=Wac();elseif Z == 1 then JyC,XyM,ZyF=Wac(NN[v + 1]);elseif Z == 2 then JyC,XyM,ZyF=Wac(NN[v + 1],NN[v + 2]);else JyC,XyM,ZyF=Wac(NN[v + 1],NN[v + 2],NN[v + 3]);end;KyL(v,JyC);if j >= 2 then KyL(v + 1,XyM);end;if j >= 3 then KyL(v + 2,ZyF);end;qq[0x5793]=v + j - 1;return;end;local Wrn,O={},0;if Z < 0 then if T < 0 then T=0;end;for nxg=1,T do O=O + 1;Wrn[O]=ghB(zz,qq,v + nxg);end;local Rmt=qq[0x5793] or (v + T);for Zg1=v + T + 1,Rmt do O=O + 1;Wrn[O]=ghB(zz,qq,Zg1);end;else for sxk=1,Z do O=O + 1;Wrn[O]=ghB(zz,qq,v + sxk);end;end;local function ulh(...)local kfO=select("#",...);local bgk={["n"]=kfO};for Nj4=1,kfO do bgk[Nj4]=select(Nj4,...);end;return bgk;end;local etS;if RoK then local WlU,si9=RoK(Wrn,O);etS=ulh(JgZ(zz,WlU,si9));else etS=ulh(Wac(Na2(Wrn,1,O)));end;if j < 0 then for Sj5=1,etS.n do lls(zz,qq,v + Sj5 - 1,etS[Sj5]);end;qq[0x5793]=v + etS.n - 1;elseif j > 0 then for Hj6=1,j do lls(zz,qq,v + Hj6 - 1,etS[Hj6]);end;qq[0x5793]=v + j - 1;else qq[0x5793]=v - 1;end;end),["uSUCr"]=(function(Sa3,qhK,Yrs)local PwY,eyW,Prh=Sa3.Iu,Sa3.qIOu,Sa3.wk;Prh(Sa3,qhK,(((Yrs[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,PwY(Sa3,qhK,(((Yrs[9] or {})[3] or {}))));local __=Yrs[5];if type(__) ~= "number" then __=(Sa3.J)(Sa3,__ or "",1) or 0;Yrs[5]=__;end;Prh(Sa3,qhK,(((((Yrs[9] or {})[2] or {})))[0x4E9C] or 0),eyW(Sa3,qhK,__));end),["bGKG"]=(function(Ujl,jfN,ayP)local ggq,xfS,hxq,LoJ=ayP[9],jfN[0x27F5],(((ayP[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,jfN[0x300C];local rxj,dxx=ggq[2],ggq[3];do local zfH,fnh=xfS[(dxx[0x4E9C] or 0)] + (rxj[0x4E9C] or 0),hxq;xfS[fnh]=zfH;local oyV=LoJ and LoJ[fnh];if oyV then oyV[1]=zfH;end;end;end),["tn"]=(function(Cju,_fR,iyB)local UoX,Uqg,EfD,Rj7=_fR[0x300C],iyB[9],_fR[0x27F5],(((iyB[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD;local wzg=Uqg[3];do local TfL,wnr=#EfD[Rj7],Rj7;EfD[wnr]=TfL;local nyG=UoX and UoX[wnr];if nyG then nyG[1]=TfL;end;end;end),["BIbX"]=(function(xti,qec,PlM)if type(qec) == "table" and not xti.sNzQ then return;end;qec=(xti.sne)(xti,qec);qec=(xti.QMfH)(xti,qec);qec=(xti.Ai)(xti,qec);local Vrr=xti.qXRGe;xti.qXRGe=qec or true;local Umi=(xti.tKVbH)(xti,qec,PlM);xti.qXRGe=Vrr;return Umi;end),["pa"]=(function(Mjc,AfU,syK)local lxz,OfC,kgj,CoZ=(((syK[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,AfU[0x27F5],syK[9],AfU[0x300C];local ux_,cxE=kgj[3],kgj[2];do local IfM,ynd=OfC[(ux_[0x4E9C] or 0)] - (cxE[0x4E9C] or 0),lxz;OfC[ynd]=IfM;local hyQ=CoZ and CoZ[ynd];if hyQ then hyQ[1]=IfM;end;end;end),["fmDi"]=(function(jem,Ra5,VlF)local jhQ,sbv,Da6=jem.qIOu,jem.Z,(jem.bj.table and jem.bj.table.unpack) or jem.bj.unpack;if not Da6 then Da6=(function(Brd,ln3,BlW)ln3=ln3 or 1;BlW=BlW or #Brd;if ln3 > BlW then return;end;return Brd[ln3],Da6(Brd,ln3 + 1,BlW);end);end;local un4,Grl,A=(((VlF[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,(((((VlF[9] or {})[3] or {})))[0x4E9C] or 0),VlF[5];if type(A) ~= "number" then A=(jem.J)(jem,A or "",1) or -1;VlF[5]=A;end;local Kru,I,Cmn={},0,jhQ(jem,Ra5,un4);if Grl < 0 then if A < 0 then A=0;end;for mxT=1,A do I=I + 1;Kru[I]=jhQ(jem,Ra5,un4 + mxT);end;local Mms=Ra5[0x5793] or (un4 + A);for tg3=un4 + A + 1,Mms do I=I + 1;Kru[I]=jhQ(jem,Ra5,tg3);end;else for fxA=1,Grl do I=I + 1;Kru[I]=jhQ(jem,Ra5,un4 + fxA);end;end;local Ncr=jem.IZAT and jem.IZAT[Cmn];if Ncr then Ra5[0x372C]={Cmn,Kru,["n"]=I};return;end;local function VwP(...)local NfF=select("#",...);local qgx={["n"]=NfF};for Dj8=1,NfF do qgx[Dj8]=select(Dj8,...);end;return qgx;end;local clr=VwP(Cmn(Da6(Kru,1,I)));sbv(jem,Ra5,clr,clr.n);end),["IVsK"]=(function(KlP,QlV,Qrc)local rbg=KlP.qIOu;local Jrm,Dhd,Fo1,ryJ=(((((Qrc[9] or {})[2] or {})))[0x4E9C] or 0),(((((Qrc[9] or {})[3] or {})))[0x4E9C] or 0),Qrc[5],QlV[0x27F5][(((Qrc[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD];if type(Fo1) ~= "number" then Fo1=(KlP.G)(KlP,Fo1 or "",1) or 0;Qrc[5]=Fo1;end;if Fo1 ~= 0 then Jrm=QlV[0x5793] or (Dhd - 1);end;local La7=0;for ag4=Dhd,Jrm do La7=La7 + 1;ryJ[La7]=rbg(KlP,QlV,ag4);end;end),["v"]=(function(Fjm,SfW,dyX)local dbk,Wo2,wxO,Cqk=SfW[0x27F5],SfW[0x300C],(((dyX[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,dyX[9];local yzk=Cqk[3];do local HfY,pnl=nil,wxO;dbk[pnl]=HfY;local lyZ=Wo2 and Wo2[pnl];if lyZ then lyZ[1]=HfY;end;end;end),["LQycg"]=(function(uy0,JlB)if JlB == nil or JlB == "" then return "";end;local RfP=uy0.bj;local Scd,fhM,og5,lbq,cy1,XlG=RfP.string.char,uy0.qko,RfP.string.byte,RfP.math.floor,RfP.table.concat,91;local haO,obw,my2,jgz,YeS=0,0,{},0,-1;for ubj=1,#JlB do local Wmr=fhM[og5(JlB,ubj)];if Wmr ~= nil then if YeS < 0 then YeS=Wmr;else YeS=YeS + Wmr * XlG;if (YeS % 0x2000) > 88 then jgz=jgz + YeS * (2 ^ obw);obw=obw + 13;else jgz=jgz + YeS * (2 ^ obw);obw=obw + 14;end;while obw >= 8 do haO=haO + 1;my2[haO]=Scd(jgz % 256);jgz=lbq(jgz / 256);obw=obw - 8;end;YeS=-1;end;end;end;if YeS >= 0 then haO=haO + 1;my2[haO]=Scd((jgz + YeS * (2 ^ obw)) % 256);end;return cy1(my2);end),["uL"]=(function(ii,zhX,ZlK)local Yo3,Lj9,elQ,Mqq=zhX[0x300C],(((ZlK[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,zhX[0x27F5],ZlK[9];local yxI=Mqq[3];local yoA;do local uet=yxI;local tlJ,N=uet[0x6EEA] or 0x53F3,uet[0x4E9C] or 0;if tlJ == 0xA41 then yoA=elQ[N];elseif tlJ == 0x754 then yoA=N;elseif tlJ == 0x383D then local JeM=uet[0x6E03];if JeM == nil then ii.QN=ii.BTDsS.bxor(((N + 0x6D02) * 143 + (ii.wv or 0)) % 0x10000,0x9E10);ii.lqjc=((N + ((((ZlK[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD) + (ii.wv or 0)) % 4);JeM=zhX[0x2A8E][N];ii.QN=nil;if JeM == ii.UeuO then uet[0x6E03]=ii.UeuO;yoA=nil;else uet[0x6E03]=JeM == nil and ii.UeuO or JeM;yoA=JeM;end;elseif JeM == ii.UeuO then yoA=nil;else yoA=JeM;end;elseif tlJ == 0x1F46 then local XeF=uet[0x6E03];if XeF == nil then ii.QN=ii.BTDsS.bxor(((N + 0x6D02) * 143 + (ii.wv or 0)) % 0x10000,0x9E10);ii.lqjc=((N + ((((ZlK[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD) + (ii.wv or 0)) % 4);XeF=zhX[0x2A8E][N];ii.QN=nil;if XeF == ii.UeuO then uet[0x6E03]=ii.UeuO;yoA=nil;else uet[0x6E03]=XeF == nil and ii.UeuO or XeF;yoA=XeF;end;elseif XeF == ii.UeuO then yoA=nil;else yoA=XeF;end;else yoA=nil;end;end;local ng7=elQ[Lj9];do local DfV,vnu=ng7[yoA],Lj9;elQ[vnu]=DfV;local fy3=Yo3 and Yo3[vnu];if fy3 then fy3[1]=DfV;end;end;end),["n"]=(function(MnS,Hcl,alX)local Xrf=MnS.qXRGe;MnS.qXRGe=Hcl or true;local Ymd=(MnS.tKVbH)(MnS,Hcl,alX or 0);MnS.qXRGe=Xrf;return (MnS.Y)(MnS,Ymd);end),["pBA"]=(function(Wjf,wy4)return wy4[7] or {};end),["ASJA"]=(function(Yjw,yy5)return yy5[0x6EEA] or 0x53F3;end),["PRrY"]=(function(Pjy,LfB,py6)local Fqj,Po4,cbx,pxN=py6[9],LfB[0x300C],LfB[0x27F5],(((py6[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD;local pzq=Fqj[3];do local UfG,bnc=true,pxN;cbx[bnc]=UfG;local vy7=Po4 and Po4[bnc];if vy7 then vy7[1]=UfG;end;end;end),["Ai"]=(function(ltY,by8)local Wqx=ltY.bj;local De_,Rcu,Yqz=(ltY.LQycg)(ltY,by8),"zutt18h3O13LU1aO",Wqx.string.sub;local Vo5=#Rcu;if #De_ <= Vo5 or Yqz(De_,1,Vo5) ~= Rcu then return De_;end;local gy9=Vo5 + 1;local o3;local Ctb;o3,gy9=(ltY.jJMG)(ltY,De_,gy9);Ctb,gy9=(ltY.jJMG)(ltY,De_,gy9);if not o3 or not Ctb or Ctb == "" or gy9 ~= (#De_ + 1) then return De_;end;return (ltY.LQycg)(ltY,(ltY.nuqVj)(ltY,o3,Ctb));end),["DN"]=(function(i4,jj,Bo6)local utP,BwV,Pml,Vmu,CfK=(i4.bj.table and i4.bj.table.unpack) or i4.bj.unpack,i4.bj.error or error,i4.bj.xpcall or xpcall,i4.UyD,i4.BTDsS;if not utP then utP=(function(Zrw,cn5,olZ)cn5=cn5 or 1;olZ=olZ or #Zrw;if cn5 > olZ then return;end;return Zrw[cn5],utP(Zrw,cn5 + 1,olZ);end);end;local Mtg=i4.Gngy;local ZeW,xef=i4.wv,#Mtg + 1;local function Zd5(Pq_)return Pq_;end;local Dcc,eeY,Uhu,Lcm,GwB,Bmc=0x372C,0x5EF8,1,0x64A5,0x2588,2;Mtg[xef]=jj;local function mn6(d)if type(d) ~= "table" then return;end;d[0x27F5]=nil;d[0x79A0]=nil;d[0x2A8E]=nil;d[eeY]=nil;d[0x6ECB]=nil;d[0x12C4]=nil;d[0x5793]=nil;d[0x50B7]=nil;d[0x7CCA]=nil;d[0x10C1]=nil;d[0x10E5]=nil;d[0x64A5]=nil;d[0x372C]=nil;d[0x1E10]=nil;d[0x4794]=nil;end;local function poO(vv)local Ucf,Go7=vv[0x12C4],vv[0x6ECB];if Go7 == nil or Ucf == nil then Go7=0x36EF6F;Ucf=0x7ECC0;vv[0x6ECB]=Go7;vv[0x12C4]=Ucf;vv[eeY]=(vv[eeY] or 1) + (Go7 - Ucf) - 1;end;return Go7 - Ucf;end;local Chc=poO(jj);local function sg8(...)return {["n"]=select("#",...),...};end;local function KwG()while true do local fll=jj[eeY];local FF=fll - Chc;local p=Bo6[FF];if not p then return;end;jj[eeY]=fll + 1;if p[GwB] then i4.wv=FF;end;local SS=p[Uhu];if not SS then local il0=(((FF + 0x610E) * 0x469) + 0x3F05) % 0x1FFFF;local ery,trp=(((FF + 0x425F) * 919) + 335) % 0xFFFF,CfK.bxor(p[Bmc] or 0,0x3F05) - il0;local arv=trp - ery;local Ko8=(((CfK.bxor(arv,0x72F9) * 0x775) + 0x16D59) % 0x1FFFF);SS=Vmu[Ko8];if SS then local voI=i4.Ks;if voI then SS=voI(p,FF,Ko8,SS) or SS;end;p[Uhu]=SS;end;end;if not SS then return;end;SS(i4,jj,p);local Ftk=jj[Dcc];if Ftk then local whF=jj;jj[Dcc]=nil;local wlu=i4.IZAT and i4.IZAT[Ftk[1]];if wlu then jj,Bo6=wlu(Ftk[2] or {},Ftk.n or 0);Chc=poO(jj);Mtg[xef]=jj;mn6(whF);end;else local Ua8=jj[Lcm];if Ua8 then jj[Lcm]=nil;return utP(Ua8,1,Ua8.n or 0);end;end;end;end;local Vjp,orb=Pml((function()return sg8(KwG());end),Zd5);mn6(jj);Mtg[xef]=nil;i4.wv=ZeW;if not Vjp then BwV(orb,0);end;return utP(orb,1,orb.n or 0);end),["etxt"]=(function(ctV,gnm,Qo9)local Mcy=ctV.bj;local nl1,Gmm,QwK,Fcp,kpe=Mcy.string.byte,Mcy.tonumber,Mcy.setmetatable or setmetatable,Mcy.table.concat,Mcy.string.char;local knf,VqE=(ctV.jJMG)(ctV,gnm,1);local r;r,VqE=(ctV.jJMG)(ctV,gnm,VqE);local Yam,W,zew,isM,GiJ,s={},ctV.BTDsS,{},true,(ctV.xrqyM)(ctV,r or ""),ctV;local teP,aeV,oeB=0,0,0;local boN=s.Ks;if boN then teP,aeV,oeB=boN(nil);end;teP=W.bxor(teP or 0x7514,0x7514);aeV=((aeV or 0xFF03) - 0xFF03) % 0x10000;oeB=W.bxor(oeB or 0x5AEB,0x5AEB);local Ntc={};local function irg(P,dd)dd=dd or 0;if dd <= 0 then return 0;end;P=P or 0;local ieG,Wtq=Ntc[P],dd;if ieG == nil then ieG={};Ntc[P]=ieG;end;local Jie=ieG[dd];if Jie == nil then Jie={};ieG[dd]=Jie;end;local Wcv=Jie[Wtq];if Wcv ~= nil then return Wcv;end;local vxS=(((Wtq + 0x52F8 + teP) * 323 + (P * 65) + dd + 0x14D0 + aeV + oeB) % 0x10000);local bxH=((dd + 0x2BC3 + aeV) * 251 + P + teP + W.bxor(oeB,P % 0x10000)) % 0x10000;local qpt=(((vxS + bxH) % 0x10000) + Wtq * 17 + P * 13 + dd * 7 + 0x5479) % 0x10000;Jie[Wtq]=qpt;return qpt;end;local function yhW(hrj)local MfQ=#hrj;if MfQ == 0 then return "";end;local FfJ=nl1(hrj,MfQ);local ttH;if MfQ == 1 then ttH="";else local rrx={};for Uxe=1,MfQ - 1 do rrx[Uxe]=kpe((nl1(hrj,Uxe) + 149) % 256);end;ttH=Fcp(rrx);end;if FfJ == 11 then return Gmm(ttH);elseif FfJ == 4 then return ttH;elseif FfJ == 7 then return ttH == "true";elseif FfJ == 6 then return nil;end;return ttH;end;local function lr_(jpa,mtB,hg9)local Xit;local Ytj;local raI;local daN;local PeH;local FnH;local nsF;local ssW;local oo=jpa;Xit,oo=(s.G)(s,r,oo);Ytj,oo=(s.G)(s,r,oo);raI,oo=(s.G)(s,r,oo);daN,oo=(s.G)(s,r,oo);PeH,oo=(s.G)(s,r,oo);FnH,oo=(s.G)(s,r,oo);nsF,oo=(s.G)(s,r,oo);ssW,oo=(s.G)(s,r,oo);if Xit == nil or Ytj == nil or raI == nil or daN == nil or PeH == nil or FnH == nil or nsF == nil or ssW == nil then return nil;end;local hl3=raI + daN;if Ytj < 0 or hl3 <= 0 or PeH < 0 then return nil;end;local eio=#Qo9;if eio == 0 then return nil;end;local ee,mbz,tt,laS=(W.bxor(ssW or 0,0x4946) % 6) + 1,W.bxor(FnH or 0,0x25F3),W.bxor(nsF or 0,0x4517),W.bxor(Xit,0x6C94) % 6;local hsY,rl4,xpo,urE=Ytj,raI,daN,PeH;local EE,TT;if laS == 0 then EE,TT=oo + hsY,oo + hsY + rl4;elseif laS == 1 then EE,TT=oo,oo + rl4 + hsY + urE;elseif laS == 2 then EE,TT=oo + xpo + urE + hsY,oo;elseif laS == 3 then EE,TT=oo + urE,oo + urE + rl4 + hsY;elseif laS == 4 then EE,TT=oo,oo + rl4 + urE;else EE,TT=oo + xpo + hsY,oo;end;local Paf,WnR=mbz % 4 >= 2 and tt > 0,0;if Paf then WnR=irg(mtB,tt);end;local fb_=(hg9 or 0) % 4;local function Kmf(VeR,phY,QQ)QQ=QQ or 0;local Qmw=(WnR + (mtB * 31) + (VeR * 973) + 0x4517) % 256;if ee == 1 then return Qmw;elseif ee == 2 then return W.bxor(Qmw,(WnR + VeR * 503 + mtB * 13 + tt * 5 + 0x3BF2) % 256);elseif ee == 3 then return (Qmw + VeR * 29 + mtB * 11 + tt * 3 + 0x3BF2) % 256;elseif ee == 4 then local ed6=((phY - VeR + 1) * 503 + tt + 0x2C47) % 256;return W.bxor((WnR + ed6 + mtB * 19) % 256,(Qmw + VeR * 3) % 256);elseif ee == 5 then return (Qmw + ((VeR % 5) + 1) * 17 + tt * 7 + 0x3BF2) % 256;elseif ee == 6 then return W.bxor((Qmw + QQ + VeR * 13 + mtB * 9 + tt * 23) % 256,(WnR + QQ * 7 + VeR + 0x3BF2) % 256);end;return W.bxor((Qmw + VeR * 13 + mtB * 9 + tt * 23) % 256,(WnR + VeR + 0x3BF2) % 256);end;local function crT(Jmy,Ca9,mrA)if Ca9 <= 0 then return "";end;local xg_={};local pp;if Paf and ee == 6 then pp=(WnR + mtB * 403 + tt * 61 + 398) % 256;end;for BqT=1,Ca9 do local zgE,tii=nl1(r,Jmy + BqT - 1),mrA + BqT - 1;local _pn=((tii + (mtB * 465) + 0x5493) % eio) + 1;local gxR=nl1(Qo9,_pn);local rke=(((mtB + 0x5A27) * 193) + (tii * 725) + (laS * 19) + 0x1028) % 256;zgE=W.bxor(zgE,W.bxor(gxR,rke));if Paf then local Eps=Kmf(BqT,Ca9,pp);if pp ~= nil then pp=((pp * 61) + zgE + BqT * 403 + mtB + tt + 0xA2B9) % 256;end;if fb_ == 3 then zgE=W.bxor(Eps,zgE);else zgE=W.bxor(zgE,Eps);end;end;xg_[BqT]=kpe(zgE);end;return Fcp(xg_);end;local rsP=crT(EE,raI,1);if daN ~= 0 then local GqA=crT(TT,daN,raI + 1);rsP=(s.nuqVj)(s,rsP,GqA);end;return yhW(rsP);end;local function At9(fn7)local Moe=zew[fn7];if Moe ~= nil then return Moe[1],Moe[2];end;local Ycb;local dl5;local Apr;local Opd;local td7;local YnD;local ylc;local JwQ;local Stm=fn7;Ycb,Stm=(s.G)(s,r,Stm);dl5,Stm=(s.G)(s,r,Stm);Apr,Stm=(s.G)(s,r,Stm);Opd,Stm=(s.G)(s,r,Stm);td7,Stm=(s.G)(s,r,Stm);YnD,Stm=(s.G)(s,r,Stm);ylc,Stm=(s.G)(s,r,Stm);JwQ,Stm=(s.G)(s,r,Stm);if YnD == nil then zew[fn7]={0,0};return 0,0;end;local WfX,wrI=W.bxor(YnD,0x25F3),W.bxor(ylc or 0,0x4517);zew[fn7]={WfX,wrI};return WfX,wrI;end;local function caR(ain,yrN)local prS=GiJ[yrN or ain];if not prS then return;end;local ybT=At9(prS);if ybT % 2 == 1 then local plm=lr_(prS,ain,0);Yam[ain]=plm == nil and s.UeuO or plm;end;end;local HH=nil;if knf ~= "" then HH=(ctV.U)(ctV,knf or "",Qo9);for Pcg,vrH in pairs(HH) do caR(Pcg,vrH);end;else for Mhm in pairs(GiJ) do caR(Mhm,Mhm);end;end;local pbA=QwK({},{["__index"]=(function(vzj,Oae)local ad8=s.wv or 0;local dsV=W.bxor(((Oae + 0x6D02) * 143 + ad8) % 0x10000,0x9E10);if s.QN ~= dsV then s.lqjc=nil;return nil;end;s.QN=nil;local cea=W.bxor(Oae,0x1028) - 0x665B;local brR=Yam[cea];if brR ~= nil then s.lqjc=nil;if brR == s.UeuO then return nil;end;return brR;end;local ftG=HH and HH[cea] or cea;if not ftG then s.lqjc=nil;return nil;end;local grD=GiJ[ftG];if not grD then s.lqjc=nil;return nil;end;local vbO,Xmp=At9(grD);local wkh,Zmv=s.lqjc or 0,isM and (vbO % 4 < 2 or Xmp <= 0);s.lqjc=nil;local lsB=lr_(grD,cea,wkh);if Zmv then Yam[cea]=lsB == nil and s.UeuO or lsB;GiJ[ftG]=nil;if HH then HH[cea]=nil;end;end;return lsB;end),["__metatable"]={}});return pbA,nil;end),["vxcli"]=(function(usG,csK,Fhf,Vck)local Bcq,emb=(usG.s)(usG,csK);local msQ,fsJ=(usG.etxt)(usG,Bcq,Fhf);return {[0xD42]=msQ,[0x4768]=fsJ or {},[0x38FB]=(usG.ZMUcr)(usG,emb,Fhf),[0x529D]="",[0x7070]="",[0x24DF]=Vck or 0};end),["O"]=(function(Kjg,_hZ,Npu)if not _hZ[0x27F5][(((Npu[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD] then do local ul7=(((((Npu[9] or {})[3] or {})))[0x4E9C] or 0);local Gcj=(_hZ[0x6ECB] or 0x36EF6F) - (_hZ[0x12C4] or 0x7ECC0);_hZ[0x5EF8]=Gcj + ul7;end;end;end),["aA"]=(function(cl8,Hpm,Cxt,tmg)local amk=(cl8.BIbX)(cl8,Hpm,0);return (cl8.Y)(cl8,amk,tmg);end),["MPy"]=(function(Qjk,YfZ,Rpf)local KqO,gbN,kxD,ois=Rpf[9],YfZ[0x27F5],(((Rpf[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,YfZ[0x300C];local bzx=KqO[3];do local jny,Pf0=kxD,{};gbN[jny]=Pf0;local Dpw=ois and ois[jny];if Dpw then Dpw[1]=Pf0;end;end;end),["LcCE"]=(function(iih,Fot,wsX)local krL,kbS=iih.wk,iih.bj.tonumber;local ml9,qrU=Fot[0x27F5],(((wsX[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD;local Woa,Iat=(((((wsX[9] or {})[2] or {})))[0x4E9C] or 0),ml9[qrU];local Naa,bb=ml9[Woa],wsX[5];if type(bb) == "table" then bb=bb[0x4E9C] or (Woa + 1);wsX[5]=bb;elseif type(bb) ~= "number" then bb=(iih.J)(iih,bb or "",1) or (Woa + 1);wsX[5]=bb;end;local nir=ml9[bb];if type(Iat) ~= "number" or type(Naa) ~= "number" or type(nir) ~= "number" then local Yoo=iih.bj.tonumber or tonumber;if type(Iat) ~= "number" then local vlf=Yoo(Iat);if vlf == nil then error("invalid 'for' initial value (number expected, got " .. type(Iat) .. ")");end;Iat=vlf;krL(iih,Fot,qrU,Iat);end;if type(Naa) ~= "number" then local blw=Yoo(Naa);if blw == nil then error("invalid 'for' limit (number expected, got " .. type(Naa) .. ")");end;Naa=blw;krL(iih,Fot,Woa,Naa);end;if type(nir) ~= "number" then local gly=Yoo(nir);if gly == nil then error("invalid 'for' step (number expected, got " .. type(nir) .. ")");end;nir=gly;krL(iih,Fot,bb,nir);end;end;if (nir > 0 and Iat > Naa) or (nir < 0 and Iat < Naa) then do local fue=(((((wsX[9] or {})[3] or {})))[0x4E9C] or 0);local Kcx=(Fot[0x6ECB] or 0x36EF6F) - (Fot[0x12C4] or 0x7ECC0);Fot[0x5EF8]=Kcx + fue;end;end;end),["Q"]=(function(PnL,Eh0,jrC)local ykr,Lpy=PnL.qIOu,PnL.Z;local neK=jrC[5];if type(neK) ~= "number" then neK=(PnL.G)(PnL,neK or "",1) or 0;jrC[5]=neK;end;if neK == 0 then Lpy(PnL,Eh0,{},0);return;end;local omq,wn8=(((jrC[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,(((((jrC[9] or {})[3] or {})))[0x4E9C] or 0);if (((((jrC[9] or {})[2] or {})))[0x4E9C] or 0) ~= 0 then wn8=(Eh0[0x5793] or (omq - 1)) - omq + 1;if wn8 < 0 then wn8=0;end;end;local _gT={};for Mxa=1,wn8 do _gT[Mxa]=ykr(PnL,Eh0,omq + Mxa - 1);end;Lpy(PnL,Eh0,_gT,wn8);end),["wI" .. "IB"]=(function(wut,yn9,Upp)local qq4=0x4FDF;local Fxo;repeat if qq4 == 0x4FDF then yn9,Upp=(wut.FJuP)(wut,yn9,Upp);if yn9 == nil then error("runtime error",0);end;qq4=0x2C6D;elseif qq4 == 0x2C6D then Fxo=wut.rydm;qq4=0x124F;else return Fxo(wut,yn9,Upp);end;until false;end),["Ms"]=(function(Jjq,Bf2,Cpv)local qxL,sid,Gf3,EgA=(((Cpv[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,Bf2[0x300C],Bf2[0x27F5],Cpv[9];local jxU,xxC=EgA[2],EgA[3];do local Kf4,xnp=Gf3[(xxC[0x4E9C] or 0)] / (jxU[0x4E9C] or 0),qxL;Gf3[xnp]=Kf4;local Mpb=sid and sid[xnp];if Mpb then Mpb[1]=Kf4;end;end;end),["enTl"]=(function(Xjj,Qf5,yua,od9)local jq5,zrF,zbL=0,{},Qf5[0x27F5];for zxM=yua,od9 do jq5=jq5 + 1;zrF[jq5]=zbL[zxM];end;zrF.n=jq5;Qf5[0x64A5]=zrF;end),["ssP"]=(function(Zjx,puo,pkd)do local vui=(((((pkd[9] or {})[3] or {})))[0x4E9C] or 0);local Qcz=(puo[0x6ECB] or 0x36EF6F) - (puo[0x12C4] or 0x7ECC0);puo[0x5EF8]=Qcz + vui;end;end),["ryd" .. "m"]=(function(i,maD,Hex)local ile=bit32;Hex=Hex or (_ENV or (getfenv and getfenv()) or _G);local KiX=Hex.setmetatable or setmetatable;i.zogir=nil;i.bj=Hex;i.UeuO={};i.MRj={};i.UuGyD={};i.wq={};i.IZAT=KiX and KiX({},{["__mode"]="k"}) or {};i.Gngy={};i.wv=0;i.ukZWE={};local Ptx,n5=i.wq,true;if n5 then Ptx._G=Ptx;Ptx.limitedstack=true;if KiX then KiX(Ptx,{["__index"]=Hex,["__metatable"]={}});end;end;local Whw,Yhy=Hex.setfenv or setfenv,Hex.getfenv or getfenv;local function Sao(Jf6)if type(Jf6) ~= "number" then error("bad argument #1 to 'getfenv' (number expected)",3);end;local pse=i.Gngy;local Zf8=pse[#pse - Jf6 + 1];if not Zf8 then error("invalid stack level",3);end;return Zf8;end;local function Poi(Ypq)local klp=i.IZAT and i.IZAT[Ypq];if klp then return klp(i.ukZWE);end;return nil;end;if n5 then Ptx.getfenv=(function(wtK)if wtK == nil then wtK=1;end;local vst=type(wtK);if vst == "number" then if wtK == 0 then return i.wq;end;return Sao(wtK)[0x7CCA];elseif vst == "function" then local bsa=Poi(wtK);if bsa ~= nil then return bsa;end;if Yhy then return Yhy(wtK);end;end;error("invalid argument to getfenv",2);end);Ptx.setfenv=(function(hil,faL)faL=faL or i.wq;local gso=type(hil);if gso == "number" then if hil == 0 then i.wq=faL;return nil;end;local znv=Sao(hil);znv[0x7CCA]=faL;local ztn=znv[0x1E10];local qlv=ztn and i.IZAT and i.IZAT[ztn];if qlv then qlv(i.ukZWE,faL);end;return ztn;elseif gso == "function" then local jlb=i.IZAT and i.IZAT[hil];if jlb then jlb(i.ukZWE,faL);return hil;end;end;error("cannot change environment",2);end);end;local riu=Hex.loadstring or Hex.load;if n5 and riu then Ptx.loadstring=(function(Ppj,Jc_)local ErY,QqI=riu(Ppj,Jc_);if type(ErY) == "function" and Whw then Whw(ErY,i.wq);end;return ErY,QqI;end);Ptx.load=Ptx.loadstring;end;local dic,vkl,waU={},Hex.string.byte,"}@/0oh5OeEZad<f?\"TyN,C+wXgiM:9rns*BQb8c^.t;kIYG3K1uJ_>D~(HVWF%q&p|RP)=x2{z![7`SA#]v$m4LUjl6";for Wxi=1,#waU do dic[vkl(waU,Wxi)]=Wxi - 1;end;i.qko=dic;local ksi=ile or Hex["bit32"] or ((function()local function bku(xq6,zq7)local ejz,tj_=0,1;for gzz=1,32 do if xq6 % 2 == 1 and zq7 % 2 == 1 then ejz=ejz + tj_;end;xq6,zq7,tj_=(xq6 - xq6 % 2) / 2,(zq7 - zq7 % 2) / 2,tj_ * 2;end;return ejz;end;local function JqN(_q8,Eq9)local ajE,ojT=0,1;for kz_=1,32 do if _q8 % 2 == 1 or Eq9 % 2 == 1 then ajE=ajE + ojT;end;_q8,Eq9,ojT=(_q8 - _q8 % 2) / 2,(Eq9 - Eq9 % 2) / 2,ojT * 2;end;return ajE;end;local function gkc(Tje,Ajt)local ijA,njO=0,1;for qzE=1,32 do if Tje % 2 ~= Ajt % 2 then ijA=ijA + njO;end;Tje,Ajt,njO=(Tje - Tje % 2) / 2,(Ajt - Ajt % 2) / 2,njO * 2;end;return ijA;end;local function Vpx(_xF,Yxn)if Yxn >= 32 then return 0;end;return (_xF % 0x100000000) * (2 ^ Yxn) % 0x100000000;end;local function Bpz(ExW,Pxs)if Pxs >= 32 then return 0;end;return i.bj.math.floor((ExW % 0x100000000) / (2 ^ Pxs));end;local function kkm(TxY)return 0xFFFFFFFF - TxY % 0x100000000;end;return {["bxor"]=gkc,["band"]=bku,["bor"]=JqN,["bnot"]=kkm,["lshift"]=Vpx,["rshift"]=Bpz};end))();i.BTDsS=ksi;i.UyD=i.UyD or (i.raqcO)(i);i.raqcO=nil;i.sNzQ=maD;local qsn=i.Ks;if qsn then local imj,XwJ=type(maD) == "string" and #maD or 0,type(i.MSlX) == "string" and #i.MSlX or 0;qsn(true,(XwJ * 33 + imj * 17 + 0x3BBD) % 0x7FFFFFFF);end;if i.MSlX ~= nil and not i.d then i.d=(i.BIbX)(i,i.MSlX,0);end;local umO,ysZ=(Hex.table and Hex.table.unpack) or Hex.unpack or unpack,Hex.error or error;local function cmI(...)return {["n"]=select("#",...),...};end;local xlg,ps0=false,i.d;local function IrG(AxP,OxV,IxB,Akk)if xlg then error("",0);end;xlg=true;local nwi=i.Ks;if nwi then nwi(false,AxP,OxV,IxB,Akk);end;i.FAh=nil;end;local ow2={[0x6A3D]=(function()local NbP=i.FAh;i.FAh=nil;return NbP;end),[0x77E7]=(function(HxQ,RxJ,DxX,Ikj)IrG(HxQ,RxJ,DxX,Ikj);return cmI((i.aA)(i,maD,Hex));end),[0x7879]=(function(LxZ,Ux0,Cx1,Skz)IrG(LxZ,Ux0,Cx1,Skz);return cmI((i.xym)(i,maD,0));end)};local vs1=Hex.pcall or pcall;if type(vs1) ~= "function" then vs1=pcall;end;local ncH,XX=vs1((function()return (i.Y)(i,ps0,cmI(i,maD,Hex,false,ksi,ow2));end));i.FAh=nil;local Jol=i.Gngy;if Jol then for Wx4=1,#Jol do Jol[Wx4]=nil;end;end;i.sNzQ=nil;i.uV=nil;i.qXRGe=nil;i.wv=nil;i.FAh=nil;i.Ks=nil;i.AoLU=nil;i.n=nil;i.sne=nil;i.ldtpI=nil;if not ncH or type(XX) ~= "table" then ysZ("runtime error",0);end;if XX[1] ~= true then local ZZ=XX[2];if type(ZZ) ~= "string" or ZZ == "" then ZZ="runtime error";end;ysZ(ZZ,0);end;local Wr5=XX[2];if type(Wr5) ~= "table" then ysZ("runtime error",0);end;return umO(Wr5,1,Wr5.n or 0);end),["pfKp"]=(function(r8,Nh5,Nuv,Aeb,qs5,lw9)if qs5 ~= nil and lw9 ~= true then local lwd=r8.BTDsS;Aeb=lwd.bxor(Aeb or 0,0x3048);qs5=lwd.bxor(qs5 or 0,151);elseif qs5 == nil then qs5=0;end;local eom,Xxm=(r8.Iu)(r8,Nh5,(r8.ZSnlS)(r8,Nuv)),(r8.N)(r8,Nuv);local Oeg;if Aeb == 0x3D78 then Oeg=-eom;else local Das=(r8.Iu)(r8,Nh5,(r8.mGLY)(r8,Nuv));if qs5 % 2 == 1 then eom,Das=Das,eom;end;if Aeb == 0x64BB then Oeg=eom + Das;elseif Aeb == 0x2F08 then Oeg=eom - Das;elseif Aeb == 0x1FAB then Oeg=eom * Das;elseif Aeb == 0x521E then Oeg=eom / Das;elseif Aeb == 0x1ECA then Oeg=eom % Das;elseif Aeb == 0x581C then Oeg=eom ^ Das;else return;end;end;local Duq=Nuv[5];if type(Duq) == "table" then local Lah=Duq[3];if Lah == nil then Lah=(r8.nlo)(r8,Xxm);Duq[3]=Lah;end;Nh5[0x27F5][Lah]=Oeg;else (r8.wk)(r8,Nh5,Xxm,Oeg);end;end),["M"]=(function(QnW,Qda)if Qda == "" then return {};end;local fyo,Luj,Jdo,CgF=#Qda,QnW.BTDsS,1,{};while Jdo <= fyo do local Usk;local qaV;local ji_;Usk,Jdo=(QnW.G)(QnW,Qda,Jdo);qaV,Jdo=(QnW.G)(QnW,Qda,Jdo);ji_,Jdo=(QnW.G)(QnW,Qda,Jdo);if Usk == nil or qaV == nil or ji_ == nil then break;end;Usk=Luj.bxor(Usk,466);qaV=Luj.bxor(qaV,466);ji_=Luj.bxor(ji_,466);CgF[Usk - 1]={qaV - 1,ji_ - 1};end;return CgF;end),["e" .. "HMZ"]=(function(Hvo,Rvi,uqB)local Bx8=0x124F;repeat if Bx8 == 0x124F then return (Hvo.wIIB)(Hvo,Rvi,uqB);else return;end;until false;end),["k"]=(function(xmY,xiE,gg)if xiE == nil or xiE == "" then return xiE or "";end;local Dvn=xmY.bj;local Lvs,MkN,Uvh=Dvn.string.byte,Dvn.string.char,Dvn.table.concat;local PP,hlo,mwc=0,1,{};while hlo <= #xiE do local fwm=Lvs(xiE,hlo);if not fwm then break;end;hlo=hlo + 1;if fwm < 128 then local ooy=fwm + 1;if hlo + ooy - 1 > #xiE then return nil;end;for Gx9=0,ooy - 1 do PP=PP + 1;mwc[PP]=MkN(Lvs(xiE,hlo + Gx9));end;hlo=hlo + ooy;else local zmP=(fwm - 128) + 3;local Kav;Kav,hlo=(xmY.G)(xmY,xiE,hlo);if Kav == nil then return nil;end;local Xdi=Kav + 1;if Xdi <= 0 or Xdi > PP then return nil;end;local xs7=PP - Xdi + 1;for xzA=1,zmP do local wwf=mwc[xs7];if wwf == nil then return nil;end;PP=PP + 1;mwc[PP]=wwf;xs7=xs7 + 1;end;end;if gg and gg ~= 0 and PP > gg then return nil;end;end;if gg and gg ~= 0 and PP ~= gg then return nil;end;return Uvh(mwc);end),["Lb"]=(function(Cuz,Wvu,Mu_)local EmB=(Cuz.BIbX)(Cuz,Wvu,Mu_ or 0);return (Cuz.Y)(Cuz,EmB);end),["hW"]=(function(TmG,Csq,x,Rqp,WyI)local u,cc=Csq[0x300C],Csq[0x27F5];local Ttr=cc[x];if Rqp == 1 then if WyI == 1 then Ttr();return;elseif WyI == 2 then local ucM=Ttr();cc[x]=ucM;local Yvc=u and u[x];if Yvc then Yvc[1]=ucM;end;return;end;elseif Rqp == 2 then local Pvm=cc[x + 1];if WyI == 1 then Ttr(Pvm);return;elseif WyI == 2 then local ccF=Ttr(Pvm);cc[x]=ccF;local Vvf=u and u[x];if Vvf then Vvf[1]=ccF;end;return;end;elseif Rqp == 3 then local Bvw,Gvy=cc[x + 1],cc[x + 2];if WyI == 1 then Ttr(Bvw,Gvy);return;elseif WyI == 2 then local mcW=Ttr(Bvw,Gvy);cc[x]=mcW;local Kvp=u and u[x];if Kvp then Kvp[1]=mcW;end;return;end;elseif Rqp == 4 then local Qvv,Jvb,Xvg=cc[x + 1],cc[x + 2],cc[x + 3];if WyI == 1 then Ttr(Qvv,Jvb,Xvg);return;elseif WyI == 2 then local fcY=Ttr(Qvv,Jvb,Xvg);cc[x]=fcY;local Zvk=u and u[x];if Zvk then Zvk[1]=fcY;end;return;end;end;local kt1=(TmG.bj.table and TmG.bj.table.unpack) or TmG.bj.unpack;if not kt1 then kt1=(function(eds,Msj,WuT)Msj=Msj or 1;WuT=WuT or #eds;if Msj > WuT then return;end;return eds[Msj],kt1(eds,Msj + 1,WuT);end);end;local function Sn_(...)return {["n"]=select("#",...),...};end;local OO;if Rqp == 0 then OO=Csq[0x5793] - x;else OO=Rqp - 1;end;if OO < 0 then OO=0;end;local jaB;if OO == 0 then if WyI == 1 then Ttr();return;end;jaB=Sn_(Ttr());else local AmK={};for Zxf=1,OO do AmK[Zxf]=cc[x + Zxf];end;if WyI == 1 then Ttr(kt1(AmK,1,OO));return;end;jaB=Sn_(Ttr(kt1(AmK,1,OO)));end;local Qab=jaB.n or 0;if WyI == 0 then if Qab == 0 then cc[x]=nil;local evq=u and u[x];if evq then evq[1]=nil;end;Csq[0x5793]=x - 1;return;end;Csq[0x5793]=x + Qab - 1;for exw=1,Qab do local pwy,vwp=x + exw - 1,jaB[exw];cc[pwy]=vwp;local tvj=u and u[pwy];if tvj then tvj[1]=vwp;end;end;else for txy=1,WyI - 1 do local bwv,gwb=jaB[txy],x + txy - 1;cc[gwb]=bwv;local avx=u and u[gwb];if avx then avx[1]=bwv;end;end;end;end),["xYC"]=(function(tdh,UbJ,WkH)local CbX=tdh.wk;local YuA,xaG,YkR=tdh.bj.string.byte,tdh.FAh,tdh.BTDsS;local PkD,VkL,BkU,GkC=0,0,0,0;if type(xaG) == "string" then PkD=YuA(xaG,1) or 0;VkL=YuA(xaG,2) or 0;BkU=YuA(xaG,3) or 0;GkC=YuA(xaG,4) or 0;end;local ovz,MbZ=(PkD * 911 + VkL * 257 + 0x32AA) % 0x10000,(BkU * 123 + GkC * 131 + 0x2794) % 0x10000;local PuO=(ovz + MbZ + 0x1CE7) % 0x10000;local Fb0=(PkD * 17 + VkL * 29 + BkU * 43 + GkC * 59 + 0x7502) % 0x10000;local Wb1=(PuO * 95 + Fb0) % 0x10000;local Nji=(PuO * 897 + Wb1 * 7 + ovz + 0x7325) % 0x10000;local adr=PuO;CbX(tdh,UbJ,(((WkH[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,adr);end),["Iu"]=(function(kk,VuI,UeT)local Uar,BuN=UeT[0x4E9C] or 0,UeT[0x6EEA] or 0x53F3;if BuN == 0xA41 then return VuI[0x27F5][Uar];elseif BuN == 0x754 then return Uar;elseif BuN == 0x1F46 then local idl=UeT[0x6E03];if idl ~= nil then if idl == kk.UeuO then return nil;end;return idl;end;kk.QN=kk.BTDsS.bxor(((Uar + 0x6D02) * 143 + (kk.wv or 0)) % 0x10000,0x9E10);kk.lqjc=((Uar + (kk.wv or 0)) % 4);local iop=VuI[0x2A8E][Uar];kk.QN=nil;if iop == kk.UeuO then UeT[0x6E03]=kk.UeuO;return nil;end;UeT[0x6E03]=iop == nil and kk.UeuO or iop;return iop;elseif BuN == 0x383D then local ndu=UeT[0x6E03];if ndu ~= nil then if ndu == kk.UeuO then return nil;end;return ndu;end;kk.QN=kk.BTDsS.bxor(((Uar + 0x6D02) * 143 + (kk.wv or 0)) % 0x10000,0x9E10);kk.lqjc=((Uar + (kk.wv or 0)) % 4);local JnY=VuI[0x2A8E][Uar];kk.QN=nil;UeT[0x6E03]=JnY == nil and kk.UeuO or JnY;return JnY;end;return nil;end),["UQy"]=(function(qt2,Sh6,CeA)local KkM,wyi,ImJ=qt2.bj.table.concat,qt2.nf,qt2.UyD or (qt2.raqcO)(qt2);local GtE=CeA[5];if type(GtE) ~= "string" or GtE == "" then return;end;local kwg=qt2.bj;local QuR,NmX,iv_,QkF,SmZ=qt2.BTDsS,(Sh6[0x6ECB] or 0x36EF6F) - (Sh6[0x12C4] or 0x7ECC0),kwg.string.char,kwg.string.byte,kwg.table.concat;local Jag=(Sh6[0x5EF8] or 1) - NmX - 1;if Jag < 1 then return;end;local JuD,Zhz,Yb2,KtT,Hm0={},#GtE,kwg.math.floor,(((Jag + 381 + 41) * 175) + 0x23E1 + 0x3420 + (Jag * 11)) % 0x10000,Jag * 5;for Wsz=1,Zhz do local eh_,Ol_=Yb2(KtT / 512),QkF(GtE,Zhz - Wsz + 1);local JkW=(KtT + (Wsz * 43) + Hm0 + ((Wsz % 7) * 19) + eh_) % 256;JuD[Wsz]=iv_(QuR.bxor(Ol_,JkW));KtT=(KtT + (Ol_ * 13) + (Wsz * 31) + (Jag * 7) + eh_) % 0x10000;end;if JuD[1] == nil then return;end;local K=wyi(qt2,SmZ(JuD),Jag);if type(K) ~= "table" then return;end;CeA[2]=K[2];CeA[3]=K[3];CeA[9]=K[9];CeA[5]=K[5];CeA[7]=K[7];CeA[0x2588]=K[0x2588];if CeA[0x2588] then qt2.wv=Jag;end;CeA[1]=nil;local ycV=CeA[2];if ycV == nil then return;end;local XuL=(((Jag + 0x610E) * 0x469) + 0x3F05) % 0x1FFFF;local sdc,hdm=QuR.bxor(ycV,0x3F05) - XuL,(((Jag + 0x425F) * 919) + 335) % 0xFFFF;local rdf=sdc - hdm;local ziT=(((QuR.bxor(rdf,0x72F9) * 0x775) + 0x16D59) % 0x1FFFF);local itL=ImJ[ziT];if itL then local zoU=qt2.Ks;if zoU then itL=zoU(CeA,Jag,ziT,itL) or itL;end;CeA[1]=itL;return (itL)(qt2,Sh6,CeA);end;end),["RQAmh"]=(function(ZuU,euC)if euC == nil or euC == "" then return {[0x7D37]=0,[0x7F4E]=""};end;local yyn,mqK=(ZuU.J)(ZuU,euC,1);local IlE;IlE,mqK=(ZuU.jJMG)(ZuU,euC,mqK);return {[0x7D37]=(yyn or 80) - 80,[0x7F4E]=IlE or ""};end),["YwoO"]=(function(f,ei3,zs8)local nvE,FgY,Kze,tuM=ei3[0x300C],zs8[9],(((zs8[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,ei3[0x27F5];local Qzt,Jza=FgY[2],FgY[3];local _oC;do local fei=Jza;local R,auF=fei[0x4E9C] or 0,fei[0x6EEA] or 0x53F3;if auF == 0xA41 then _oC=tuM[R];elseif auF == 0x754 then _oC=R;elseif auF == 0x383D then local le0=fei[0x6E03];if le0 == nil then f.QN=f.BTDsS.bxor(((R + 0x6D02) * 143 + (f.wv or 0)) % 0x10000,0x9E10);f.lqjc=((R + ((((zs8[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD) + (f.wv or 0)) % 4);le0=ei3[0x2A8E][R];f.QN=nil;if le0 == f.UeuO then fei[0x6E03]=f.UeuO;_oC=nil;else fei[0x6E03]=le0 == nil and f.UeuO or le0;_oC=le0;end;elseif le0 == f.UeuO then _oC=nil;else _oC=le0;end;elseif auF == 0x1F46 then local ue1=fei[0x6E03];if ue1 == nil then f.QN=f.BTDsS.bxor(((R + 0x6D02) * 143 + (f.wv or 0)) % 0x10000,0x9E10);f.lqjc=((R + ((((zs8[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD) + (f.wv or 0)) % 4);ue1=ei3[0x2A8E][R];f.QN=nil;if ue1 == f.UeuO then fei[0x6E03]=f.UeuO;_oC=nil;else fei[0x6E03]=ue1 == nil and f.UeuO or ue1;_oC=ue1;end;elseif ue1 == f.UeuO then _oC=nil;else _oC=ue1;end;else _oC=nil;end;end;local e0;do local wen=Qzt;local D,ouW=wen[0x4E9C] or 0,wen[0x6EEA] or 0x53F3;if ouW == 0xA41 then e0=tuM[D];elseif ouW == 0x754 then e0=D;elseif ouW == 0x383D then local ce2=wen[0x6E03];if ce2 == nil then f.QN=f.BTDsS.bxor(((D + 0x6D02) * 143 + (f.wv or 0)) % 0x10000,0x9E10);f.lqjc=((D + ((((zs8[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD) + (f.wv or 0)) % 4);ce2=ei3[0x2A8E][D];f.QN=nil;if ce2 == f.UeuO then wen[0x6E03]=f.UeuO;e0=nil;else wen[0x6E03]=ce2 == nil and f.UeuO or ce2;e0=ce2;end;elseif ce2 == f.UeuO then e0=nil;else e0=ce2;end;elseif ouW == 0x1F46 then local me3=wen[0x6E03];if me3 == nil then f.QN=f.BTDsS.bxor(((D + 0x6D02) * 143 + (f.wv or 0)) % 0x10000,0x9E10);f.lqjc=((D + ((((zs8[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD) + (f.wv or 0)) % 4);me3=ei3[0x2A8E][D];f.QN=nil;if me3 == f.UeuO then wen[0x6E03]=f.UeuO;e0=nil;else wen[0x6E03]=me3 == nil and f.UeuO or me3;e0=me3;end;elseif me3 == f.UeuO then e0=nil;else e0=me3;end;else e0=nil;end;end;local svT=tuM[Kze];svT[_oC]=e0;end),["aDfz"]=(function(iuY,nuP,hvA)local Pb3=iuY.Iu;local rvO,qwk,jwq=Pb3(iuY,nuP,(((hvA[9] or {})[3] or {}))),nuP[0x27F5][(((hvA[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD],nuP[0x7CCA];if qwk == nil then if jwq == iuY.wq then jwq[rvO]=iuY.UeuO;else jwq[rvO]=nil;end;else jwq[rvO]=qwk;end;end),["kztR"]=(function(XnP,PsE,XkY)local Rm1,Dm2=XnP.UyD or (XnP.raqcO)(XnP),XnP.pBA;local WgP=Dm2(XnP,XkY);local ddw=#WgP;if ddw == 0 then return;end;local xwj,Neq,Lm3=XnP.BTDsS,PsE[0x5EF8] - 1,Rm1;local HnE,zwx,ujD=Neq,Neq + ddw,1;while ujD <= ddw do local Hh7=WgP[ujD];local zaK=Hh7[1];if zaK == nil then local ldy=xwj.bxor(Hh7[2] or 0,0x3F05) - 0x709D;local udp=(((xwj.bxor(ldy,0x72F9) * 0x775) + 0x16D59) % 0x1FFFF);zaK=Lm3[udp];if not zaK then return;end;Hh7[1]=zaK;end;PsE[0x5EF8]=HnE + 1;zaK(XnP,PsE,Hh7);if PsE[0x64A5] then return;end;local MeO=PsE[0x5EF8];if type(MeO) ~= "number" or MeO < Neq or MeO > zwx then return;end;if MeO == zwx then return;end;HnE=MeO;ujD=(MeO - Neq) + 1;end;end),["Z"]=(function(cjL,Vb4,dvI,_wz)local vcG={["n"]=_wz or 0};for oxv=1,_wz or 0 do vcG[oxv]=dvI[oxv];end;Vb4[0x64A5]=vcG;end),["SutJw"]=(function(jt3,nov,Ehe)local cdv,pys=jt3.wk,jt3.Iu;local lvN,YgV=pys(jt3,nov,(((Ehe[9] or {})[3] or {}))),nov[0x7CCA];local suV=YgV[lvN];if suV == jt3.UeuO then cdv(jt3,nov,(((Ehe[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,nil);elseif suV ~= nil then cdv(jt3,nov,(((Ehe[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,suV);elseif lvN == "limitedstack" then cdv(jt3,nov,(((Ehe[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,true);elseif YgV ~= jt3.wq then cdv(jt3,nov,(((Ehe[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,nil);else cdv(jt3,nov,(((Ehe[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,jt3.bj[lvN]);end;end),["aF"]=(function(uvS,VsT,Tht)local enB,tnG,Dh9,LL=(((Tht[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,(((((Tht[9] or {})[2] or {})))[0x4E9C] or 0),VsT[0x27F5],Tht[5];if type(LL) == "table" then LL=LL[0x4E9C] or (tnG + 1);Tht[5]=LL;elseif type(LL) ~= "number" then LL=(uvS.J)(uvS,LL or "",1) or (tnG + 1);Tht[5]=LL;end;local Cm5=Dh9[LL];local Cad=Dh9[enB] + Cm5;Dh9[enB]=Cad;local EiO=VsT[0x300C];local mvR=EiO and EiO[enB];if mvR then mvR[1]=Cad;end;local Ew_=Dh9[tnG];if (Cm5 > 0 and Cad <= Ew_) or (Cm5 < 0 and Cad >= Ew_) then do local huB=(((((Tht[9] or {})[3] or {})))[0x4E9C] or 0);local bcK=(VsT[0x6ECB] or 0x36EF6F) - (VsT[0x12C4] or 0x7ECC0);VsT[0x5EF8]=bcK + huB;end;end;end),["Niv"]=(function(mm,xx,mdb)local fdg,fvD,zt5=mm.qIOu,(mm.bj.next or next),mm.wk;local TiI,Bb5,wvL,JtO=(((mdb[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,(((((mdb[9] or {})[3] or {})))[0x4E9C] or 0),(((((mdb[9] or {})[2] or {})))[0x4E9C] or 0),mdb[5];local ff;local _aQ;if type(JtO) == "table" then ff=JtO[1];_aQ=JtO[2];else local Gb6=1;ff,Gb6=(mm.J)(mm,JtO or "",Gb6);_aQ,Gb6=(mm.J)(mm,JtO or "",Gb6);JtO={ff or (TiI + 2),_aQ or (TiI + 3)};mdb[5]=JtO;ff=JtO[1];_aQ=JtO[2];end;local gcQ,Sjn,lee,EoM=fdg(mm,xx,ff),xx[0x27F5],fdg(mm,xx,TiI),fdg(mm,xx,TiI + 1);local function Aha(...)local ixb=select("#",...);local TwE={["n"]=ixb};for AwT=1,ixb do TwE[AwT]=select(AwT,...);end;return TwE;end;local ti4;if EoM == nil and gcQ == nil and type(lee) ~= "function" then local Mm6,NlT,AiN=mm.bj.rawget or rawget,mm.bj.getmetatable or getmetatable,type(lee);local fqQ=NlT and NlT(lee);local pvC=fqQ and Mm6(fqQ,"__iter");if pvC ~= nil then local Dty,EaJ,Mal=pvC(lee);zt5(mm,xx,TiI,Dty);zt5(mm,xx,TiI + 1,EaJ);zt5(mm,xx,ff,Mal);ti4=Aha(Dty(EaJ,Mal));elseif AiN == "table" then zt5(mm,xx,TiI,fvD);zt5(mm,xx,TiI + 1,lee);ti4=Aha(fvD(lee,nil));else error("attempt to iterate over a " .. AiN .. " value");end;else ti4=Aha(lee(EoM,gcQ));end;for OwA=1,Bb5 do zt5(mm,xx,_aQ + OwA - 1,ti4[OwA]);end;if ti4[1] == nil then do local duK=wvL;local kcJ=(xx[0x6ECB] or 0x36EF6F) - (xx[0x12C4] or 0x7ECC0);xx[0x5EF8]=kcJ + duK;end;else zt5(mm,xx,ff,ti4[1]);end;end),["U"]=(function(Oho,Zaq,OiS)if Zaq == nil or Zaq == "" then return {};end;local wqJ=Oho.bj;local tkB,PgB,wdk,ahT,bvF,IwO,ydq=wqJ.string.byte,{},#OiS,(Oho.nuqVj)(Oho,Zaq,OiS),1,Oho.BTDsS,1;while bvF <= #ahT do local Sej;Sej,bvF=(Oho.G)(Oho,ahT,bvF);if Sej == nil then break;end;local vyh=tkB(OiS,((ydq - 1) % wdk) + 1);local dln=IwO.bxor((ydq * 259) + 0x77E0,vyh);PgB[ydq]=IwO.bxor(Sej,dln);ydq=ydq + 1;end;return PgB;end),["mGLY"]=(function(mjU,gvW)local VgG=gvW[9];return (type(VgG) == "table" and VgG[3]) or {};end),["teh"]=(function(pdj,Kb7,akG)local Ym9=pdj.wk;local okK,luQ,TaX=pdj.BTDsS,pdj.bj.string.byte,pdj.FAh;local ikQ,nkJ,skX,hkZ=0,0,0,0;if type(TaX) == "string" then ikQ=luQ(TaX,1) or 0;nkJ=luQ(TaX,2) or 0;skX=luQ(TaX,3) or 0;hkZ=luQ(TaX,4) or 0;end;local kvY,Qb8=(ikQ * 911 + nkJ * 257 + 0x32AA) % 0x10000,(skX * 123 + hkZ * 131 + 0x2794) % 0x10000;local NwI=(kvY + Qb8 + 0x1CE7) % 0x10000;local Jb9=(ikQ * 17 + nkJ * 29 + skX * 43 + hkZ * 59 + 0x7502) % 0x10000;local SwN=(NwI * 95 + Jb9) % 0x10000;local Hjs=(NwI * 897 + SwN * 7 + kvY + 0x7325) % 0x10000;local vdx=SwN;Ym9(pdj,Kb7,(((akG[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,vdx);end),["N"]=(function(fjC,qvP)return (((qvP[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD;end),["J"]=(function(jvV,rk0,xvB)local qcX;qcX,xvB=(jvV.G)(jvV,rk0,xvB);if qcX == nil then return 0,xvB;end;if qcX % 2 == 0 then return qcX / 2,xvB;end;return -((qcX + 1) / 2),xvB;end),["wk"]=(function(wjM,HwS,IiH,RwH)HwS[0x27F5][IiH]=RwH;local NiR=HwS[0x300C];local zvG=NiR and NiR[IiH];if zvG then zvG[1]=RwH;end;end),["XdxY"]=(function(w,ai5,Ihi)local cuX,Xzo,_vK,BgK=ai5[0x27F5],(((Ihi[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD,ai5[0x300C],Ihi[9];local Zzi,ezn=BgK[2],BgK[3];local ToF;do local yes=ezn;local L,muZ=yes[0x4E9C] or 0,yes[0x6EEA] or 0x53F3;if muZ == 0xA41 then ToF=cuX[L];elseif muZ == 0x754 then ToF=L;elseif muZ == 0x383D then local fe4=yes[0x6E03];if fe4 == nil then w.QN=w.BTDsS.bxor(((L + 0x6D02) * 143 + (w.wv or 0)) % 0x10000,0x9E10);w.lqjc=((L + ((((Ihi[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD) + (w.wv or 0)) % 4);fe4=ai5[0x2A8E][L];w.QN=nil;if fe4 == w.UeuO then yes[0x6E03]=w.UeuO;ToF=nil;else yes[0x6E03]=fe4 == nil and w.UeuO or fe4;ToF=fe4;end;elseif fe4 == w.UeuO then ToF=nil;else ToF=fe4;end;elseif muZ == 0x1F46 then local we5=yes[0x6E03];if we5 == nil then w.QN=w.BTDsS.bxor(((L + 0x6D02) * 143 + (w.wv or 0)) % 0x10000,0x9E10);w.lqjc=((L + ((((Ihi[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD) + (w.wv or 0)) % 4);we5=ai5[0x2A8E][L];w.QN=nil;if we5 == w.UeuO then yes[0x6E03]=w.UeuO;ToF=nil;else yes[0x6E03]=we5 == nil and w.UeuO or we5;ToF=we5;end;elseif we5 == w.UeuO then ToF=nil;else ToF=we5;end;else ToF=nil;end;end;local t1;do local peh=Zzi;local U,fu0=peh[0x4E9C] or 0,peh[0x6EEA] or 0x53F3;if fu0 == 0xA41 then t1=cuX[U];elseif fu0 == 0x754 then t1=U;elseif fu0 == 0x383D then local ye6=peh[0x6E03];if ye6 == nil then w.QN=w.BTDsS.bxor(((U + 0x6D02) * 143 + (w.wv or 0)) % 0x10000,0x9E10);w.lqjc=((U + ((((Ihi[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD) + (w.wv or 0)) % 4);ye6=ai5[0x2A8E][U];w.QN=nil;if ye6 == w.UeuO then peh[0x6E03]=w.UeuO;t1=nil;else peh[0x6E03]=ye6 == nil and w.UeuO or ye6;t1=ye6;end;elseif ye6 == w.UeuO then t1=nil;else t1=ye6;end;elseif fu0 == 0x1F46 then local pe7=peh[0x6E03];if pe7 == nil then w.QN=w.BTDsS.bxor(((U + 0x6D02) * 143 + (w.wv or 0)) % 0x10000,0x9E10);w.lqjc=((U + ((((Ihi[3] or 0x4F4B0) - 0x4F4B0) * 0x18DCC) % 0xFFFFD) + (w.wv or 0)) % 4);pe7=ai5[0x2A8E][U];w.QN=nil;if pe7 == w.UeuO then peh[0x6E03]=w.UeuO;t1=nil;else peh[0x6E03]=pe7 == nil and w.UeuO or pe7;t1=pe7;end;elseif pe7 == w.UeuO then t1=nil;else t1=pe7;end;else t1=nil;end;end;local lk2=cuX[Xzo];lk2[ToF]=t1;end),["xrqyM"]=(function(MM,hog)local SlA,Vft,VV,HlO={},1,1,#hog;while VV <= HlO do local Bfa=VV;local ihO;local XtI;local GsO;local KsI;local QeC;local bdz;local RlI;local DlN;SlA[Vft]=VV;ihO,VV=
+-- ADK HUB — Steal An Egg Integrated Script (Luau)
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Stats = game:GetService("Stats")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local VirtualUser = game:GetService("VirtualUser")
+local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StarterGui = game:GetService("StarterGui")
+
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+local DISCORD_INVITE = "https://discord.gg/783xPRJWuE"
+
+-- إزالة الواجهة القديمة إذا كانت موجودة
+if PlayerGui:FindFirstChild("ADKHubGUI") then
+	PlayerGui.ADKHubGUI:Destroy()
+end
+
+-- إزالة ESP القديم إذا كان موجوداً
+local function GetESPContainer()
+	local existing = PlayerGui:FindFirstChild("ADKHub_EggESP")
+	if existing then
+		return existing
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = "ADKHub_EggESP"
+	folder.Parent = PlayerGui
+	return folder
+end
+
+local ESPFolder = GetESPContainer()
+
+-- ======================== CONFIG & STATE ========================
+local Config = {
+	AutoSteal = false,
+	InstantSteal = false,
+	AutoReturn = false,
+	AntiGuard = false,
+	EggESP = false,
+	AutoHatch = false,
+	Fly = false,
+	WalkSpeed = 50,
+	FlySpeed = 80,
+	TweenSpeed = 140,
+	StealDelay = 1.2,
+}
+
+local RarityOrder = {
+	Common = 1, Uncommon = 2, Rare = 3, Epic = 4,
+	Legendary = 5, Mythic = 6, Secret = 7, Cosmic = 8,
+	Divine = 9, Eternal = 10
+}
+
+local StatsTracker = {
+	StatusText = "Idle",
+	EggsCollected = 0,
+}
+
+local connections = {}
+local Stealing = false
+local Flying = false
+local FlyBV, FlyBG
+
+-- ======================== CHARACTER & ANTI AFK ========================
+local function GetCharacter()
+	return LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+end
+
+local function GetRoot()
+	local char = LocalPlayer.Character
+	return char and char:FindFirstChild("HumanoidRootPart")
+end
+
+local function GetHumanoid()
+	local char = LocalPlayer.Character
+	return char and char:FindFirstChildOfClass("Humanoid")
+end
+
+LocalPlayer.Idled:Connect(function()
+	pcall(function()
+		VirtualUser:CaptureController()
+		VirtualUser:ClickButton2(Vector2.new())
+	end)
+end)
+
+-- ======================== TRANSLATIONS ========================
+local Translations = {
+	en = {
+		catMain = "MAIN",
+		catSystem = "SYSTEM",
+		tabHome = "Home",
+		tabSteal = "Steal",
+		tabSettings = "Settings",
+		searchPlaceholder = "👻 Search...",
+		statusTitle = "❓ Status",
+		statusPrefix = "Status: ",
+		statusIdle = "Idle",
+		statusStealing = "Stealing Egg",
+		statusReturning = "Returning to Base",
+		statusCash = "Cash: 16.84K | Rebirths: 0 | Next: 1.00M",
+		statusEggs = "Eggs collected: %d | Wanted on map: %d",
+		kaitunTitle = "⭐ Kaitun",
+		creditsTitle = "© ADK HUB Credits & Discord",
+		creditsOwner = "All rights reserved © ADK HUB",
+		discordLabel = "Discord: discord.gg/783xPRJWuE",
+		copyBtn = "📋 Copy Link",
+		copiedBtn = "✅ Copied!",
+		settingsTitle = "⚙️ Language Settings",
+		languageDesc = "Choose Hub Language:",
+		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
+		tAutoSteal = "Auto Steal",
+		tInstantSteal = "Instant Steal (TP)",
+		tAutoReturn = "Auto Return Base",
+		tAntiGuard = "Anti Guard (Low HP Return)",
+		tEggESP = "Egg ESP",
+		tAutoHatch = "Auto Hatch (Remote)",
+		tFly = "Fly (WASD + Space/Ctrl)",
+		btnStealNearest = "🥚 Steal Nearest Now",
+		btnStealBest = "👑 Steal Rarest Egg",
+		btnReturnBase = "🏠 Return Base",
+		notifyNoEgg = "No eggs found in workspace",
+		notifyStealing = "Stealing egg...",
+		notifyReturned = "Returned to base",
+	},
+	ar = {
+		catMain = "الرئيسية",
+		catSystem = "النظام",
+		tabHome = "الرئيسية",
+		tabSteal = "السرقة",
+		tabSettings = "الإعدادات",
+		searchPlaceholder = "👻 بحث...",
+		statusTitle = "❓ الحالة",
+		statusPrefix = "الحالة: ",
+		statusIdle = "خامل",
+		statusStealing = "جاري سرقة بيضة",
+		statusReturning = "العودة للقاعدة",
+		statusCash = "المال: 16.84K | إعادة البعث: 0 | التالي: 1.00M",
+		statusEggs = "البيض المجموع: %d | المطلوب بالخريطة: %d",
+		kaitunTitle = "⭐ كايتون",
+		creditsTitle = "© حقوق ADK HUB والديسكورد",
+		creditsOwner = "جميع الحقوق محفوظة © ADK HUB",
+		discordLabel = "الديسكورد: discord.gg/783xPRJWuE",
+		copyBtn = "📋 نسخ الرابط",
+		copiedBtn = "✅ تم النسخ!",
+		settingsTitle = "⚙️ إعدادات اللغة",
+		languageDesc = "اختر لغة الواجهة:",
+		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
+		tAutoSteal = "سرقة تلقائية",
+		tInstantSteal = "انتقال فوري للسرقة (TP)",
+		tAutoReturn = "عودة تلقائية للقاعدة",
+		tAntiGuard = "حماية تلقائية عند انخفاض الصحة",
+		tEggESP = "كشف البيض (Egg ESP)",
+		tAutoHatch = "تفقيس تلقائي (محاولة ريموت)",
+		tFly = "طيران (WASD + Space/Ctrl)",
+		btnStealNearest = "🥚 اسرق الأقرب الآن",
+		btnStealBest = "👑 اسرق الأندر الآن",
+		btnReturnBase = "🏠 العودة للقاعدة",
+		notifyNoEgg = "لم يتم العثور على بيض في الخريطة",
+		notifyStealing = "جاري محاولة سرقة البيضة...",
+		notifyReturned = "تمت العودة للقاعدة",
+	},
+	ru = {
+		catMain = "ГЛАВНОЕ",
+		catSystem = "СИСТЕМА",
+		tabHome = "Главная",
+		tabSteal = "Кража яиц",
+		tabSettings = "Настройки",
+		searchPlaceholder = "👻 Поиск...",
+		statusTitle = "❓ Статус",
+		statusPrefix = "Статус: ",
+		statusIdle = "Ожидание",
+		statusStealing = "Кража яйца",
+		statusReturning = "Возврат на базу",
+		statusCash = "Деньги: 16.84K | Перерождения: 0 | След.: 1.00M",
+		statusEggs = "Собрано яиц: %d | На карте: %d",
+		kaitunTitle = "⭐ Кайтун",
+		creditsTitle = "© Права ADK HUB и Discord",
+		creditsOwner = "Все права защищены © ADK HUB",
+		discordLabel = "Discord: discord.gg/783xPRJWuE",
+		copyBtn = "📋 Копировать",
+		copiedBtn = "✅ Скопировано!",
+		settingsTitle = "⚙️ Настройки языка",
+		languageDesc = "Выберите язык интерфейса:",
+		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
+		tAutoSteal = "Авто-кража",
+		tInstantSteal = "Мгновенный ТП к яйцу",
+		tAutoReturn = "Авто-возврат на базу",
+		tAntiGuard = "Анти-стража (при низком HP)",
+		tEggESP = "ESP яиц",
+		tAutoHatch = "Авто-вылупление",
+		tFly = "Полёт (WASD + Space/Ctrl)",
+		btnStealNearest = "🥚 Украсть ближайшее",
+		btnStealBest = "👑 Украсть редчайшее",
+		btnReturnBase = "🏠 На базу",
+		notifyNoEgg = "Яйца на карте не найдены",
+		notifyStealing = "Попытка украсть яйцо...",
+		notifyReturned = "Возврат на базу выполнен",
+	},
+	vi = {
+		catMain = "CHÍNH",
+		catSystem = "HỆ THỐNG",
+		tabHome = "Trang chủ",
+		tabSteal = "Trộm trứng",
+		tabSettings = "Cài đặt",
+		searchPlaceholder = "👻 Tìm kiếm...",
+		statusTitle = "❓ Trạng thái",
+		statusPrefix = "Trạng thái: ",
+		statusIdle = "Đang chờ",
+		statusStealing = "Đang trộm trứng",
+		statusReturning = "Đang về căn cứ",
+		statusCash = "Tiền: 16.84K | Tái sinh: 0 | Tiếp: 1.00M",
+		statusEggs = "Trứng đã thu thập: %d | Trên bản đồ: %d",
+		kaitunTitle = "⭐ Kaitun",
+		creditsTitle = "© Bản quyền ADK HUB & Discord",
+		creditsOwner = "Bản quyền thuộc về © ADK HUB",
+		discordLabel = "Discord: discord.gg/783xPRJWuE",
+		copyBtn = "📋 Sao chép",
+		copiedBtn = "✅ Đã sao chép!",
+		settingsTitle = "⚙️ Cài đặt ngôn ngữ",
+		languageDesc = "Chọn ngôn ngữ giao diện:",
+		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
+		tAutoSteal = "Tự động trộm",
+		tInstantSteal = "Dịch chuyển tức thì (TP)",
+		tAutoReturn = "Tự động về căn cứ",
+		tAntiGuard = "Chống nguy hiểm (HP thấp)",
+		tEggESP = "Hiện vị trí trứng (ESP)",
+		tAutoHatch = "Tự động ấp trứng",
+		tFly = "Bay (WASD + Space/Ctrl)",
+		btnStealNearest = "🥚 Trộm trứng gần nhất",
+		btnStealBest = "👑 Trộm trứng hiếm nhất",
+		btnReturnBase = "🏠 Về căn cứ",
+		notifyNoEgg = "Không tìm thấy trứng trên bản đồ",
+		notifyStealing = "Đang trộm trứng...",
+		notifyReturned = "Đã về căn cứ",
+	},
+}
+
+local CurrentLang = "en"
+local ActiveTabKey = "Home"
+
+local function Notify(title, text, duration)
+	pcall(function()
+		StarterGui:SetCore("SendNotification", {
+			Title = title or "ADK HUB",
+			Text = text or "",
+			Duration = duration or 3
+		})
+	end)
+end
+
+-- ======================== STEAL AN EGG CORE ========================
+local function IsEgg(obj)
+	if not obj then return false end
+	if not (obj:IsA("Model") or obj:IsA("BasePart")) then return false end
+	local name = string.lower(obj.Name)
+	if string.find(name, "egg") then return true end
+	if obj:GetAttribute("Rarity") or obj:GetAttribute("EggType") or obj:GetAttribute("EggId") then return true end
+	if obj:FindFirstChild("Egg") or obj:FindFirstChild("Handle") then return true end
+	local prompt = obj:FindFirstChildWhichIsA("ProximityPrompt", true)
+	if prompt and string.find(name, "nest") == nil then
+		if string.find(string.lower(prompt.ActionText or ""), "steal") or string.find(string.lower(prompt.ObjectText or ""), "egg") then
+			return true
+		end
+	end
+	return false
+end
+
+local function GetEggRarity(egg)
+	local rar = egg:GetAttribute("Rarity") or egg:GetAttribute("RarityName") or egg:GetAttribute("Tier")
+	if rar then return tostring(rar) end
+	local name = string.lower(egg.Name)
+	for r, _ in pairs(RarityOrder) do
+		if string.find(name, string.lower(r)) then return r end
+	end
+	return "Common"
+end
+
+local function GetPrimaryPart(obj)
+	if obj:IsA("BasePart") then return obj end
+	if obj:IsA("Model") then
+		return obj.PrimaryPart or obj:FindFirstChild("Handle") or obj:FindFirstChildWhichIsA("BasePart")
+	end
+	return nil
+end
+
+local function GetAllEggs()
+	local eggs = {}
+	local seen = {}
+	for _, obj in ipairs(Workspace:GetDescendants()) do
+		if IsEgg(obj) and not seen[obj] then
+			local primary = GetPrimaryPart(obj)
+			if primary and primary:IsDescendantOf(Workspace) then
+				seen[obj] = true
+				table.insert(eggs, {
+					Instance = obj,
+					Part = primary,
+					Rarity = GetEggRarity(obj),
+					Position = primary.Position
+				})
+			end
+		end
+	end
+	return eggs
+end
+
+local function GetNearestEgg()
+	local eggs = GetAllEggs()
+	local root = GetRoot()
+	if not root or #eggs == 0 then return nil end
+	table.sort(eggs, function(a, b)
+		return (a.Position - root.Position).Magnitude < (b.Position - root.Position).Magnitude
+	end)
+	return eggs[1]
+end
+
+local function GetBestEgg()
+	local eggs = GetAllEggs()
+	local root = GetRoot()
+	if not root or #eggs == 0 then return nil end
+	table.sort(eggs, function(a, b)
+		local ra = RarityOrder[a.Rarity] or 0
+		local rb = RarityOrder[b.Rarity] or 0
+		if ra ~= rb then return ra > rb end
+		return (a.Position - root.Position).Magnitude < (b.Position - root.Position).Magnitude
+	end)
+	return eggs[1]
+end
+
+local function SafeTween(part, targetCFrame, speed)
+	if not part or not targetCFrame then return end
+	local dist = (part.Position - targetCFrame.Position).Magnitude
+	local duration = math.clamp(dist / (speed or Config.TweenSpeed), 0.05, 10)
+	local tween = TweenService:Create(part, TweenInfo.new(duration, Enum.EasingStyle.Linear), {CFrame = targetCFrame})
+	tween:Play()
+	tween.Completed:Wait()
+end
+
+local function InstantTP(cframe)
+	local root = GetRoot()
+	if root then
+		root.CFrame = cframe
+	end
+end
+
+local function FindBasePart()
+	local folders = {"Plots", "Bases", "Homes", "PlayerPlots", "Tycoons"}
+	for _, fname in ipairs(folders) do
+		local folder = Workspace:FindFirstChild(fname)
+		if folder then
+			for _, p in ipairs(folder:GetChildren()) do
+				local owner = p:FindFirstChild("Owner") or p:FindFirstChild("Player") or p:FindFirstChild("OwnerName")
+				if owner then
+					local val = owner.Value
+					if val == LocalPlayer or val == LocalPlayer.Name or tostring(val) == LocalPlayer.Name then
+						return p:FindFirstChild("Spawn") or p:FindFirstChild("Center") or p:FindFirstChild("Base") or p:FindFirstChildWhichIsA("BasePart")
+					end
+				end
+				if string.find(string.lower(p.Name), string.lower(LocalPlayer.Name)) then
+					return p:FindFirstChild("Spawn") or p:FindFirstChildWhichIsA("BasePart")
+				end
+			end
+		end
+	end
+	for _, obj in ipairs(Workspace:GetDescendants()) do
+		if obj:GetAttribute("Owner") == LocalPlayer.UserId or obj:GetAttribute("OwnerName") == LocalPlayer.Name then
+			return obj:IsA("BasePart") and obj or obj:FindFirstChildWhichIsA("BasePart")
+		end
+	end
+	return nil
+end
+
+local RefreshStatusLabels
+
+local function SetStatusState(keyName)
+	StatsTracker.StatusText = keyName
+	if RefreshStatusLabels then
+		RefreshStatusLabels()
+	end
+end
+
+local function ReturnToBase()
+	local root = GetRoot()
+	if not root then return false end
+	SetStatusState("statusReturning")
+	local base = FindBasePart()
+	if base then
+		local cf = base:IsA("BasePart") and base.CFrame or base:GetPivot()
+		if Config.InstantSteal then
+			InstantTP(cf + Vector3.new(0, 4, 0))
+		else
+			SafeTween(root, cf + Vector3.new(0, 4, 0), Config.TweenSpeed)
+		end
+		SetStatusState("statusIdle")
+		return true
+	end
+	pcall(function()
+		for _, r in ipairs(ReplicatedStorage:GetDescendants()) do
+			if r:IsA("RemoteEvent") then
+				local n = string.lower(r.Name)
+				if string.find(n, "home") or string.find(n, "return") or string.find(n, "base") or string.find(n, "plot") then
+					r:FireServer()
+					return
+				end
+			end
+		end
+	end)
+	SetStatusState("statusIdle")
+	return false
+end
+
+local function TryPickup(eggData)
+	local root = GetRoot()
+	if not root or not eggData then return end
+
+	pcall(function()
+		local prompt = eggData.Instance:FindFirstChildWhichIsA("ProximityPrompt", true)
+		if prompt and fireproximityprompt then
+			fireproximityprompt(prompt)
+		elseif prompt then
+			prompt:InputHoldBegin()
+			task.wait(0.1)
+			prompt:InputHoldEnd()
+		end
+	end)
+
+	pcall(function()
+		if firetouchinterest then
+			firetouchinterest(root, eggData.Part, 0)
+			task.wait(0.05)
+			firetouchinterest(root, eggData.Part, 1)
+		end
+	end)
+
+	pcall(function()
+		local cd = eggData.Instance:FindFirstChildWhichIsA("ClickDetector", true)
+		if cd and fireclickdetector then
+			fireclickdetector(cd)
+		end
+	end)
+
+	pcall(function()
+		for _, remote in ipairs(ReplicatedStorage:GetDescendants()) do
+			if remote:IsA("RemoteEvent") then
+				local n = string.lower(remote.Name)
+				if string.find(n, "steal") or string.find(n, "pickup") or string.find(n, "collect")
+					or string.find(n, "grab") or string.find(n, "takeegg") or string.find(n, "claimegg") then
+					pcall(function() remote:FireServer(eggData.Instance) end)
+					pcall(function() remote:FireServer(eggData.Instance.Name) end)
+					pcall(function() remote:FireServer() end)
+				end
+			end
+		end
+	end)
+end
+
+local function StealEgg(eggData)
+	if Stealing or not eggData then return end
+	Stealing = true
+	SetStatusState("statusStealing")
+
+	local root = GetRoot()
+	if not root then
+		Stealing = false
+		SetStatusState("statusIdle")
+		return
+	end
+
+	local targetCF = CFrame.new(eggData.Position + Vector3.new(0, 3, 0))
+	if Config.InstantSteal then
+		InstantTP(targetCF)
+	else
+		SafeTween(root, targetCF, Config.TweenSpeed)
+	end
+
+	task.wait(0.2)
+	TryPickup(eggData)
+	StatsTracker.EggsCollected = StatsTracker.EggsCollected + 1
+	RefreshStatusLabels()
+	task.wait(0.25)
+
+	if Config.AutoReturn then
+		ReturnToBase()
+	else
+		SetStatusState("statusIdle")
+	end
+
+	Stealing = false
+end
+
+local function StartAutoSteal()
+	if connections.AutoSteal then return end
+	connections.AutoSteal = task.spawn(function()
+		while Config.AutoSteal do
+			if not Stealing then
+				local egg = GetBestEgg() or GetNearestEgg()
+				if egg then
+					StealEgg(egg)
+				end
+			end
+			task.wait(Config.StealDelay)
+		end
+		connections.AutoSteal = nil
+		SetStatusState("statusIdle")
+	end)
+end
+
+local function StopAutoSteal()
+	Config.AutoSteal = false
+	if not Stealing then
+		SetStatusState("statusIdle")
+	end
+end
+
+local function ClearESP()
+	for _, c in ipairs(ESPFolder:GetChildren()) do
+		c:Destroy()
+	end
+end
+
+local function CreateESP(eggData)
+	if not eggData or not eggData.Part then return end
+
+	local billboard = Instance.new("BillboardGui")
+	billboard.Name = "EggESP"
+	billboard.Adornee = eggData.Part
+	billboard.Size = UDim2.new(0, 130, 0, 36)
+	billboard.StudsOffset = Vector3.new(0, 2.5, 0)
+	billboard.AlwaysOnTop = true
+	billboard.Parent = ESPFolder
+
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.new(1, 0, 1, 0)
+	label.BackgroundTransparency = 1
+	label.Text = (eggData.Rarity or "?") .. " Egg"
+	label.TextColor3 = Color3.fromRGB(255, 220, 90)
+	label.TextStrokeTransparency = 0.25
+	label.Font = Enum.Font.FredokaOne
+	label.TextSize = 13
+	label.Parent = billboard
+
+	pcall(function()
+		local highlight = Instance.new("Highlight")
+		highlight.Adornee = eggData.Instance
+		highlight.FillColor = Color3.fromRGB(255, 130, 30)
+		highlight.OutlineColor = Color3.fromRGB(255, 240, 180)
+		highlight.FillTransparency = 0.5
+		highlight.OutlineTransparency = 0.15
+		highlight.Parent = ESPFolder
+	end)
+end
+
+local function UpdateESP()
+	ClearESP()
+	if not Config.EggESP then return end
+	local eggs = GetAllEggs()
+	for _, egg in ipairs(eggs) do
+		CreateESP(egg)
+	end
+end
+
+local function StartFly()
+	if Flying then return end
+	local root = GetRoot()
+	local hum = GetHumanoid()
+	if not root or not hum then return end
+	Flying = true
+	hum.PlatformStand = true
+
+	FlyBV = Instance.new("BodyVelocity")
+	FlyBV.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+	FlyBV.Velocity = Vector3.zero
+	FlyBV.Parent = root
+
+	FlyBG = Instance.new("BodyGyro")
+	FlyBG.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+	FlyBG.P = 9e4
+	FlyBG.Parent = root
+
+	connections.Fly = RunService.RenderStepped:Connect(function()
+		if not Flying then return end
+		root = GetRoot()
+		if not root or not root.Parent then return end
+		local cam = Workspace.CurrentCamera
+		if not cam then return end
+		local dir = Vector3.zero
+		if UserInputService:IsKeyDown(Enum.KeyCode.W) then dir = dir + cam.CFrame.LookVector end
+		if UserInputService:IsKeyDown(Enum.KeyCode.S) then dir = dir - cam.CFrame.LookVector end
+		if UserInputService:IsKeyDown(Enum.KeyCode.A) then dir = dir - cam.CFrame.RightVector end
+		if UserInputService:IsKeyDown(Enum.KeyCode.D) then dir = dir + cam.CFrame.RightVector end
+		if UserInputService:IsKeyDown(Enum.KeyCode.Space) then dir = dir + Vector3.new(0, 1, 0) end
+		if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then dir = dir - Vector3.new(0, 1, 0) end
+		FlyBV.Velocity = dir.Magnitude > 0 and dir.Unit * Config.FlySpeed or Vector3.zero
+		FlyBG.CFrame = cam.CFrame
+	end)
+end
+
+local function StopFly()
+	Flying = false
+	if connections.Fly then
+		connections.Fly:Disconnect()
+		connections.Fly = nil
+	end
+	if FlyBV then FlyBV:Destroy() FlyBV = nil end
+	if FlyBG then FlyBG:Destroy() FlyBG = nil end
+	local hum = GetHumanoid()
+	if hum then hum.PlatformStand = false end
+end
+
+local function TryAutoHatch()
+	if not Config.AutoHatch then return end
+	pcall(function()
+		for _, remote in ipairs(ReplicatedStorage:GetDescendants()) do
+			if remote:IsA("RemoteEvent") then
+				local n = string.lower(remote.Name)
+				if string.find(n, "hatch") or string.find(n, "placeegg") or string.find(n, "place")
+					or string.find(n, "openegg") or string.find(n, "grow") then
+					pcall(function() remote:FireServer() end)
+					pcall(function() remote:FireServer("All") end)
+				end
+			end
+		end
+	end)
+end
+
+-- ======================== ADK HUB UI ========================
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "ADKHubGUI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.ScreenInsets = Enum.ScreenInsets.None
+ScreenGui.Parent = PlayerGui
+
+local TargetSize = UDim2.new(0, 640, 0, 350)
+local MinimizedSize = UDim2.new(0, 640, 0, 45)
+local CenterPosition = UDim2.new(0.5, 0, 0.5, 0)
+local TopMinimizedPosition = UDim2.new(0.5, 0, 0.14, 0)
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 0, 0, 0)
+MainFrame.Position = CenterPosition
+MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+MainFrame.BackgroundColor3 = Color3.fromRGB(152, 180, 212)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = false
+MainFrame.Draggable = false
+MainFrame.ClipsDescendants = true
+MainFrame.Parent = ScreenGui
+
+local UIScale = Instance.new("UIScale")
+UIScale.Parent = MainFrame
+
+local function UpdateScale()
+	local viewport = Workspace.CurrentCamera and Workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+	local scaleX = (viewport.X * 0.86) / 640
+	local scaleY = (viewport.Y * 0.66) / 350
+	UIScale.Scale = math.clamp(math.min(scaleX, scaleY), 0.52, 1.1)
+end
+
+UpdateScale()
+if Workspace.CurrentCamera then
+	Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(UpdateScale)
+end
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 12)
+MainCorner.Parent = MainFrame
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Thickness = 2.5
+MainStroke.Color = Color3.fromRGB(45, 55, 75)
+MainStroke.Parent = MainFrame
+
+TweenService:Create(MainFrame, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+	Size = TargetSize,
+	Position = CenterPosition
+}):Play()
+
+-- الشريط العلوي (FPS / Ping / Time)
+local TopPill = Instance.new("Frame")
+TopPill.Size = UDim2.new(0, 270, 0, 24)
+TopPill.Position = UDim2.new(0.5, -135, 0, 8)
+TopPill.BackgroundColor3 = Color3.fromRGB(60, 70, 90)
+TopPill.BackgroundTransparency = 0.2
+TopPill.Parent = MainFrame
+
+Instance.new("UICorner", TopPill).CornerRadius = UDim.new(1, 0)
+
+local PillText = Instance.new("TextLabel")
+PillText.Size = UDim2.new(1, 0, 1, 0)
+PillText.BackgroundTransparency = 1
+PillText.TextColor3 = Color3.fromRGB(255, 255, 255)
+PillText.TextSize = 11
+PillText.Font = Enum.Font.FredokaOne
+PillText.Text = "🟡 ADK HUB   FPS 60   PING 40ms   TIME 00:00"
+PillText.Parent = TopPill
+
+-- الهيدر العلوي
+local TopHeader = Instance.new("Frame")
+TopHeader.Size = UDim2.new(1, 0, 0, 45)
+TopHeader.BackgroundTransparency = 1
+TopHeader.Parent = MainFrame
+
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Position = UDim2.new(0, 15, 0, 8)
+TitleLabel.Size = UDim2.new(0, 140, 0, 30)
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.Text = "ADK HUB"
+TitleLabel.TextColor3 = Color3.fromRGB(255, 130, 30)
+TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+TitleLabel.Font = Enum.Font.FredokaOne
+TitleLabel.TextSize = 22
+TitleLabel.Parent = TopHeader
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Position = UDim2.new(1, -38, 0, 8)
+CloseBtn.Size = UDim2.new(0, 28, 0, 28)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(220, 70, 60)
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.Font = Enum.Font.FredokaOne
+CloseBtn.TextSize = 16
+CloseBtn.Parent = TopHeader
+Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 8)
+
+local MinBtn = Instance.new("TextButton")
+MinBtn.Position = UDim2.new(1, -72, 0, 8)
+MinBtn.Size = UDim2.new(0, 28, 0, 28)
+MinBtn.BackgroundColor3 = Color3.fromRGB(240, 180, 50)
+MinBtn.Text = "—"
+MinBtn.TextColor3 = Color3.fromRGB(50, 50, 50)
+MinBtn.Font = Enum.Font.FredokaOne
+MinBtn.TextSize = 16
+MinBtn.Parent = TopHeader
+Instance.new("UICorner", MinBtn).CornerRadius = UDim.new(0, 8)
+
+-- الجسم الرئيسي
+local BodyFrame = Instance.new("Frame")
+BodyFrame.Position = UDim2.new(0, 8, 0, 45)
+BodyFrame.Size = UDim2.new(1, -16, 1, -53)
+BodyFrame.BackgroundTransparency = 1
+BodyFrame.Parent = MainFrame
+
+-- القائمة الجانبية
+local Sidebar = Instance.new("ScrollingFrame")
+Sidebar.Size = UDim2.new(0, 155, 1, 0)
+Sidebar.BackgroundColor3 = Color3.fromRGB(180, 95, 75)
+Sidebar.BorderSizePixel = 0
+Sidebar.ScrollBarThickness = 3
+Sidebar.CanvasSize = UDim2.new(0, 0, 0, 195)
+Sidebar.Parent = BodyFrame
+Instance.new("UICorner", Sidebar).CornerRadius = UDim.new(0, 10)
+
+local SideLayout = Instance.new("UIListLayout")
+SideLayout.SortOrder = Enum.SortOrder.LayoutOrder
+SideLayout.Padding = UDim.new(0, 4)
+SideLayout.Parent = Sidebar
+
+local SidePadding = Instance.new("UIPadding")
+SidePadding.PaddingTop = UDim.new(0, 10)
+SidePadding.PaddingLeft = UDim.new(0, 8)
+SidePadding.PaddingRight = UDim.new(0, 8)
+SidePadding.PaddingBottom = UDim.new(0, 8)
+SidePadding.Parent = Sidebar
+
+local function AddCategoryHeader(text, order)
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(1, 0, 0, 18)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = text
+	lbl.TextColor3 = Color3.fromRGB(240, 220, 200)
+	lbl.Font = Enum.Font.SourceSansBold
+	lbl.TextSize = 11
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.LayoutOrder = order
+	lbl.Parent = Sidebar
+	return lbl
+end
+
+local TabButtons = {}
+
+local function AddTabButton(tabKey, iconText, order)
+	local isActive = (tabKey == ActiveTabKey)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, 0, 0, 32)
+	btn.BackgroundColor3 = isActive and Color3.fromRGB(255, 250, 240) or Color3.fromRGB(195, 105, 85)
+	btn.Text = "  " .. iconText .. "  " .. tabKey
+	btn.TextColor3 = isActive and Color3.fromRGB(180, 50, 30) or Color3.fromRGB(255, 255, 255)
+	btn.Font = Enum.Font.FredokaOne
+	btn.TextSize = 13
+	btn.TextXAlignment = Enum.TextXAlignment.Left
+	btn.LayoutOrder = order
+	btn.Parent = Sidebar
+	Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 8)
+
+	btn.MouseEnter:Connect(function()
+		if ActiveTabKey ~= tabKey then
+			TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(215, 125, 105)}):Play()
+		end
+	end)
+	btn.MouseLeave:Connect(function()
+		if ActiveTabKey ~= tabKey then
+			TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(195, 105, 85)}):Play()
+		end
+	end)
+
+	TabButtons[tabKey] = {
+		Button = btn,
+		Icon = iconText,
+	}
+	return btn
+end
+
+local CatMain = AddCategoryHeader("MAIN", 1)
+local HomeBtn = AddTabButton("Home", "🍄", 2)
+local StealBtn = AddTabButton("Steal", "🥚", 3)
+
+local CatSystem = AddCategoryHeader("SYSTEM", 4)
+local SettingsBtn = AddTabButton("Settings", "⚙️", 5)
+
+-- لوحة المحتوى
+local ContentPanel = Instance.new("Frame")
+ContentPanel.Position = UDim2.new(0, 163, 0, 0)
+ContentPanel.Size = UDim2.new(1, -163, 1, 0)
+ContentPanel.BackgroundColor3 = Color3.fromRGB(232, 240, 248)
+ContentPanel.Parent = BodyFrame
+Instance.new("UICorner", ContentPanel).CornerRadius = UDim.new(0, 10)
+
+local ContentTitle = Instance.new("TextLabel")
+ContentTitle.Position = UDim2.new(0, 15, 0, 10)
+ContentTitle.Size = UDim2.new(0, 210, 0, 30)
+ContentTitle.BackgroundTransparency = 1
+ContentTitle.Text = "Home"
+ContentTitle.TextColor3 = Color3.fromRGB(40, 45, 55)
+ContentTitle.Font = Enum.Font.FredokaOne
+ContentTitle.TextSize = 24
+ContentTitle.TextXAlignment = Enum.TextXAlignment.Left
+ContentTitle.Parent = ContentPanel
+
+local SearchBox = Instance.new("TextBox")
+SearchBox.Position = UDim2.new(1, -155, 0, 10)
+SearchBox.Size = UDim2.new(0, 140, 0, 28)
+SearchBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+SearchBox.PlaceholderText = "👻 Search..."
+SearchBox.Text = ""
+SearchBox.TextColor3 = Color3.fromRGB(50, 50, 50)
+SearchBox.Font = Enum.Font.FredokaOne
+SearchBox.TextSize = 12
+SearchBox.Parent = ContentPanel
+Instance.new("UICorner", SearchBox).CornerRadius = UDim.new(0, 14)
+
+-- ======================== HOME PAGE ========================
+local HomePage = Instance.new("Frame")
+HomePage.Name = "HomePage"
+HomePage.Position = UDim2.new(0, 12, 0, 46)
+HomePage.Size = UDim2.new(1, -24, 1, -54)
+HomePage.BackgroundTransparency = 1
+HomePage.Parent = ContentPanel
+
+local StatusCard = Instance.new("Frame")
+StatusCard.Position = UDim2.new(0, 0, 0, 0)
+StatusCard.Size = UDim2.new(1, 0, 0, 104)
+StatusCard.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
+StatusCard.Parent = HomePage
+Instance.new("UICorner", StatusCard).CornerRadius = UDim.new(0, 8)
+
+local StatusStroke = Instance.new("UIStroke")
+StatusStroke.Thickness = 1.5
+StatusStroke.Color = Color3.fromRGB(180, 170, 160)
+StatusStroke.Parent = StatusCard
+
+local CardTitle = Instance.new("TextLabel")
+CardTitle.Position = UDim2.new(0, 12, 0, 4)
+CardTitle.Size = UDim2.new(1, -24, 0, 20)
+CardTitle.BackgroundTransparency = 1
+CardTitle.Text = "❓ Status"
+CardTitle.TextColor3 = Color3.fromRGB(50, 40, 30)
+CardTitle.Font = Enum.Font.FredokaOne
+CardTitle.TextSize = 14
+CardTitle.TextXAlignment = Enum.TextXAlignment.Left
+CardTitle.Parent = StatusCard
+
+local LineDivider = Instance.new("Frame")
+LineDivider.Position = UDim2.new(0, 0, 0, 26)
+LineDivider.Size = UDim2.new(1, 0, 0, 1)
+LineDivider.BackgroundColor3 = Color3.fromRGB(210, 200, 190)
+LineDivider.BorderSizePixel = 0
+LineDivider.Parent = StatusCard
+
+local StatusText1 = Instance.new("TextLabel")
+StatusText1.Position = UDim2.new(0, 12, 0, 30)
+StatusText1.Size = UDim2.new(1, -24, 0, 20)
+StatusText1.BackgroundTransparency = 1
+StatusText1.Text = "Status: Idle"
+StatusText1.TextColor3 = Color3.fromRGB(90, 80, 70)
+StatusText1.Font = Enum.Font.SourceSansBold
+StatusText1.TextSize = 13
+StatusText1.TextXAlignment = Enum.TextXAlignment.Left
+StatusText1.Parent = StatusCard
+
+local StatusText2 = Instance.new("TextLabel")
+StatusText2.Position = UDim2.new(0, 12, 0, 52)
+StatusText2.Size = UDim2.new(1, -24, 0, 20)
+StatusText2.BackgroundTransparency = 1
+StatusText2.Text = "Cash: 16.84K | Rebirths: 0 | Next: 1.00M"
+StatusText2.TextColor3 = Color3.fromRGB(90, 80, 70)
+StatusText2.Font = Enum.Font.SourceSansBold
+StatusText2.TextSize = 13
+StatusText2.TextXAlignment = Enum.TextXAlignment.Left
+StatusText2.Parent = StatusCard
+
+local StatusText3 = Instance.new("TextLabel")
+StatusText3.Position = UDim2.new(0, 12, 0, 74)
+StatusText3.Size = UDim2.new(1, -24, 0, 20)
+StatusText3.BackgroundTransparency = 1
+StatusText3.Text = "Eggs collected: 0 | Wanted on map: 0"
+StatusText3.TextColor3 = Color3.fromRGB(90, 80, 70)
+StatusText3.Font = Enum.Font.SourceSansBold
+StatusText3.TextSize = 13
+StatusText3.TextXAlignment = Enum.TextXAlignment.Left
+StatusText3.Parent = StatusCard
+
+-- Kaitun Quick Card (يفعل Auto Steal + Auto Return + Egg ESP)
+local KaitunCard = Instance.new("TextButton")
+KaitunCard.Position = UDim2.new(0, 0, 0, 110)
+KaitunCard.Size = UDim2.new(1, 0, 0, 32)
+KaitunCard.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
+KaitunCard.Text = ""
+KaitunCard.Parent = HomePage
+Instance.new("UICorner", KaitunCard).CornerRadius = UDim.new(0, 8)
+
+local KaitunStroke = Instance.new("UIStroke")
+KaitunStroke.Thickness = 1.5
+KaitunStroke.Color = Color3.fromRGB(180, 170, 160)
+KaitunStroke.Parent = KaitunCard
+
+local KaitunTitle = Instance.new("TextLabel")
+KaitunTitle.Position = UDim2.new(0, 12, 0, 0)
+KaitunTitle.Size = UDim2.new(1, -24, 1, 0)
+KaitunTitle.BackgroundTransparency = 1
+KaitunTitle.Text = "⭐ Kaitun"
+KaitunTitle.TextColor3 = Color3.fromRGB(50, 40, 30)
+KaitunTitle.Font = Enum.Font.FredokaOne
+KaitunTitle.TextSize = 14
+KaitunTitle.TextXAlignment = Enum.TextXAlignment.Left
+KaitunTitle.Parent = KaitunCard
+
+-- بطاقة حقوق ADK والديسكورد
+local CreditsCard = Instance.new("Frame")
+CreditsCard.Position = UDim2.new(0, 0, 0, 148)
+CreditsCard.Size = UDim2.new(1, 0, 0, 74)
+CreditsCard.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
+CreditsCard.Parent = HomePage
+Instance.new("UICorner", CreditsCard).CornerRadius = UDim.new(0, 8)
+
+local CreditsStroke = Instance.new("UIStroke")
+CreditsStroke.Thickness = 1.5
+CreditsStroke.Color = Color3.fromRGB(180, 170, 160)
+CreditsStroke.Parent = CreditsCard
+
+local CreditsTitle = Instance.new("TextLabel")
+CreditsTitle.Position = UDim2.new(0, 12, 0, 6)
+CreditsTitle.Size = UDim2.new(1, -24, 0, 20)
+CreditsTitle.BackgroundTransparency = 1
+CreditsTitle.Text = "© ADK HUB Credits & Discord"
+CreditsTitle.TextColor3 = Color3.fromRGB(50, 40, 30)
+CreditsTitle.Font = Enum.Font.FredokaOne
+CreditsTitle.TextSize = 14
+CreditsTitle.TextXAlignment = Enum.TextXAlignment.Left
+CreditsTitle.Parent = CreditsCard
+
+local CreditsOwner = Instance.new("TextLabel")
+CreditsOwner.Position = UDim2.new(0, 12, 0, 26)
+CreditsOwner.Size = UDim2.new(1, -24, 0, 18)
+CreditsOwner.BackgroundTransparency = 1
+CreditsOwner.Text = "All rights reserved © ADK HUB"
+CreditsOwner.TextColor3 = Color3.fromRGB(90, 80, 70)
+CreditsOwner.Font = Enum.Font.SourceSansBold
+CreditsOwner.TextSize = 13
+CreditsOwner.TextXAlignment = Enum.TextXAlignment.Left
+CreditsOwner.Parent = CreditsCard
+
+local DiscordLabel = Instance.new("TextLabel")
+DiscordLabel.Position = UDim2.new(0, 12, 0, 46)
+DiscordLabel.Size = UDim2.new(1, -135, 0, 20)
+DiscordLabel.BackgroundTransparency = 1
+DiscordLabel.Text = "Discord: discord.gg/783xPRJWuE"
+DiscordLabel.TextColor3 = Color3.fromRGB(88, 101, 242)
+DiscordLabel.Font = Enum.Font.SourceSansBold
+DiscordLabel.TextSize = 13
+DiscordLabel.TextXAlignment = Enum.TextXAlignment.Left
+DiscordLabel.Parent = CreditsCard
+
+local CopyDiscordBtn = Instance.new("TextButton")
+CopyDiscordBtn.Position = UDim2.new(1, -116, 0, 42)
+CopyDiscordBtn.Size = UDim2.new(0, 104, 0, 24)
+CopyDiscordBtn.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
+CopyDiscordBtn.Text = "📋 Copy Link"
+CopyDiscordBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CopyDiscordBtn.Font = Enum.Font.FredokaOne
+CopyDiscordBtn.TextSize = 12
+CopyDiscordBtn.Parent = CreditsCard
+Instance.new("UICorner", CopyDiscordBtn).CornerRadius = UDim.new(0, 6)
+
+local isCopiedState = false
+CopyDiscordBtn.MouseButton1Click:Connect(function()
+	if typeof(setclipboard) == "function" then
+		pcall(setclipboard, DISCORD_INVITE)
+	elseif typeof(toclipboard) == "function" then
+		pcall(toclipboard, DISCORD_INVITE)
+	end
+	isCopiedState = true
+	CopyDiscordBtn.Text = Translations[CurrentLang].copiedBtn
+	CopyDiscordBtn.BackgroundColor3 = Color3.fromRGB(60, 175, 110)
+	task.delay(2, function()
+		isCopiedState = false
+		if CopyDiscordBtn and CopyDiscordBtn.Parent then
+			CopyDiscordBtn.Text = Translations[CurrentLang].copyBtn
+			CopyDiscordBtn.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
+		end
+	end)
+end)
+
+-- ======================== STEAL PAGE ========================
+local StealPage = Instance.new("ScrollingFrame")
+StealPage.Name = "StealPage"
+StealPage.Position = UDim2.new(0, 12, 0, 46)
+StealPage.Size = UDim2.new(1, -24, 1, -54)
+StealPage.BackgroundTransparency = 1
+StealPage.ScrollBarThickness = 3
+StealPage.CanvasSize = UDim2.new(0, 0, 0, 340)
+StealPage.Visible = false
+StealPage.Parent = ContentPanel
+
+local StealListLayout = Instance.new("UIListLayout")
+StealListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+StealListLayout.Padding = UDim.new(0, 6)
+StealListLayout.Parent = StealPage
+
+local ToggleControls = {}
+
+local function CreateFeatureToggle(langKey, order, defaultVal, onToggle)
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -4, 0, 34)
+	row.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
+	row.LayoutOrder = order
+	row.Parent = StealPage
+	Instance.new("UICorner", row).CornerRadius = UDim.new(0, 8)
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness = 1.2
+	stroke.Color = Color3.fromRGB(180, 170, 160)
+	stroke.Parent = row
+
+	local label = Instance.new("TextLabel")
+	label.Position = UDim2.new(0, 12, 0, 0)
+	label.Size = UDim2.new(1, -64, 1, 0)
+	label.BackgroundTransparency = 1
+	label.Text = Translations[CurrentLang][langKey]
+	label.TextColor3 = Color3.fromRGB(50, 40, 30)
+	label.Font = Enum.Font.SourceSansBold
+	label.TextSize = 14
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.Parent = row
+
+	local track = Instance.new("Frame")
+	track.Size = UDim2.new(0, 40, 0, 20)
+	track.Position = UDim2.new(1, -50, 0.5, -10)
+	track.BackgroundColor3 = defaultVal and Color3.fromRGB(255, 130, 30) or Color3.fromRGB(185, 175, 165)
+	track.Parent = row
+	Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
+
+	local knob = Instance.new("Frame")
+	knob.Size = UDim2.new(0, 16, 0, 16)
+	knob.Position = defaultVal and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8)
+	knob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	knob.Parent = track
+	Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)
+
+	local state = defaultVal
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, 0, 1, 0)
+	btn.BackgroundTransparency = 1
+	btn.Text = ""
+	btn.Parent = row
+
+	local function SetVisual(val)
+		state = val
+		TweenService:Create(track, TweenInfo.new(0.18), {
+			BackgroundColor3 = state and Color3.fromRGB(255, 130, 30) or Color3.fromRGB(185, 175, 165)
+		}):Play()
+		TweenService:Create(knob, TweenInfo.new(0.18), {
+			Position = state and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8)
+		}):Play()
+	end
+
+	btn.MouseButton1Click:Connect(function()
+		SetVisual(not state)
+		onToggle(state)
+	end)
+
+	table.insert(ToggleControls, {
+		Frame = row,
+		Label = label,
+		LangKey = langKey,
+		SetVisual = SetVisual,
+	})
+
+	return SetVisual
+end
+
+local SetAutoStealUI = CreateFeatureToggle("tAutoSteal", 1, false, function(v)
+	Config.AutoSteal = v
+	if v then StartAutoSteal() else StopAutoSteal() end
+end)
+
+CreateFeatureToggle("tInstantSteal", 2, false, function(v)
+	Config.InstantSteal = v
+end)
+
+local SetAutoReturnUI = CreateFeatureToggle("tAutoReturn", 3, false, function(v)
+	Config.AutoReturn = v
+end)
+
+CreateFeatureToggle("tAntiGuard", 4, false, function(v)
+	Config.AntiGuard = v
+end)
+
+local SetEggESPUI = CreateFeatureToggle("tEggESP", 5, false, function(v)
+	Config.EggESP = v
+	if v then UpdateESP() else ClearESP() end
+end)
+
+CreateFeatureToggle("tAutoHatch", 6, false, function(v)
+	Config.AutoHatch = v
+end)
+
+CreateFeatureToggle("tFly", 7, false, function(v)
+	Config.Fly = v
+	if v then StartFly() else StopFly() end
+end)
+
+-- أزرار التنفيذ السريع
+local ActionsRow = Instance.new("Frame")
+ActionsRow.Size = UDim2.new(1, -4, 0, 34)
+ActionsRow.BackgroundTransparency = 1
+ActionsRow.LayoutOrder = 8
+ActionsRow.Parent = StealPage
+
+local function MakeActionButton(langKey, posX, sizeScale, bgColor, callback)
+	local b = Instance.new("TextButton")
+	b.Position = UDim2.new(posX, 0, 0, 0)
+	b.Size = UDim2.new(sizeScale, -4, 1, 0)
+	b.BackgroundColor3 = bgColor
+	b.Text = Translations[CurrentLang][langKey]
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.Font = Enum.Font.FredokaOne
+	b.TextSize = 11
+	b.Parent = ActionsRow
+	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+	b.MouseButton1Click:Connect(callback)
+	return b
+end
+
+local ActionNearestBtn = MakeActionButton("btnStealNearest", 0, 0.34, Color3.fromRGB(180, 95, 75), function()
+	local egg = GetNearestEgg()
+	if egg then
+		Notify("ADK HUB", Translations[CurrentLang].notifyStealing)
+		StealEgg(egg)
+	else
+		Notify("ADK HUB", Translations[CurrentLang].notifyNoEgg)
+	end
+end)
+
+local ActionBestBtn = MakeActionButton("btnStealBest", 0.34, 0.34, Color3.fromRGB(255, 130, 30), function()
+	local egg = GetBestEgg()
+	if egg then
+		Notify("ADK HUB", Translations[CurrentLang].notifyStealing)
+		StealEgg(egg)
+	else
+		Notify("ADK HUB", Translations[CurrentLang].notifyNoEgg)
+	end
+end)
+
+local ActionReturnBtn = MakeActionButton("btnReturnBase", 0.68, 0.32, Color3.fromRGB(60, 140, 190), function()
+	ReturnToBase()
+	Notify("ADK HUB", Translations[CurrentLang].notifyReturned)
+end)
+
+-- تفعيل Kaitun من بطاقة الرئيسية
+local kaitunActive = false
+KaitunCard.MouseButton1Click:Connect(function()
+	kaitunActive = not kaitunActive
+	Config.AutoSteal = kaitunActive
+	Config.AutoReturn = kaitunActive
+	Config.EggESP = kaitunActive
+	SetAutoStealUI(kaitunActive)
+	SetAutoReturnUI(kaitunActive)
+	SetEggESPUI(kaitunActive)
+	if kaitunActive then
+		StartAutoSteal()
+		UpdateESP()
+	else
+		StopAutoSteal()
+		ClearESP()
+	end
+end)
+
+-- ======================== SETTINGS PAGE ========================
+local SettingsPage = Instance.new("Frame")
+SettingsPage.Name = "SettingsPage"
+SettingsPage.Position = UDim2.new(0, 12, 0, 46)
+SettingsPage.Size = UDim2.new(1, -24, 1, -54)
+SettingsPage.BackgroundTransparency = 1
+SettingsPage.Visible = false
+SettingsPage.Parent = ContentPanel
+
+local LangCard = Instance.new("Frame")
+LangCard.Position = UDim2.new(0, 0, 0, 0)
+LangCard.Size = UDim2.new(1, 0, 0, 165)
+LangCard.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
+LangCard.Parent = SettingsPage
+Instance.new("UICorner", LangCard).CornerRadius = UDim.new(0, 8)
+
+local LangStroke = Instance.new("UIStroke")
+LangStroke.Thickness = 1.5
+LangStroke.Color = Color3.fromRGB(180, 170, 160)
+LangStroke.Parent = LangCard
+
+local LangCardTitle = Instance.new("TextLabel")
+LangCardTitle.Position = UDim2.new(0, 12, 0, 6)
+LangCardTitle.Size = UDim2.new(1, -24, 0, 22)
+LangCardTitle.BackgroundTransparency = 1
+LangCardTitle.Text = "⚙️ Language Settings"
+LangCardTitle.TextColor3 = Color3.fromRGB(50, 40, 30)
+LangCardTitle.Font = Enum.Font.FredokaOne
+LangCardTitle.TextSize = 14
+LangCardTitle.TextXAlignment = Enum.TextXAlignment.Left
+LangCardTitle.Parent = LangCard
+
+local LangDescLabel = Instance.new("TextLabel")
+LangDescLabel.Position = UDim2.new(0, 12, 0, 32)
+LangDescLabel.Size = UDim2.new(1, -24, 0, 20)
+LangDescLabel.BackgroundTransparency = 1
+LangDescLabel.Text = "Choose Hub Language:"
+LangDescLabel.TextColor3 = Color3.fromRGB(90, 80, 70)
+LangDescLabel.Font = Enum.Font.SourceSansBold
+LangDescLabel.TextSize = 13
+LangDescLabel.TextXAlignment = Enum.TextXAlignment.Left
+LangDescLabel.Parent = LangCard
+
+local LangButtonsContainer = Instance.new("Frame")
+LangButtonsContainer.Position = UDim2.new(0, 12, 0, 58)
+LangButtonsContainer.Size = UDim2.new(1, -24, 0, 92)
+LangButtonsContainer.BackgroundTransparency = 1
+LangButtonsContainer.Parent = LangCard
+
+local LangGrid = Instance.new("UIGridLayout")
+LangGrid.CellSize = UDim2.new(0.48, 0, 0, 38)
+LangGrid.CellPadding = UDim2.new(0.04, 0, 0, 10)
+LangGrid.SortOrder = Enum.SortOrder.LayoutOrder
+LangGrid.Parent = LangButtonsContainer
+
+local LanguageOptions = {
+	{code = "en", label = "🇬🇧 English", order = 1},
+	{code = "ar", label = "🇸🇦 العربية", order = 2},
+	{code = "ru", label = "🇷🇺 Русский", order = 3},
+	{code = "vi", label = "🇻🇳 Tiếng Việt", order = 4},
+}
+
+local LangChoiceButtons = {}
+local ApplyLanguage
+
+for _, opt in ipairs(LanguageOptions) do
+	local lBtn = Instance.new("TextButton")
+	lBtn.Text = opt.label
+	lBtn.Font = Enum.Font.FredokaOne
+	lBtn.TextSize = 13
+	lBtn.LayoutOrder = opt.order
+	lBtn.Parent = LangButtonsContainer
+	Instance.new("UICorner", lBtn).CornerRadius = UDim.new(0, 8)
+
+	local lStroke = Instance.new("UIStroke")
+	lStroke.Thickness = 1.5
+	lStroke.Parent = lBtn
+
+	lBtn.MouseButton1Click:Connect(function()
+		CurrentLang = opt.code
+		ApplyLanguage()
+	end)
+
+	LangChoiceButtons[opt.code] = {Button = lBtn, Stroke = lStroke}
+end
+
+local function GetLocalizedTabName(tabKey)
+	local t = Translations[CurrentLang]
+	if tabKey == "Home" then return t.tabHome end
+	if tabKey == "Steal" then return t.tabSteal end
+	if tabKey == "Settings" then return t.tabSettings end
+	return tabKey
+end
+
+RefreshStatusLabels = function()
+	local t = Translations[CurrentLang]
+	local mapEggsCount = #GetAllEggs()
+	StatusText1.Text = t.statusPrefix .. (t[StatsTracker.StatusText] or t.statusIdle)
+	StatusText2.Text = t.statusCash
+	StatusText3.Text = string.format(t.statusEggs, StatsTracker.EggsCollected, mapEggsCount)
+end
+
+local function RefreshTabVisuals()
+	for tabKey, info in pairs(TabButtons) do
+		local isActive = (tabKey == ActiveTabKey)
+		info.Button.Text = "  " .. info.Icon .. "  " .. GetLocalizedTabName(tabKey)
+		info.Button.BackgroundColor3 = isActive and Color3.fromRGB(255, 250, 240) or Color3.fromRGB(195, 105, 85)
+		info.Button.TextColor3 = isActive and Color3.fromRGB(180, 50, 30) or Color3.fromRGB(255, 255, 255)
+	end
+	ContentTitle.Text = GetLocalizedTabName(ActiveTabKey)
+end
+
+ApplyLanguage = function()
+	local t = Translations[CurrentLang]
+
+	CatMain.Text = t.catMain
+	CatSystem.Text = t.catSystem
+
+	SearchBox.PlaceholderText = t.searchPlaceholder
+	CardTitle.Text = t.statusTitle
+	KaitunTitle.Text = t.kaitunTitle
+	RefreshStatusLabels()
+
+	CreditsTitle.Text = t.creditsTitle
+	CreditsOwner.Text = t.creditsOwner
+	DiscordLabel.Text = t.discordLabel
+	if not isCopiedState then
+		CopyDiscordBtn.Text = t.copyBtn
+	end
+
+	for _, ctrl in ipairs(ToggleControls) do
+		ctrl.Label.Text = t[ctrl.LangKey]
+	end
+	ActionNearestBtn.Text = t.btnStealNearest
+	ActionBestBtn.Text = t.btnStealBest
+	ActionReturnBtn.Text = t.btnReturnBase
+
+	LangCardTitle.Text = t.settingsTitle
+	LangDescLabel.Text = t.languageDesc
+
+	for code, ui in pairs(LangChoiceButtons) do
+		local selected = (code == CurrentLang)
+		ui.Button.BackgroundColor3 = selected and Color3.fromRGB(180, 95, 75) or Color3.fromRGB(242, 236, 226)
+		ui.Button.TextColor3 = selected and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(50, 40, 30)
+		ui.Stroke.Color = selected and Color3.fromRGB(120, 55, 40) or Color3.fromRGB(185, 175, 165)
+	end
+
+	RefreshTabVisuals()
+end
+
+-- بحث سريع داخل تبويب السرقة
+SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
+	local q = string.lower(SearchBox.Text)
+	if q ~= "" and ActiveTabKey ~= "Steal" then
+		ActiveTabKey = "Steal"
+		HomePage.Visible = false
+		StealPage.Visible = true
+		SettingsPage.Visible = false
+		RefreshTabVisuals()
+	end
+	for _, ctrl in ipairs(ToggleControls) do
+		local txt = string.lower(ctrl.Label.Text)
+		ctrl.Frame.Visible = (q == "" or string.find(txt, q) ~= nil)
+	end
+end)
+
+local function SwitchTab(tabKey)
+	ActiveTabKey = tabKey
+	HomePage.Visible = (tabKey == "Home")
+	StealPage.Visible = (tabKey == "Steal")
+	SettingsPage.Visible = (tabKey == "Settings")
+	RefreshTabVisuals()
+end
+
+HomeBtn.MouseButton1Click:Connect(function() SwitchTab("Home") end)
+StealBtn.MouseButton1Click:Connect(function() SwitchTab("Steal") end)
+SettingsBtn.MouseButton1Click:Connect(function() SwitchTab("Settings") end)
+
+ApplyLanguage()
+
+-- أنيميشن الإغلاق والتقليص
+CloseBtn.MouseButton1Click:Connect(function()
+	ClearESP()
+	StopFly()
+	local closeTween = TweenService:Create(MainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.In), {
+		Size = UDim2.new(0, 0, 0, 0)
+	})
+	closeTween:Play()
+	closeTween.Completed:Connect(function()
+		ScreenGui:Destroy()
+	end)
+end)
+
+local isMinimized = false
+MinBtn.MouseButton1Click:Connect(function()
+	isMinimized = not isMinimized
+	local minTweenInfo = TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+
+	if isMinimized then
+		BodyFrame.Visible = false
+		MinBtn.Text = "+"
+		TweenService:Create(MainFrame, minTweenInfo, {
+			Size = MinimizedSize,
+			Position = TopMinimizedPosition
+		}):Play()
+	else
+		MinBtn.Text = "—"
+		local tween = TweenService:Create(MainFrame, minTweenInfo, {
+			Size = TargetSize,
+			Position = CenterPosition
+		})
+		tween:Play()
+		tween.Completed:Connect(function()
+			if not isMinimized then
+				BodyFrame.Visible = true
+			end
+		end)
+	end
+end)
+
+UserInputService.InputBegan:Connect(function(input, gpe)
+	if gpe then return end
+	if input.KeyCode == Enum.KeyCode.RightShift then
+		MainFrame.Visible = not MainFrame.Visible
+	end
+end)
+
+-- تحديث FPS / Ping / Time
+local frameCount = 0
+local lastCheck = os.clock()
+local startTime = os.time()
+
+RunService.RenderStepped:Connect(function()
+	frameCount = frameCount + 1
+	local now = os.clock()
+	if now - lastCheck >= 1 then
+		local fps = math.floor(frameCount / (now - lastCheck))
+		local ping = math.floor(Stats.Network.ServerStatsItem["Data Ping"]:GetValue())
+		local elapsed = os.time() - startTime
+		local mins = math.floor(elapsed / 60)
+		local secs = elapsed % 60
+
+		PillText.Text = string.format(Translations[CurrentLang].topBarFormat, fps, ping, mins, secs)
+
+		frameCount = 0
+		lastCheck = now
+	end
+end)
+
+-- حلقات الخلفية للـ ESP والـ Anti Guard والـ Auto Hatch
+task.spawn(function()
+	while task.wait(2.5) do
+		if Config.EggESP then
+			UpdateESP()
+		end
+		if HomePage.Visible then
+			RefreshStatusLabels()
+		end
+	end
+end)
+
+task.spawn(function()
+	while task.wait(0.6) do
+		if Config.AntiGuard then
+			local hum = GetHumanoid()
+			if hum and hum.Health < hum.MaxHealth * 0.35 then
+				ReturnToBase()
+			end
+		end
+	end
+end)
+
+task.spawn(function()
+	while task.wait(3) do
+		if Config.AutoHatch then
+			TryAutoHatch()
+		end
+	end
+end)
