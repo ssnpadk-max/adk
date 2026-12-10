@@ -1,4 +1,4 @@
--- ADK HUB — Steal An Egg Integrated Script (Luau)
+-- ADK HUB — Steal An Egg Integrated Script + Stealth & Protection System (Luau)
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Stats = game:GetService("Stats")
@@ -37,7 +37,11 @@ local Config = {
 	AutoSteal = false,
 	InstantSteal = false,
 	AutoReturn = false,
+	SafeStealth = true, -- وضع الأمان وتقليل العشوائية
 	AntiGuard = false,
+	AntiVoid = false,
+	AntiKnockback = false,
+	LowHPThreshold = 0.35,
 	EggESP = false,
 	AutoHatch = false,
 	Fly = false,
@@ -62,12 +66,9 @@ local connections = {}
 local Stealing = false
 local Flying = false
 local FlyBV, FlyBG
+local lastSafeCFrame = nil
 
 -- ======================== CHARACTER & ANTI AFK ========================
-local function GetCharacter()
-	return LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
-end
-
 local function GetRoot()
 	local char = LocalPlayer.Character
 	return char and char:FindFirstChild("HumanoidRootPart")
@@ -99,6 +100,7 @@ local Translations = {
 		statusIdle = "Idle",
 		statusStealing = "Stealing Egg",
 		statusReturning = "Returning to Base",
+		statusProtected = "Protected Return",
 		statusCash = "Cash: 16.84K | Rebirths: 0 | Next: 1.00M",
 		statusEggs = "Eggs collected: %d | Wanted on map: %d",
 		kaitunTitle = "⭐ Kaitun",
@@ -110,10 +112,13 @@ local Translations = {
 		settingsTitle = "⚙️ Language Settings",
 		languageDesc = "Choose Hub Language:",
 		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
+		tSafeStealth = "🛡️ Safe Stealth Mode (Anti-Detect)",
 		tAutoSteal = "Auto Steal",
 		tInstantSteal = "Instant Steal (TP)",
 		tAutoReturn = "Auto Return Base",
-		tAntiGuard = "Anti Guard (Low HP Return)",
+		tAntiGuard = "🛡️ Low HP Guard (35%)",
+		tAntiVoid = "🛡️ Anti Void Guard",
+		tAntiKnockback = "🛡️ Anti Knockback",
 		tEggESP = "Egg ESP",
 		tAutoHatch = "Auto Hatch (Remote)",
 		tFly = "Fly (WASD + Space/Ctrl)",
@@ -123,6 +128,7 @@ local Translations = {
 		notifyNoEgg = "No eggs found in workspace",
 		notifyStealing = "Stealing egg...",
 		notifyReturned = "Returned to base",
+		notifyGuardTriggered = "Protection triggered! Returning to safety.",
 	},
 	ar = {
 		catMain = "الرئيسية",
@@ -136,6 +142,7 @@ local Translations = {
 		statusIdle = "خامل",
 		statusStealing = "جاري سرقة بيضة",
 		statusReturning = "العودة للقاعدة",
+		statusProtected = "حماية نشطة - العودة للأمان",
 		statusCash = "المال: 16.84K | إعادة البعث: 0 | التالي: 1.00M",
 		statusEggs = "البيض المجموع: %d | المطلوب بالخريطة: %d",
 		kaitunTitle = "⭐ كايتون",
@@ -147,10 +154,13 @@ local Translations = {
 		settingsTitle = "⚙️ إعدادات اللغة",
 		languageDesc = "اختر لغة الواجهة:",
 		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
+		tSafeStealth = "🛡️ وضع الأمان وتقليل الرصد",
 		tAutoSteal = "سرقة تلقائية",
 		tInstantSteal = "انتقال فوري للسرقة (TP)",
 		tAutoReturn = "عودة تلقائية للقاعدة",
-		tAntiGuard = "حماية تلقائية عند انخفاض الصحة",
+		tAntiGuard = "🛡️ حماية عند انخفاض الصحة (35%)",
+		tAntiVoid = "🛡️ حماية ضد السقوط (Anti Void)",
+		tAntiKnockback = "🛡️ حماية ضد الدفع (Anti Knockback)",
 		tEggESP = "كشف البيض (Egg ESP)",
 		tAutoHatch = "تفقيس تلقائي (محاولة ريموت)",
 		tFly = "طيران (WASD + Space/Ctrl)",
@@ -160,6 +170,7 @@ local Translations = {
 		notifyNoEgg = "لم يتم العثور على بيض في الخريطة",
 		notifyStealing = "جاري محاولة سرقة البيضة...",
 		notifyReturned = "تمت العودة للقاعدة",
+		notifyGuardTriggered = "تم تفعيل الحماية! جاري العودة لمكان آمن.",
 	},
 	ru = {
 		catMain = "ГЛАВНОЕ",
@@ -173,6 +184,7 @@ local Translations = {
 		statusIdle = "Ожидание",
 		statusStealing = "Кража яйца",
 		statusReturning = "Возврат на базу",
+		statusProtected = "Защита активна",
 		statusCash = "Деньги: 16.84K | Перерождения: 0 | След.: 1.00M",
 		statusEggs = "Собрано яиц: %d | На карте: %d",
 		kaitunTitle = "⭐ Кайтун",
@@ -184,10 +196,13 @@ local Translations = {
 		settingsTitle = "⚙️ Настройки языка",
 		languageDesc = "Выберите язык интерфейса:",
 		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
+		tSafeStealth = "🛡️ Скрытный безопасный режим",
 		tAutoSteal = "Авто-кража",
 		tInstantSteal = "Мгновенный ТП к яйцу",
 		tAutoReturn = "Авто-возврат на базу",
-		tAntiGuard = "Анти-стража (при низком HP)",
+		tAntiGuard = "🛡️ Защита при низком HP (35%)",
+		tAntiVoid = "🛡️ Анти-падение в бездну",
+		tAntiKnockback = "🛡️ Анти-отбрасывание",
 		tEggESP = "ESP яиц",
 		tAutoHatch = "Авто-вылупление",
 		tFly = "Полёт (WASD + Space/Ctrl)",
@@ -197,6 +212,7 @@ local Translations = {
 		notifyNoEgg = "Яйца на карте не найдены",
 		notifyStealing = "Попытка украсть яйцо...",
 		notifyReturned = "Возврат на базу выполнен",
+		notifyGuardTriggered = "Сработала защита! Возврат в безопасное место.",
 	},
 	vi = {
 		catMain = "CHÍNH",
@@ -210,6 +226,7 @@ local Translations = {
 		statusIdle = "Đang chờ",
 		statusStealing = "Đang trộm trứng",
 		statusReturning = "Đang về căn cứ",
+		statusProtected = "Đang bảo vệ an toàn",
 		statusCash = "Tiền: 16.84K | Tái sinh: 0 | Tiếp: 1.00M",
 		statusEggs = "Trứng đã thu thập: %d | Trên bản đồ: %d",
 		kaitunTitle = "⭐ Kaitun",
@@ -221,10 +238,13 @@ local Translations = {
 		settingsTitle = "⚙️ Cài đặt ngôn ngữ",
 		languageDesc = "Chọn ngôn ngữ giao diện:",
 		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
+		tSafeStealth = "🛡️ Chế độ an toàn giảm phát hiện",
 		tAutoSteal = "Tự động trộm",
 		tInstantSteal = "Dịch chuyển tức thì (TP)",
 		tAutoReturn = "Tự động về căn cứ",
-		tAntiGuard = "Chống nguy hiểm (HP thấp)",
+		tAntiGuard = "🛡️ Bảo vệ khi HP thấp (35%)",
+		tAntiVoid = "🛡️ Chống rơi vực (Anti Void)",
+		tAntiKnockback = "🛡️ Chống đẩy lùi (Anti Knockback)",
 		tEggESP = "Hiện vị trí trứng (ESP)",
 		tAutoHatch = "Tự động ấp trứng",
 		tFly = "Bay (WASD + Space/Ctrl)",
@@ -234,10 +254,11 @@ local Translations = {
 		notifyNoEgg = "Không tìm thấy trứng trên bản đồ",
 		notifyStealing = "Đang trộm trứng...",
 		notifyReturned = "Đã về căn cứ",
+		notifyGuardTriggered = "Đã kích hoạt bảo vệ! Đang về nơi an toàn.",
 	},
 }
 
-local CurrentLang = "en"
+local CurrentLang = "ar"
 local ActiveTabKey = "Home"
 
 local function Notify(title, text, duration)
@@ -330,8 +351,9 @@ end
 
 local function SafeTween(part, targetCFrame, speed)
 	if not part or not targetCFrame then return end
+	local effectiveSpeed = Config.SafeStealth and math.min(speed or Config.TweenSpeed, 75) or (speed or Config.TweenSpeed)
 	local dist = (part.Position - targetCFrame.Position).Magnitude
-	local duration = math.clamp(dist / (speed or Config.TweenSpeed), 0.05, 10)
+	local duration = math.clamp(dist / effectiveSpeed, 0.1, 12)
 	local tween = TweenService:Create(part, TweenInfo.new(duration, Enum.EasingStyle.Linear), {CFrame = targetCFrame})
 	tween:Play()
 	tween.Completed:Wait()
@@ -380,32 +402,27 @@ local function SetStatusState(keyName)
 	end
 end
 
-local function ReturnToBase()
+local function ReturnToBase(isProtected)
 	local root = GetRoot()
 	if not root then return false end
-	SetStatusState("statusReturning")
+	SetStatusState(isProtected and "statusProtected" or "statusReturning")
+
 	local base = FindBasePart()
 	if base then
 		local cf = base:IsA("BasePart") and base.CFrame or base:GetPivot()
-		if Config.InstantSteal then
+		if (Config.InstantSteal or isProtected) and not Config.SafeStealth then
 			InstantTP(cf + Vector3.new(0, 4, 0))
 		else
 			SafeTween(root, cf + Vector3.new(0, 4, 0), Config.TweenSpeed)
 		end
 		SetStatusState("statusIdle")
 		return true
+	elseif lastSafeCFrame then
+		SafeTween(root, lastSafeCFrame + Vector3.new(0, 3, 0), Config.TweenSpeed)
+		SetStatusState("statusIdle")
+		return true
 	end
-	pcall(function()
-		for _, r in ipairs(ReplicatedStorage:GetDescendants()) do
-			if r:IsA("RemoteEvent") then
-				local n = string.lower(r.Name)
-				if string.find(n, "home") or string.find(n, "return") or string.find(n, "base") or string.find(n, "plot") then
-					r:FireServer()
-					return
-				end
-			end
-		end
-	end)
+
 	SetStatusState("statusIdle")
 	return false
 end
@@ -420,7 +437,7 @@ local function TryPickup(eggData)
 			fireproximityprompt(prompt)
 		elseif prompt then
 			prompt:InputHoldBegin()
-			task.wait(0.1)
+			task.wait(0.12)
 			prompt:InputHoldEnd()
 		end
 	end)
@@ -428,7 +445,7 @@ local function TryPickup(eggData)
 	pcall(function()
 		if firetouchinterest then
 			firetouchinterest(root, eggData.Part, 0)
-			task.wait(0.05)
+			task.wait(0.06)
 			firetouchinterest(root, eggData.Part, 1)
 		end
 	end)
@@ -440,19 +457,21 @@ local function TryPickup(eggData)
 		end
 	end)
 
-	pcall(function()
-		for _, remote in ipairs(ReplicatedStorage:GetDescendants()) do
-			if remote:IsA("RemoteEvent") then
-				local n = string.lower(remote.Name)
-				if string.find(n, "steal") or string.find(n, "pickup") or string.find(n, "collect")
-					or string.find(n, "grab") or string.find(n, "takeegg") or string.find(n, "claimegg") then
-					pcall(function() remote:FireServer(eggData.Instance) end)
-					pcall(function() remote:FireServer(eggData.Instance.Name) end)
-					pcall(function() remote:FireServer() end)
+	-- في وضع الأمان نقلل إطلاق الريموتات العشوائية لتقليل احتمالية الكشف
+	if not Config.SafeStealth then
+		pcall(function()
+			for _, remote in ipairs(ReplicatedStorage:GetDescendants()) do
+				if remote:IsA("RemoteEvent") then
+					local n = string.lower(remote.Name)
+					if string.find(n, "steal") or string.find(n, "pickup") or string.find(n, "collect")
+						or string.find(n, "grab") or string.find(n, "takeegg") or string.find(n, "claimegg") then
+						pcall(function() remote:FireServer(eggData.Instance) end)
+						pcall(function() remote:FireServer() end)
+					end
 				end
 			end
-		end
-	end)
+		end)
+	end
 end
 
 local function StealEgg(eggData)
@@ -468,20 +487,20 @@ local function StealEgg(eggData)
 	end
 
 	local targetCF = CFrame.new(eggData.Position + Vector3.new(0, 3, 0))
-	if Config.InstantSteal then
+	if Config.InstantSteal and not Config.SafeStealth then
 		InstantTP(targetCF)
 	else
 		SafeTween(root, targetCF, Config.TweenSpeed)
 	end
 
-	task.wait(0.2)
+	task.wait(Config.SafeStealth and 0.4 or 0.2)
 	TryPickup(eggData)
 	StatsTracker.EggsCollected = StatsTracker.EggsCollected + 1
 	RefreshStatusLabels()
-	task.wait(0.25)
+	task.wait(Config.SafeStealth and 0.45 or 0.25)
 
 	if Config.AutoReturn then
-		ReturnToBase()
+		ReturnToBase(false)
 	else
 		SetStatusState("statusIdle")
 	end
@@ -499,7 +518,7 @@ local function StartAutoSteal()
 					StealEgg(egg)
 				end
 			end
-			task.wait(Config.StealDelay)
+			task.wait(Config.SafeStealth and math.max(Config.StealDelay, 2.2) or Config.StealDelay)
 		end
 		connections.AutoSteal = nil
 		SetStatusState("statusIdle")
@@ -591,7 +610,8 @@ local function StartFly()
 		if UserInputService:IsKeyDown(Enum.KeyCode.D) then dir = dir + cam.CFrame.RightVector end
 		if UserInputService:IsKeyDown(Enum.KeyCode.Space) then dir = dir + Vector3.new(0, 1, 0) end
 		if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then dir = dir - Vector3.new(0, 1, 0) end
-		FlyBV.Velocity = dir.Magnitude > 0 and dir.Unit * Config.FlySpeed or Vector3.zero
+		local speed = Config.SafeStealth and math.min(Config.FlySpeed, 55) or Config.FlySpeed
+		FlyBV.Velocity = dir.Magnitude > 0 and dir.Unit * speed or Vector3.zero
 		FlyBG.CFrame = cam.CFrame
 	end)
 end
@@ -609,7 +629,7 @@ local function StopFly()
 end
 
 local function TryAutoHatch()
-	if not Config.AutoHatch then return end
+	if not Config.AutoHatch or Config.SafeStealth then return end
 	pcall(function()
 		for _, remote in ipairs(ReplicatedStorage:GetDescendants()) do
 			if remote:IsA("RemoteEvent") then
@@ -617,7 +637,6 @@ local function TryAutoHatch()
 				if string.find(n, "hatch") or string.find(n, "placeegg") or string.find(n, "place")
 					or string.find(n, "openegg") or string.find(n, "grow") then
 					pcall(function() remote:FireServer() end)
-					pcall(function() remote:FireServer("All") end)
 				end
 			end
 		end
@@ -664,9 +683,7 @@ if Workspace.CurrentCamera then
 	Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(UpdateScale)
 end
 
-local MainCorner = Instance.new("UICorner")
-MainCorner.CornerRadius = UDim.new(0, 12)
-MainCorner.Parent = MainFrame
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 12)
 
 local MainStroke = Instance.new("UIStroke")
 MainStroke.Thickness = 2.5
@@ -678,14 +695,12 @@ TweenService:Create(MainFrame, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.Ea
 	Position = CenterPosition
 }):Play()
 
--- الشريط العلوي (FPS / Ping / Time)
 local TopPill = Instance.new("Frame")
 TopPill.Size = UDim2.new(0, 270, 0, 24)
 TopPill.Position = UDim2.new(0.5, -135, 0, 8)
 TopPill.BackgroundColor3 = Color3.fromRGB(60, 70, 90)
 TopPill.BackgroundTransparency = 0.2
 TopPill.Parent = MainFrame
-
 Instance.new("UICorner", TopPill).CornerRadius = UDim.new(1, 0)
 
 local PillText = Instance.new("TextLabel")
@@ -697,7 +712,6 @@ PillText.Font = Enum.Font.FredokaOne
 PillText.Text = "🟡 ADK HUB   FPS 60   PING 40ms   TIME 00:00"
 PillText.Parent = TopPill
 
--- الهيدر العلوي
 local TopHeader = Instance.new("Frame")
 TopHeader.Size = UDim2.new(1, 0, 0, 45)
 TopHeader.BackgroundTransparency = 1
@@ -736,14 +750,12 @@ MinBtn.TextSize = 16
 MinBtn.Parent = TopHeader
 Instance.new("UICorner", MinBtn).CornerRadius = UDim.new(0, 8)
 
--- الجسم الرئيسي
 local BodyFrame = Instance.new("Frame")
 BodyFrame.Position = UDim2.new(0, 8, 0, 45)
 BodyFrame.Size = UDim2.new(1, -16, 1, -53)
 BodyFrame.BackgroundTransparency = 1
 BodyFrame.Parent = MainFrame
 
--- القائمة الجانبية
 local Sidebar = Instance.new("ScrollingFrame")
 Sidebar.Size = UDim2.new(0, 155, 1, 0)
 Sidebar.BackgroundColor3 = Color3.fromRGB(180, 95, 75)
@@ -820,7 +832,6 @@ local StealBtn = AddTabButton("Steal", "🥚", 3)
 local CatSystem = AddCategoryHeader("SYSTEM", 4)
 local SettingsBtn = AddTabButton("Settings", "⚙️", 5)
 
--- لوحة المحتوى
 local ContentPanel = Instance.new("Frame")
 ContentPanel.Position = UDim2.new(0, 163, 0, 0)
 ContentPanel.Size = UDim2.new(1, -163, 1, 0)
@@ -922,7 +933,6 @@ StatusText3.TextSize = 13
 StatusText3.TextXAlignment = Enum.TextXAlignment.Left
 StatusText3.Parent = StatusCard
 
--- Kaitun Quick Card (يفعل Auto Steal + Auto Return + Egg ESP)
 local KaitunCard = Instance.new("TextButton")
 KaitunCard.Position = UDim2.new(0, 0, 0, 110)
 KaitunCard.Size = UDim2.new(1, 0, 0, 32)
@@ -947,7 +957,6 @@ KaitunTitle.TextSize = 14
 KaitunTitle.TextXAlignment = Enum.TextXAlignment.Left
 KaitunTitle.Parent = KaitunCard
 
--- بطاقة حقوق ADK والديسكورد
 local CreditsCard = Instance.new("Frame")
 CreditsCard.Position = UDim2.new(0, 0, 0, 148)
 CreditsCard.Size = UDim2.new(1, 0, 0, 74)
@@ -1030,7 +1039,7 @@ StealPage.Position = UDim2.new(0, 12, 0, 46)
 StealPage.Size = UDim2.new(1, -24, 1, -54)
 StealPage.BackgroundTransparency = 1
 StealPage.ScrollBarThickness = 3
-StealPage.CanvasSize = UDim2.new(0, 0, 0, 340)
+StealPage.CanvasSize = UDim2.new(0, 0, 0, 460)
 StealPage.Visible = false
 StealPage.Parent = ContentPanel
 
@@ -1111,42 +1120,53 @@ local function CreateFeatureToggle(langKey, order, defaultVal, onToggle)
 	return SetVisual
 end
 
-local SetAutoStealUI = CreateFeatureToggle("tAutoSteal", 1, false, function(v)
+CreateFeatureToggle("tSafeStealth", 1, true, function(v)
+	Config.SafeStealth = v
+end)
+
+local SetAutoStealUI = CreateFeatureToggle("tAutoSteal", 2, false, function(v)
 	Config.AutoSteal = v
 	if v then StartAutoSteal() else StopAutoSteal() end
 end)
 
-CreateFeatureToggle("tInstantSteal", 2, false, function(v)
+CreateFeatureToggle("tInstantSteal", 3, false, function(v)
 	Config.InstantSteal = v
 end)
 
-local SetAutoReturnUI = CreateFeatureToggle("tAutoReturn", 3, false, function(v)
+local SetAutoReturnUI = CreateFeatureToggle("tAutoReturn", 4, false, function(v)
 	Config.AutoReturn = v
 end)
 
-CreateFeatureToggle("tAntiGuard", 4, false, function(v)
+CreateFeatureToggle("tAntiGuard", 5, false, function(v)
 	Config.AntiGuard = v
 end)
 
-local SetEggESPUI = CreateFeatureToggle("tEggESP", 5, false, function(v)
+CreateFeatureToggle("tAntiVoid", 6, false, function(v)
+	Config.AntiVoid = v
+end)
+
+CreateFeatureToggle("tAntiKnockback", 7, false, function(v)
+	Config.AntiKnockback = v
+end)
+
+local SetEggESPUI = CreateFeatureToggle("tEggESP", 8, false, function(v)
 	Config.EggESP = v
 	if v then UpdateESP() else ClearESP() end
 end)
 
-CreateFeatureToggle("tAutoHatch", 6, false, function(v)
+CreateFeatureToggle("tAutoHatch", 9, false, function(v)
 	Config.AutoHatch = v
 end)
 
-CreateFeatureToggle("tFly", 7, false, function(v)
+CreateFeatureToggle("tFly", 10, false, function(v)
 	Config.Fly = v
 	if v then StartFly() else StopFly() end
 end)
 
--- أزرار التنفيذ السريع
 local ActionsRow = Instance.new("Frame")
 ActionsRow.Size = UDim2.new(1, -4, 0, 34)
 ActionsRow.BackgroundTransparency = 1
-ActionsRow.LayoutOrder = 8
+ActionsRow.LayoutOrder = 11
 ActionsRow.Parent = StealPage
 
 local function MakeActionButton(langKey, posX, sizeScale, bgColor, callback)
@@ -1185,17 +1205,18 @@ local ActionBestBtn = MakeActionButton("btnStealBest", 0.34, 0.34, Color3.fromRG
 end)
 
 local ActionReturnBtn = MakeActionButton("btnReturnBase", 0.68, 0.32, Color3.fromRGB(60, 140, 190), function()
-	ReturnToBase()
+	ReturnToBase(false)
 	Notify("ADK HUB", Translations[CurrentLang].notifyReturned)
 end)
 
--- تفعيل Kaitun من بطاقة الرئيسية
 local kaitunActive = false
 KaitunCard.MouseButton1Click:Connect(function()
 	kaitunActive = not kaitunActive
 	Config.AutoSteal = kaitunActive
 	Config.AutoReturn = kaitunActive
 	Config.EggESP = kaitunActive
+	Config.AntiGuard = kaitunActive
+	Config.AntiVoid = kaitunActive
 	SetAutoStealUI(kaitunActive)
 	SetAutoReturnUI(kaitunActive)
 	SetEggESPUI(kaitunActive)
@@ -1358,7 +1379,6 @@ ApplyLanguage = function()
 	RefreshTabVisuals()
 end
 
--- بحث سريع داخل تبويب السرقة
 SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
 	local q = string.lower(SearchBox.Text)
 	if q ~= "" and ActiveTabKey ~= "Steal" then
@@ -1388,7 +1408,6 @@ SettingsBtn.MouseButton1Click:Connect(function() SwitchTab("Settings") end)
 
 ApplyLanguage()
 
--- أنيميشن الإغلاق والتقليص
 CloseBtn.MouseButton1Click:Connect(function()
 	ClearESP()
 	StopFly()
@@ -1435,7 +1454,6 @@ UserInputService.InputBegan:Connect(function(input, gpe)
 	end
 end)
 
--- تحديث FPS / Ping / Time
 local frameCount = 0
 local lastCheck = os.clock()
 local startTime = os.time()
@@ -1457,9 +1475,8 @@ RunService.RenderStepped:Connect(function()
 	end
 end)
 
--- حلقات الخلفية للـ ESP والـ Anti Guard والـ Auto Hatch
 task.spawn(function()
-	while task.wait(2.5) do
+	while task.wait(Config.SafeStealth and 4.0 or 2.5) do
 		if Config.EggESP then
 			UpdateESP()
 		end
@@ -1470,11 +1487,31 @@ task.spawn(function()
 end)
 
 task.spawn(function()
-	while task.wait(0.6) do
-		if Config.AntiGuard then
-			local hum = GetHumanoid()
-			if hum and hum.Health < hum.MaxHealth * 0.35 then
-				ReturnToBase()
+	while task.wait(0.4) do
+		local root = GetRoot()
+		local hum = GetHumanoid()
+
+		if root and hum and hum.FloorMaterial ~= Enum.Material.Air and root.Position.Y > (Workspace.FallenPartsDestroyHeight + 15) then
+			lastSafeCFrame = root.CFrame
+		end
+
+		if Config.AntiGuard and hum and hum.MaxHealth > 0 and hum.Health < hum.MaxHealth * Config.LowHPThreshold then
+			Notify("ADK HUB", Translations[CurrentLang].notifyGuardTriggered)
+			ReturnToBase(true)
+			task.wait(1.2)
+		end
+
+		if Config.AntiVoid and root and root.Position.Y < (Workspace.FallenPartsDestroyHeight + 12) then
+			Notify("ADK HUB", Translations[CurrentLang].notifyGuardTriggered)
+			ReturnToBase(true)
+			task.wait(1)
+		end
+
+		if Config.AntiKnockback and root and not Flying then
+			local vel = root.AssemblyLinearVelocity
+			if vel.Magnitude > 110 then
+				root.AssemblyLinearVelocity = Vector3.zero
+				root.AssemblyAngularVelocity = Vector3.zero
 			end
 		end
 	end
