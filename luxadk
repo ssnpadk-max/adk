@@ -1,89 +1,238 @@
--- ADK HUB — Maximum Client-Side Guard & Safe Mode (Luau)
+-- ADK HUB - Anime Pixel Legends Integration (Luau)
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Stats = game:GetService("Stats")
 local TweenService = game:GetService("TweenService")
+local HttpService = game:GetService("HttpService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TeleportService = game:GetService("TeleportService")
+local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local VirtualUser = game:GetService("VirtualUser")
-local Workspace = game:GetService("Workspace")
-local StarterGui = game:GetService("StarterGui")
 
 local LocalPlayer = Players.LocalPlayer
 local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
 local DISCORD_INVITE = "https://discord.gg/783xPRJWuE"
+local CFG_FILE = "ADKHub_APL_Config.json"
+local AR_FILE = "ADKHub_APL_AutoReconnect.json"
 
+-- إزالة الواجهة القديمة إذا كانت موجودة
 if PlayerGui:FindFirstChild("ADKHubGUI") then
 	PlayerGui.ADKHubGUI:Destroy()
 end
 
-local function GetESPContainer()
-	local existing = PlayerGui:FindFirstChild("ADKHub_EggESP")
-	if existing then
-		return existing
-	end
-	local folder = Instance.new("Folder")
-	folder.Name = "ADKHub_EggESP"
-	folder.Parent = PlayerGui
-	return folder
+local G = (getgenv and getgenv()) or _G
+if G.ADK_APL_HUB and G.ADK_APL_HUB.Unload then
+	pcall(G.ADK_APL_HUB.Unload)
 end
 
-local ESPFolder = GetESPContainer()
-
--- ======================== CONFIG & STATE ========================
-local Config = {
-	MaxGuard = true,
-	AntiVoid = true,
-	AntiKnockback = true,
-	AntiAFK = true,
-	EggESP = false,
-	SafeFly = false,
-	SafeFlySpeed = 35,
-	LowHPThreshold = 0.35,
+local H = {
+	conns = {},
+	insts = {},
+	alive = true,
+	paused = false,
+	queued = false,
 }
+G.ADK_APL_HUB = H
 
-local RarityOrder = {
-	Common = 1, Uncommon = 2, Rare = 3, Epic = 4,
-	Legendary = 5, Mythic = 6, Secret = 7, Cosmic = 8,
-	Divine = 9, Eternal = 10
-}
-
-local connections = {}
-local Flying = false
-local FlyBV, FlyBG
-local lastSafeCFrame = nil
-
-local function GetRoot()
-	local char = LocalPlayer.Character
-	return char and char:FindFirstChild("HumanoidRootPart")
-end
-
-local function GetHumanoid()
-	local char = LocalPlayer.Character
-	return char and char:FindFirstChildOfClass("Humanoid")
-end
-
-LocalPlayer.Idled:Connect(function()
-	if not Config.AntiAFK then return end
-	pcall(function()
-		VirtualUser:CaptureController()
-		VirtualUser:ClickButton2(Vector2.new())
+local function conn(sig, fn)
+	local c = sig:Connect(function(...)
+		pcall(fn, ...)
 	end)
+	H.conns[#H.conns + 1] = c
+	return c
+end
+
+local function track(instObj)
+	H.insts[#H.insts + 1] = instObj
+	return instObj
+end
+
+local function loop(dt, fn)
+	task.spawn(function()
+		while H.alive do
+			if not H.paused then
+				pcall(fn)
+			end
+			task.wait(type(dt) == "function" and dt() or dt)
+		end
+	end)
+end
+
+local function side(fn, ...)
+	local res
+	task.spawn(function(...)
+		res = table.pack(pcall(fn, ...))
+	end, ...)
+	local t0 = os.clock()
+	while not res do
+		if os.clock() - t0 > 10 then
+			return nil
+		end
+		task.wait()
+	end
+	if not res[1] then
+		return nil
+	end
+	return table.unpack(res, 2, res.n)
+end
+
+-----------------------------------------------------------------
+-- الإعدادات المحفوظة (Settings)
+-----------------------------------------------------------------
+local S = {
+	-- Play
+	AutoSpecials = false,
+	SpeedPick = "Fastest unlocked",
+	WaveReset = 0,
+	LowFx = false,
+	GearAb = false,
+	Queue = false,
+	Order = "WorldBoss,GuildBoss,BossRush,Raid,ElemRush,Arena,Dungeon,Story",
+	Story = "Off",
+	StoryDiff = "Auto",
+	StoryStage = 1,
+	PowerGate = 80,
+	Retry = true,
+	RestAfter = 3,
+	RestMins = 10,
+	Revive = false,
+	ReviveKeep = 0,
+	ReviveMax = 5,
+	-- Bosses
+	Raid = false,
+	RaidBoss = "First unlocked",
+	RaidDiff = "NORMAL",
+	Rush = false,
+	RushPick = "First",
+	RushBank = 0,
+	Elem = false,
+	ElemBoss = "Any",
+	WB = false,
+	GBoss = false,
+	SecretFight = false,
+	SecretPower = true,
+	Arena = false,
+	ArenaMax = 110,
+	Dungeon = false,
+	DungeonDiff = 1,
+	-- Summon
+	Summon = false,
+	Banner = "Standard",
+	Tier = "Normal",
+	Batch = 10,
+	GemReserve = 5000,
+	SummonMax = 0,
+	StopMythic = true,
+	Want = "",
+	FreeSummon = false,
+	SkipAnim = false,
+	GemCap = 0,
+	-- Heroes
+	BestTeam = false,
+	TeamMode = "Meta (2 front, healer, damage)",
+	SwapLevel = 0,
+	AutoLevel = false,
+	LevelWho = "Team",
+	TargetLevel = 0,
+	LevelOrder = "Lowest first",
+	Awaken = false,
+	Dupes = false,
+	Medals = false,
+	Bond = false,
+	Skill = false,
+	SkillPath = "Branch 1 first",
+	ScrollKeep = 0,
+	-- Gear & Pets
+	EquipGear = false,
+	UpgradeGear = false,
+	UpgradeMin = 1,
+	Reforge = false,
+	ReforgeTier = 3,
+	Salvage = false,
+	SalvageMax = 1,
+	OreKeep = 0,
+	Crests = false,
+	CrestRarity = 3,
+	CrestKeep = 0,
+	Hatch = false,
+	EggKeep = 0,
+	HatchBatch = 1,
+	Beast = false,
+	EquipPet = false,
+	Fuse = false,
+	SellPets = false,
+	KeepPets = 2,
+	KeepShiny = true,
+	-- Guild & Rewards
+	GuildDaily = false,
+	Donate = 0,
+	GuildClaims = false,
+	GuildShop = false,
+	GuildShopItems = "ekey,scroll,ore,crest,egg",
+	TokenKeep = 0,
+	JoinGuild = false,
+	GuildId = "",
+	Tavern = false,
+	TavernMax = 24,
+	ProtectTeam = true,
+	Claims = false,
+	LootBags = false,
+	Codes = "",
+	ArenaShop = false,
+	ArenaShopItems = "gems,scroll,crest,egg,mtoken",
+	Gifts = false,
+	Tutorial = false,
+	-- Extras
+	AutoReconnect = true,
+	AntiAFK = true,
+	ReloadTP = true,
+	No3D = false,
+}
+
+pcall(function()
+	if isfile and readfile and isfile(CFG_FILE) then
+		local decoded = HttpService:JSONDecode(readfile(CFG_FILE))
+		if type(decoded) == "table" then
+			for k, v in pairs(decoded) do
+				if S[k] ~= nil and type(v) == type(S[k]) then
+					S[k] = v
+				end
+			end
+		end
+	end
 end)
 
--- ======================== TRANSLATIONS ========================
+local function saveConfig()
+	pcall(function()
+		if writefile then
+			writefile(CFG_FILE, HttpService:JSONEncode(S))
+		end
+	end)
+end
+
+-----------------------------------------------------------------
+-- قاموس اللغات (الإنجليزية، العربية، الروسية، الفيتنامية)
+-----------------------------------------------------------------
 local Translations = {
 	en = {
 		catMain = "MAIN",
 		catSystem = "SYSTEM",
 		tabHome = "Home",
-		tabGuard = "Guard",
+		tabPlay = "Play",
+		tabBosses = "Bosses",
+		tabSummon = "Summon",
+		tabHeroes = "Heroes",
+		tabGearPets = "Gear & Pets",
+		tabGuild = "Guild & Rewards",
+		tabExtras = "Extras",
 		tabSettings = "Settings",
 		searchPlaceholder = "👻 Search...",
 		statusTitle = "❓ Status",
-		statusLine1 = "Status: Max Client Guard Active",
-		statusLine2 = "Note: No client script can guarantee 100% bypass vs BAC",
-		statusLine3 = "Mode: Low-footprint / No auto-remotes / No instant TP",
-		kaitunTitle = "🛡️ Safe ESP + Guard Quick Toggle",
+		statusIdle = "Status: %s · Mode: %s",
+		statusCash = "Power: %s · Gems: %s · Spent: %s",
+		statusEggs = "Summons: %d · Eggs: %d · Bags: %d",
+		kaitunTitle = "⭐ Kaitun / Activity",
 		creditsTitle = "© ADK HUB Credits & Discord",
 		creditsOwner = "All rights reserved © ADK HUB",
 		discordLabel = "Discord: discord.gg/783xPRJWuE",
@@ -92,28 +241,25 @@ local Translations = {
 		settingsTitle = "⚙️ Language Settings",
 		languageDesc = "Choose Hub Language:",
 		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
-		tMaxGuard = "🛡️ Low HP Safe Recovery (35%)",
-		tAntiVoid = "🛡️ Anti Void Guard",
-		tAntiKnockback = "🛡️ Anti Knockback",
-		tAntiAFK = "🛡️ Anti AFK",
-		tEggESP = "👁️ Egg ESP (Slow Scan)",
-		tSafeFly = "🕊️ Gentle Fly (Speed 35)",
-		btnSafeRescue = "🚑 Safe Spot Recovery",
-		notifyRescue = "Moved to last safe ground spot",
-		notifyNoSafeSpot = "No safe ground recorded yet",
 	},
 	ar = {
 		catMain = "الرئيسية",
 		catSystem = "النظام",
 		tabHome = "الرئيسية",
-		tabGuard = "الحماية",
+		tabPlay = "اللعب",
+		tabBosses = "الزعماء",
+		tabSummon = "الاستدعاء",
+		tabHeroes = "الأبطال",
+		tabGearPets = "العتاد والحيوانات",
+		tabGuild = "النقابة والمكافآت",
+		tabExtras = "الإضافات",
 		tabSettings = "الإعدادات",
 		searchPlaceholder = "👻 بحث...",
 		statusTitle = "❓ الحالة",
-		statusLine1 = "الحالة: أقصى حماية متاحة من طرف الكلاينت",
-		statusLine2 = "تنبيه: لا يوجد سكربت كلاينت يضمن تجاوز BAC بنسبة 100%",
-		statusLine3 = "الوضع: فحص خفيف بدون ريموتات أو انتقال فوري خطير",
-		kaitunTitle = "🛡️ تفعيل سريع للحماية + كشف البيض",
+		statusIdle = "الحالة: %s · الوضع: %s",
+		statusCash = "القوة: %s · الجواهر: %s · المصروف: %s",
+		statusEggs = "الاستدعاءات: %d · البيض: %d · الحقائب: %d",
+		kaitunTitle = "⭐ كايتون / النشاط",
 		creditsTitle = "© حقوق ADK HUB والديسكورد",
 		creditsOwner = "جميع الحقوق محفوظة © ADK HUB",
 		discordLabel = "الديسكورد: discord.gg/783xPRJWuE",
@@ -122,28 +268,25 @@ local Translations = {
 		settingsTitle = "⚙️ إعدادات اللغة",
 		languageDesc = "اختر لغة الواجهة:",
 		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
-		tMaxGuard = "🛡️ حماية انخفاض الصحة (35%)",
-		tAntiVoid = "🛡️ حماية ضد السقوط (Anti Void)",
-		tAntiKnockback = "🛡️ حماية ضد الدفع (Anti Knockback)",
-		tAntiAFK = "🛡️ منع الخروج بسبب الخمول (Anti AFK)",
-		tEggESP = "👁️ كشف البيض (فحص بطيء آمن)",
-		tSafeFly = "🕊️ طيران هادئ (سرعة 35)",
-		btnSafeRescue = "🚑 إنقاذ لآخر نقطة آمنة",
-		notifyRescue = "تمت إعادتك لآخر نقطة أرضية آمنة",
-		notifyNoSafeSpot = "لم يتم تسجيل نقطة أرضية آمنة بعد",
 	},
 	ru = {
 		catMain = "ГЛАВНОЕ",
 		catSystem = "СИСТЕМА",
 		tabHome = "Главная",
-		tabGuard = "Защита",
+		tabPlay = "Игра",
+		tabBosses = "Боссы",
+		tabSummon = "Призыв",
+		tabHeroes = "Герои",
+		tabGearPets = "Снаряжение и Питомцы",
+		tabGuild = "Гильдия и Награды",
+		tabExtras = "Дополнительно",
 		tabSettings = "Настройки",
 		searchPlaceholder = "👻 Поиск...",
 		statusTitle = "❓ Статус",
-		statusLine1 = "Статус: Макс. защита клиента активна",
-		statusLine2 = "Важно: Ни один клиент-скрипт не гарантирует 100% обход BAC",
-		statusLine3 = "Режим: Без авто-ремоутов и резкого ТП",
-		kaitunTitle = "🛡️ Быстрый запуск защиты + ESP",
+		statusIdle = "Статус: %s · Режим: %s",
+		statusCash = "Сила: %s · Гемы: %s · Потрачено: %s",
+		statusEggs = "Призывы: %d · Яйца: %d · Сумки: %d",
+		kaitunTitle = "⭐ Кайтун / Активность",
 		creditsTitle = "© Права ADK HUB и Discord",
 		creditsOwner = "Все права защищены © ADK HUB",
 		discordLabel = "Discord: discord.gg/783xPRJWuE",
@@ -152,28 +295,25 @@ local Translations = {
 		settingsTitle = "⚙️ Настройки языка",
 		languageDesc = "Выберите язык интерфейса:",
 		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
-		tMaxGuard = "🛡️ Защита при низком HP (35%)",
-		tAntiVoid = "🛡️ Анти-падение в бездну",
-		tAntiKnockback = "🛡️ Анти-отбрасывание",
-		tAntiAFK = "🛡️ Анти-AFK",
-		tEggESP = "👁️ ESP яиц (медленное сканирование)",
-		tSafeFly = "🕊️ Плавный полёт (скорость 35)",
-		btnSafeRescue = "🚑 Спасение в безопасную точку",
-		notifyRescue = "Возврат в последнюю безопасную точку",
-		notifyNoSafeSpot = "Безопасная точка ещё не сохранена",
 	},
 	vi = {
 		catMain = "CHÍNH",
 		catSystem = "HỆ THỐNG",
 		tabHome = "Trang chủ",
-		tabGuard = "Bảo vệ",
+		tabPlay = "Chơi",
+		tabBosses = "Boss",
+		tabSummon = "Triệu hồi",
+		tabHeroes = "Anh hùng",
+		tabGearPets = "Trang bị & Thú cưng",
+		tabGuild = "Bang hội & Quà",
+		tabExtras = "Mở rộng",
 		tabSettings = "Cài đặt",
 		searchPlaceholder = "👻 Tìm kiếm...",
 		statusTitle = "❓ Trạng thái",
-		statusLine1 = "Trạng thái: Đang bật bảo vệ client tối đa",
-		statusLine2 = "Lưu ý: Không script client nào đảm bảo né BAC 100%",
-		statusLine3 = "Chế độ: Quét chậm, không auto-remote hay TP gắt",
-		kaitunTitle = "🛡️ Bật nhanh Bảo vệ + ESP",
+		statusIdle = "Trạng thái: %s · Chế độ: %s",
+		statusCash = "Lực chiến: %s · Gems: %s · Đã dùng: %s",
+		statusEggs = "Triệu hồi: %d · Trứng: %d · Túi: %d",
+		kaitunTitle = "⭐ Kaitun / Hoạt động",
 		creditsTitle = "© Bản quyền ADK HUB & Discord",
 		creditsOwner = "Bản quyền thuộc về © ADK HUB",
 		discordLabel = "Discord: discord.gg/783xPRJWuE",
@@ -182,166 +322,21 @@ local Translations = {
 		settingsTitle = "⚙️ Cài đặt ngôn ngữ",
 		languageDesc = "Chọn ngôn ngữ giao diện:",
 		topBarFormat = "🟡 ADK HUB   FPS %d   PING %dms   TIME %02d:%02d",
-		tMaxGuard = "🛡️ Bảo vệ khi HP thấp (35%)",
-		tAntiVoid = "🛡️ Chống rơi vực (Anti Void)",
-		tAntiKnockback = "🛡️ Chống đẩy lùi (Anti Knockback)",
-		tAntiAFK = "🛡️ Chống AFK",
-		tEggESP = "👁️ Hiện trứng (quét chậm)",
-		tSafeFly = "🕊️ Bay nhẹ (tốc độ 35)",
-		btnSafeRescue = "🚑 Về điểm an toàn gần nhất",
-		notifyRescue = "Đã đưa về điểm an toàn gần nhất",
-		notifyNoSafeSpot = "Chưa có điểm an toàn nào được lưu",
 	},
 }
 
-local CurrentLang = "ar"
+local CurrentLang = "en"
 local ActiveTabKey = "Home"
 
-local function Notify(title, text, duration)
-	pcall(function()
-		StarterGui:SetCore("SendNotification", {
-			Title = title or "ADK HUB",
-			Text = text or "",
-			Duration = duration or 3
-		})
-	end)
-end
-
--- ======================== SAFE RESCUE & ESP & FLY ========================
-local function RescueToSafeSpot()
-	local root = GetRoot()
-	if not root or not lastSafeCFrame then
-		Notify("ADK HUB", Translations[CurrentLang].notifyNoSafeSpot)
-		return false
-	end
-	root.AssemblyLinearVelocity = Vector3.zero
-	root.AssemblyAngularVelocity = Vector3.zero
-	root.CFrame = lastSafeCFrame + Vector3.new(0, 2, 0)
-	Notify("ADK HUB", Translations[CurrentLang].notifyRescue)
-	return true
-end
-
-local function IsEgg(obj)
-	if not obj or not (obj:IsA("Model") or obj:IsA("BasePart")) then return false end
-	local name = string.lower(obj.Name)
-	if string.find(name, "egg") then return true end
-	if obj:GetAttribute("Rarity") or obj:GetAttribute("EggType") or obj:GetAttribute("EggId") then return true end
-	return false
-end
-
-local function GetEggRarity(egg)
-	local rar = egg:GetAttribute("Rarity") or egg:GetAttribute("RarityName") or egg:GetAttribute("Tier")
-	if rar then return tostring(rar) end
-	local name = string.lower(egg.Name)
-	for r, _ in pairs(RarityOrder) do
-		if string.find(name, string.lower(r)) then return r end
-	end
-	return "Common"
-end
-
-local function GetPrimaryPart(obj)
-	if obj:IsA("BasePart") then return obj end
-	if obj:IsA("Model") then
-		return obj.PrimaryPart or obj:FindFirstChild("Handle") or obj:FindFirstChildWhichIsA("BasePart")
-	end
-	return nil
-end
-
-local function ClearESP()
-	for _, c in ipairs(ESPFolder:GetChildren()) do
-		c:Destroy()
-	end
-end
-
-local function UpdateESP()
-	ClearESP()
-	if not Config.EggESP then return end
-	local count = 0
-	for _, obj in ipairs(Workspace:GetDescendants()) do
-		if IsEgg(obj) then
-			local primary = GetPrimaryPart(obj)
-			if primary and primary:IsDescendantOf(Workspace) then
-				count = count + 1
-				local billboard = Instance.new("BillboardGui")
-				billboard.Name = "EggESP"
-				billboard.Adornee = primary
-				billboard.Size = UDim2.new(0, 120, 0, 30)
-				billboard.StudsOffset = Vector3.new(0, 2.2, 0)
-				billboard.AlwaysOnTop = true
-				billboard.Parent = ESPFolder
-
-				local label = Instance.new("TextLabel")
-				label.Size = UDim2.new(1, 0, 1, 0)
-				label.BackgroundTransparency = 1
-				label.Text = GetEggRarity(obj) .. " Egg"
-				label.TextColor3 = Color3.fromRGB(255, 220, 90)
-				label.TextStrokeTransparency = 0.25
-				label.Font = Enum.Font.FredokaOne
-				label.TextSize = 12
-				label.Parent = billboard
-
-				if count >= 40 then
-					break
-				end
-			end
-		end
-	end
-end
-
-local function StartSafeFly()
-	if Flying then return end
-	local root = GetRoot()
-	local hum = GetHumanoid()
-	if not root or not hum then return end
-	Flying = true
-	hum.PlatformStand = true
-
-	FlyBV = Instance.new("BodyVelocity")
-	FlyBV.MaxForce = Vector3.new(1e5, 1e5, 1e5)
-	FlyBV.Velocity = Vector3.zero
-	FlyBV.Parent = root
-
-	FlyBG = Instance.new("BodyGyro")
-	FlyBG.MaxTorque = Vector3.new(1e5, 1e5, 1e5)
-	FlyBG.P = 1e4
-	FlyBG.Parent = root
-
-	connections.SafeFly = RunService.RenderStepped:Connect(function()
-		if not Flying then return end
-		root = GetRoot()
-		if not root or not root.Parent then return end
-		local cam = Workspace.CurrentCamera
-		if not cam then return end
-		local dir = Vector3.zero
-		if UserInputService:IsKeyDown(Enum.KeyCode.W) then dir = dir + cam.CFrame.LookVector end
-		if UserInputService:IsKeyDown(Enum.KeyCode.S) then dir = dir - cam.CFrame.LookVector end
-		if UserInputService:IsKeyDown(Enum.KeyCode.A) then dir = dir - cam.CFrame.RightVector end
-		if UserInputService:IsKeyDown(Enum.KeyCode.D) then dir = dir + cam.CFrame.RightVector end
-		if UserInputService:IsKeyDown(Enum.KeyCode.Space) then dir = dir + Vector3.new(0, 1, 0) end
-		if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then dir = dir - Vector3.new(0, 1, 0) end
-		FlyBV.Velocity = dir.Magnitude > 0 and dir.Unit * Config.SafeFlySpeed or Vector3.zero
-		FlyBG.CFrame = cam.CFrame
-	end)
-end
-
-local function StopSafeFly()
-	Flying = false
-	if connections.SafeFly then
-		connections.SafeFly:Disconnect()
-		connections.SafeFly = nil
-	end
-	if FlyBV then FlyBV:Destroy() FlyBV = nil end
-	if FlyBG then FlyBG:Destroy() FlyBG = nil end
-	local hum = GetHumanoid()
-	if hum then hum.PlatformStand = false end
-end
-
--- ======================== ADK HUB UI ========================
-local ScreenGui = Instance.new("ScreenGui")
+-----------------------------------------------------------------
+-- إنشاء واجهة ADK HUB
+-----------------------------------------------------------------
+local ScreenGui = track(Instance.new("ScreenGui"))
 ScreenGui.Name = "ADKHubGUI"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.IgnoreGuiInset = true
 ScreenGui.ScreenInsets = Enum.ScreenInsets.None
+ScreenGui.DisplayOrder = 50
 ScreenGui.Parent = PlayerGui
 
 local TargetSize = UDim2.new(0, 640, 0, 350)
@@ -365,36 +360,43 @@ local UIScale = Instance.new("UIScale")
 UIScale.Parent = MainFrame
 
 local function UpdateScale()
-	local viewport = Workspace.CurrentCamera and Workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+	local viewport = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
 	local scaleX = (viewport.X * 0.86) / 640
 	local scaleY = (viewport.Y * 0.66) / 350
 	UIScale.Scale = math.clamp(math.min(scaleX, scaleY), 0.52, 1.1)
 end
 
 UpdateScale()
-if Workspace.CurrentCamera then
-	Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(UpdateScale)
+if workspace.CurrentCamera then
+	conn(workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"), UpdateScale)
 end
 
-Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 12)
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 12)
+MainCorner.Parent = MainFrame
 
 local MainStroke = Instance.new("UIStroke")
 MainStroke.Thickness = 2.5
 MainStroke.Color = Color3.fromRGB(45, 55, 75)
 MainStroke.Parent = MainFrame
 
-TweenService:Create(MainFrame, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+local openTweenInfo = TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+TweenService:Create(MainFrame, openTweenInfo, {
 	Size = TargetSize,
 	Position = CenterPosition
 }):Play()
 
+-- الشريط العلوي (FPS / Ping / Time)
 local TopPill = Instance.new("Frame")
 TopPill.Size = UDim2.new(0, 270, 0, 24)
 TopPill.Position = UDim2.new(0.5, -135, 0, 8)
 TopPill.BackgroundColor3 = Color3.fromRGB(60, 70, 90)
 TopPill.BackgroundTransparency = 0.2
 TopPill.Parent = MainFrame
-Instance.new("UICorner", TopPill).CornerRadius = UDim.new(1, 0)
+
+local PillCorner = Instance.new("UICorner")
+PillCorner.CornerRadius = UDim.new(1, 0)
+PillCorner.Parent = TopPill
 
 local PillText = Instance.new("TextLabel")
 PillText.Size = UDim2.new(1, 0, 1, 0)
@@ -405,6 +407,7 @@ PillText.Font = Enum.Font.FredokaOne
 PillText.Text = "🟡 ADK HUB   FPS 60   PING 40ms   TIME 00:00"
 PillText.Parent = TopPill
 
+-- الهيدر العلوي
 local TopHeader = Instance.new("Frame")
 TopHeader.Size = UDim2.new(1, 0, 0, 45)
 TopHeader.BackgroundTransparency = 1
@@ -430,7 +433,10 @@ CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 CloseBtn.Font = Enum.Font.FredokaOne
 CloseBtn.TextSize = 16
 CloseBtn.Parent = TopHeader
-Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 8)
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 8)
+CloseCorner.Parent = CloseBtn
 
 local MinBtn = Instance.new("TextButton")
 MinBtn.Position = UDim2.new(1, -72, 0, 8)
@@ -441,22 +447,31 @@ MinBtn.TextColor3 = Color3.fromRGB(50, 50, 50)
 MinBtn.Font = Enum.Font.FredokaOne
 MinBtn.TextSize = 16
 MinBtn.Parent = TopHeader
-Instance.new("UICorner", MinBtn).CornerRadius = UDim.new(0, 8)
 
+local MinCorner = Instance.new("UICorner")
+MinCorner.CornerRadius = UDim.new(0, 8)
+MinCorner.Parent = MinBtn
+
+-- محتوى الواجهة (Body)
 local BodyFrame = Instance.new("Frame")
 BodyFrame.Position = UDim2.new(0, 8, 0, 45)
 BodyFrame.Size = UDim2.new(1, -16, 1, -53)
 BodyFrame.BackgroundTransparency = 1
 BodyFrame.Parent = MainFrame
 
+-- القائمة الجانبية (Sidebar)
 local Sidebar = Instance.new("ScrollingFrame")
 Sidebar.Size = UDim2.new(0, 155, 1, 0)
 Sidebar.BackgroundColor3 = Color3.fromRGB(180, 95, 75)
 Sidebar.BorderSizePixel = 0
 Sidebar.ScrollBarThickness = 3
-Sidebar.CanvasSize = UDim2.new(0, 0, 0, 195)
+Sidebar.CanvasSize = UDim2.new(0, 0, 0, 0)
+Sidebar.AutomaticCanvasSize = Enum.AutomaticSize.Y
 Sidebar.Parent = BodyFrame
-Instance.new("UICorner", Sidebar).CornerRadius = UDim.new(0, 10)
+
+local SideCorner = Instance.new("UICorner")
+SideCorner.CornerRadius = UDim.new(0, 10)
+SideCorner.Parent = Sidebar
 
 local SideLayout = Instance.new("UIListLayout")
 SideLayout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -467,7 +482,7 @@ local SidePadding = Instance.new("UIPadding")
 SidePadding.PaddingTop = UDim.new(0, 10)
 SidePadding.PaddingLeft = UDim.new(0, 8)
 SidePadding.PaddingRight = UDim.new(0, 8)
-SidePadding.PaddingBottom = UDim.new(0, 8)
+SidePadding.PaddingBottom = UDim.new(0, 10)
 SidePadding.Parent = Sidebar
 
 local function AddCategoryHeader(text, order)
@@ -485,20 +500,25 @@ local function AddCategoryHeader(text, order)
 end
 
 local TabButtons = {}
+local PagesMap = {}
 
 local function AddTabButton(tabKey, iconText, order)
 	local isActive = (tabKey == ActiveTabKey)
 	local btn = Instance.new("TextButton")
-	btn.Size = UDim2.new(1, 0, 0, 32)
+	btn.Size = UDim2.new(1, 0, 0, 30)
 	btn.BackgroundColor3 = isActive and Color3.fromRGB(255, 250, 240) or Color3.fromRGB(195, 105, 85)
 	btn.Text = "  " .. iconText .. "  " .. tabKey
 	btn.TextColor3 = isActive and Color3.fromRGB(180, 50, 30) or Color3.fromRGB(255, 255, 255)
 	btn.Font = Enum.Font.FredokaOne
-	btn.TextSize = 13
+	btn.TextSize = 12
 	btn.TextXAlignment = Enum.TextXAlignment.Left
+	btn.TextTruncate = Enum.TextTruncate.AtEnd
 	btn.LayoutOrder = order
 	btn.Parent = Sidebar
-	Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 8)
+
+	local btnCorner = Instance.new("UICorner")
+	btnCorner.CornerRadius = UDim.new(0, 8)
+	btnCorner.Parent = btn
 
 	btn.MouseEnter:Connect(function()
 		if ActiveTabKey ~= tabKey then
@@ -515,32 +535,31 @@ local function AddTabButton(tabKey, iconText, order)
 		Button = btn,
 		Icon = iconText,
 	}
+
 	return btn
 end
 
-local CatMain = AddCategoryHeader("MAIN", 1)
-local HomeBtn = AddTabButton("Home", "🍄", 2)
-local GuardBtn = AddTabButton("Guard", "🛡️", 3)
-
-local CatSystem = AddCategoryHeader("SYSTEM", 4)
-local SettingsBtn = AddTabButton("Settings", "⚙️", 5)
-
+-- لوحة المحتوى
 local ContentPanel = Instance.new("Frame")
 ContentPanel.Position = UDim2.new(0, 163, 0, 0)
 ContentPanel.Size = UDim2.new(1, -163, 1, 0)
 ContentPanel.BackgroundColor3 = Color3.fromRGB(232, 240, 248)
 ContentPanel.Parent = BodyFrame
-Instance.new("UICorner", ContentPanel).CornerRadius = UDim.new(0, 10)
+
+local ContentCorner = Instance.new("UICorner")
+ContentCorner.CornerRadius = UDim.new(0, 10)
+ContentCorner.Parent = ContentPanel
 
 local ContentTitle = Instance.new("TextLabel")
 ContentTitle.Position = UDim2.new(0, 15, 0, 10)
-ContentTitle.Size = UDim2.new(0, 210, 0, 30)
+ContentTitle.Size = UDim2.new(1, -175, 0, 30)
 ContentTitle.BackgroundTransparency = 1
 ContentTitle.Text = "Home"
 ContentTitle.TextColor3 = Color3.fromRGB(40, 45, 55)
 ContentTitle.Font = Enum.Font.FredokaOne
-ContentTitle.TextSize = 24
+ContentTitle.TextSize = 22
 ContentTitle.TextXAlignment = Enum.TextXAlignment.Left
+ContentTitle.TextTruncate = Enum.TextTruncate.AtEnd
 ContentTitle.Parent = ContentPanel
 
 local SearchBox = Instance.new("TextBox")
@@ -553,23 +572,406 @@ SearchBox.TextColor3 = Color3.fromRGB(50, 50, 50)
 SearchBox.Font = Enum.Font.FredokaOne
 SearchBox.TextSize = 12
 SearchBox.Parent = ContentPanel
-Instance.new("UICorner", SearchBox).CornerRadius = UDim.new(0, 14)
 
--- ======================== HOME PAGE ========================
-local HomePage = Instance.new("Frame")
+local SearchCorner = Instance.new("UICorner")
+SearchCorner.CornerRadius = UDim.new(0, 14)
+SearchCorner.Parent = SearchBox
+
+local PagesContainer = Instance.new("Frame")
+PagesContainer.Position = UDim2.new(0, 12, 0, 46)
+PagesContainer.Size = UDim2.new(1, -24, 1, -54)
+PagesContainer.BackgroundTransparency = 1
+PagesContainer.Parent = ContentPanel
+
+local function CreateDynamicPage(tabKey)
+	local page = Instance.new("ScrollingFrame")
+	page.Name = tabKey .. "Page"
+	page.Size = UDim2.fromScale(1, 1)
+	page.BackgroundTransparency = 1
+	page.BorderSizePixel = 0
+	page.ScrollBarThickness = 3
+	page.CanvasSize = UDim2.new(0, 0, 0, 0)
+	page.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	page.Visible = (tabKey == ActiveTabKey)
+	page.Parent = PagesContainer
+
+	local layout = Instance.new("UIListLayout")
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Padding = UDim.new(0, 6)
+	layout.Parent = page
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingTop = UDim.new(0, 2)
+	pad.PaddingBottom = UDim.new(0, 10)
+	pad.PaddingLeft = UDim.new(0, 2)
+	pad.PaddingRight = UDim.new(0, 6)
+	pad.Parent = page
+
+	local builder = {page = page, order = 0, items = {}}
+
+	function builder:section(titleText)
+		self.order += 1
+		local lbl = Instance.new("TextLabel")
+		lbl.Size = UDim2.new(1, 0, 0, 20)
+		lbl.BackgroundTransparency = 1
+		lbl.Text = string.upper(titleText)
+		lbl.TextColor3 = Color3.fromRGB(120, 65, 50)
+		lbl.Font = Enum.Font.SourceSansBold
+		lbl.TextSize = 12
+		lbl.TextXAlignment = Enum.TextXAlignment.Left
+		lbl.LayoutOrder = self.order
+		lbl.Parent = self.page
+		self.items[#self.items + 1] = {frame = lbl, search = titleText:lower()}
+	end
+
+	function builder:toggle(labelText, key, cb)
+		self.order += 1
+		local card = Instance.new("Frame")
+		card.Size = UDim2.new(1, 0, 0, 34)
+		card.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
+		card.LayoutOrder = self.order
+		card.Parent = self.page
+		Instance.new("UICorner", card).CornerRadius = UDim.new(0, 8)
+		local st = Instance.new("UIStroke", card)
+		st.Thickness = 1.2
+		st.Color = Color3.fromRGB(185, 175, 165)
+
+		local lbl = Instance.new("TextLabel")
+		lbl.Position = UDim2.new(0, 10, 0, 0)
+		lbl.Size = UDim2.new(1, -66, 1, 0)
+		lbl.BackgroundTransparency = 1
+		lbl.Text = labelText
+		lbl.TextColor3 = Color3.fromRGB(50, 40, 30)
+		lbl.Font = Enum.Font.SourceSansBold
+		lbl.TextSize = 13
+		lbl.TextXAlignment = Enum.TextXAlignment.Left
+		lbl.TextTruncate = Enum.TextTruncate.AtEnd
+		lbl.Parent = card
+
+		local btn = Instance.new("TextButton")
+		btn.AnchorPoint = Vector2.new(1, 0.5)
+		btn.Position = UDim2.new(1, -10, 0.5, 0)
+		btn.Size = UDim2.new(0, 46, 0, 22)
+		btn.Font = Enum.Font.FredokaOne
+		btn.TextSize = 11
+		btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		btn.Parent = card
+		Instance.new("UICorner", btn).CornerRadius = UDim.new(1, 0)
+
+		local function paint()
+			local on = S[key] == true
+			btn.Text = on and "ON" or "OFF"
+			btn.BackgroundColor3 = on and Color3.fromRGB(60, 175, 110) or Color3.fromRGB(160, 110, 95)
+		end
+		paint()
+
+		btn.MouseButton1Click:Connect(function()
+			S[key] = not S[key]
+			paint()
+			saveConfig()
+			if cb then pcall(cb, S[key]) end
+		end)
+
+		self.items[#self.items + 1] = {frame = card, search = (labelText .. " " .. tostring(key)):lower()}
+		return paint
+	end
+
+	function builder:choice(labelText, key, opts, cb)
+		self.order += 1
+		local card = Instance.new("Frame")
+		card.Size = UDim2.new(1, 0, 0, 34)
+		card.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
+		card.LayoutOrder = self.order
+		card.Parent = self.page
+		Instance.new("UICorner", card).CornerRadius = UDim.new(0, 8)
+		local st = Instance.new("UIStroke", card)
+		st.Thickness = 1.2
+		st.Color = Color3.fromRGB(185, 175, 165)
+
+		local lbl = Instance.new("TextLabel")
+		lbl.Position = UDim2.new(0, 10, 0, 0)
+		lbl.Size = UDim2.new(0.48, -10, 1, 0)
+		lbl.BackgroundTransparency = 1
+		lbl.Text = labelText
+		lbl.TextColor3 = Color3.fromRGB(50, 40, 30)
+		lbl.Font = Enum.Font.SourceSansBold
+		lbl.TextSize = 13
+		lbl.TextXAlignment = Enum.TextXAlignment.Left
+		lbl.TextTruncate = Enum.TextTruncate.AtEnd
+		lbl.Parent = card
+
+		local btn = Instance.new("TextButton")
+		btn.AnchorPoint = Vector2.new(1, 0.5)
+		btn.Position = UDim2.new(1, -10, 0.5, 0)
+		btn.Size = UDim2.new(0.48, -6, 0, 24)
+		btn.BackgroundColor3 = Color3.fromRGB(180, 95, 75)
+		btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		btn.Font = Enum.Font.FredokaOne
+		btn.TextSize = 11
+		btn.TextTruncate = Enum.TextTruncate.AtEnd
+		btn.Parent = card
+		Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 7)
+
+		local list = (type(opts) == "table" and #opts > 0) and opts or {tostring(S[key])}
+		local function paint()
+			btn.Text = tostring(S[key]) .. " ▸"
+		end
+		paint()
+
+		btn.MouseButton1Click:Connect(function()
+			local idx = table.find(list, S[key]) or 0
+			S[key] = list[(idx % #list) + 1]
+			paint()
+			saveConfig()
+			if cb then pcall(cb, S[key]) end
+		end)
+
+		self.items[#self.items + 1] = {frame = card, search = (labelText .. " " .. tostring(key)):lower()}
+		return paint
+	end
+
+	function builder:slider(labelText, key, minVal, maxVal, step, cb)
+		self.order += 1
+		step = step or 1
+		local card = Instance.new("Frame")
+		card.Size = UDim2.new(1, 0, 0, 44)
+		card.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
+		card.LayoutOrder = self.order
+		card.Parent = self.page
+		Instance.new("UICorner", card).CornerRadius = UDim.new(0, 8)
+		local st = Instance.new("UIStroke", card)
+		st.Thickness = 1.2
+		st.Color = Color3.fromRGB(185, 175, 165)
+
+		local lbl = Instance.new("TextLabel")
+		lbl.Position = UDim2.new(0, 10, 0, 4)
+		lbl.Size = UDim2.new(1, -80, 0, 16)
+		lbl.BackgroundTransparency = 1
+		lbl.Text = labelText
+		lbl.TextColor3 = Color3.fromRGB(50, 40, 30)
+		lbl.Font = Enum.Font.SourceSansBold
+		lbl.TextSize = 12
+		lbl.TextXAlignment = Enum.TextXAlignment.Left
+		lbl.TextTruncate = Enum.TextTruncate.AtEnd
+		lbl.Parent = card
+
+		local valLbl = Instance.new("TextLabel")
+		valLbl.AnchorPoint = Vector2.new(1, 0)
+		valLbl.Position = UDim2.new(1, -10, 0, 4)
+		valLbl.Size = UDim2.new(0, 64, 0, 16)
+		valLbl.BackgroundTransparency = 1
+		valLbl.Text = tostring(S[key])
+		valLbl.TextColor3 = Color3.fromRGB(180, 50, 30)
+		valLbl.Font = Enum.Font.FredokaOne
+		valLbl.TextSize = 12
+		valLbl.TextXAlignment = Enum.TextXAlignment.Right
+		valLbl.Parent = card
+
+		local trackBar = Instance.new("Frame")
+		trackBar.Position = UDim2.new(0, 10, 0, 28)
+		trackBar.Size = UDim2.new(1, -20, 0, 7)
+		trackBar.BackgroundColor3 = Color3.fromRGB(215, 205, 195)
+		trackBar.Parent = card
+		Instance.new("UICorner", trackBar).CornerRadius = UDim.new(1, 0)
+
+		local fill = Instance.new("Frame")
+		fill.Size = UDim2.new(0, 0, 1, 0)
+		fill.BackgroundColor3 = Color3.fromRGB(255, 130, 30)
+		fill.Parent = trackBar
+		Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
+
+		local function paint()
+			local cur = tonumber(S[key]) or minVal
+			cur = math.clamp(cur, minVal, maxVal)
+			S[key] = cur
+			valLbl.Text = tostring(cur)
+			local ratio = (maxVal > minVal) and ((cur - minVal) / (maxVal - minVal)) or 0
+			fill.Size = UDim2.new(math.clamp(ratio, 0, 1), 0, 1, 0)
+		end
+		paint()
+
+		local dragging = false
+		local function applyX(px)
+			local ratio = math.clamp((px - trackBar.AbsolutePosition.X) / math.max(1, trackBar.AbsoluteSize.X), 0, 1)
+			local raw = minVal + (maxVal - minVal) * ratio
+			local snapped = math.floor(raw / step + 0.5) * step
+			S[key] = math.clamp(snapped, minVal, maxVal)
+			paint()
+			saveConfig()
+			if cb then pcall(cb, S[key]) end
+		end
+
+		card.InputBegan:Connect(function(inp)
+			if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then
+				dragging = true
+				applyX(inp.Position.X)
+			end
+		end)
+		conn(UserInputService.InputChanged, function(inp)
+			if dragging and (inp.UserInputType == Enum.UserInputType.MouseMovement or inp.UserInputType == Enum.UserInputType.Touch) then
+				applyX(inp.Position.X)
+			end
+		end)
+		conn(UserInputService.InputEnded, function(inp)
+			if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then
+				dragging = false
+			end
+		end)
+
+		self.items[#self.items + 1] = {frame = card, search = (labelText .. " " .. tostring(key)):lower()}
+		return paint
+	end
+
+	function builder:input(labelText, key, placeholder, cb)
+		self.order += 1
+		local card = Instance.new("Frame")
+		card.Size = UDim2.new(1, 0, 0, 34)
+		card.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
+		card.LayoutOrder = self.order
+		card.Parent = self.page
+		Instance.new("UICorner", card).CornerRadius = UDim.new(0, 8)
+		local st = Instance.new("UIStroke", card)
+		st.Thickness = 1.2
+		st.Color = Color3.fromRGB(185, 175, 165)
+
+		local lbl = Instance.new("TextLabel")
+		lbl.Position = UDim2.new(0, 10, 0, 0)
+		lbl.Size = UDim2.new(0.42, -10, 1, 0)
+		lbl.BackgroundTransparency = 1
+		lbl.Text = labelText
+		lbl.TextColor3 = Color3.fromRGB(50, 40, 30)
+		lbl.Font = Enum.Font.SourceSansBold
+		lbl.TextSize = 13
+		lbl.TextXAlignment = Enum.TextXAlignment.Left
+		lbl.TextTruncate = Enum.TextTruncate.AtEnd
+		lbl.Parent = card
+
+		local box = Instance.new("TextBox")
+		box.AnchorPoint = Vector2.new(1, 0.5)
+		box.Position = UDim2.new(1, -10, 0.5, 0)
+		box.Size = UDim2.new(0.55, -6, 0, 24)
+		box.BackgroundColor3 = Color3.fromRGB(240, 245, 250)
+		box.Text = tostring(S[key] or "")
+		box.PlaceholderText = placeholder or ""
+		box.TextColor3 = Color3.fromRGB(40, 45, 55)
+		box.PlaceholderColor3 = Color3.fromRGB(130, 135, 145)
+		box.Font = Enum.Font.SourceSansBold
+		box.TextSize = 12
+		box.ClearTextOnFocus = false
+		box.Parent = card
+		Instance.new("UICorner", box).CornerRadius = UDim.new(0, 6)
+
+		box.FocusLost:Connect(function(enter)
+			S[key] = box.Text
+			saveConfig()
+			if cb then pcall(cb, box.Text, enter) end
+		end)
+
+		self.items[#self.items + 1] = {frame = card, search = (labelText .. " " .. tostring(key)):lower()}
+		return box
+	end
+
+	function builder:button(btnText, fn)
+		self.order += 1
+		local btn = Instance.new("TextButton")
+		btn.Size = UDim2.new(1, 0, 0, 32)
+		btn.BackgroundColor3 = Color3.fromRGB(180, 95, 75)
+		btn.Text = btnText
+		btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		btn.Font = Enum.Font.FredokaOne
+		btn.TextSize = 12
+		btn.LayoutOrder = self.order
+		btn.Parent = self.page
+		Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 8)
+
+		btn.MouseButton1Click:Connect(function()
+			task.spawn(fn)
+		end)
+
+		self.items[#self.items + 1] = {frame = btn, search = btnText:lower()}
+		return btn
+	end
+
+	function builder:info(initialText)
+		self.order += 1
+		local card = Instance.new("Frame")
+		card.Size = UDim2.new(1, 0, 0, 0)
+		card.AutomaticSize = Enum.AutomaticSize.Y
+		card.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
+		card.LayoutOrder = self.order
+		card.Parent = self.page
+		Instance.new("UICorner", card).CornerRadius = UDim.new(0, 8)
+		local st = Instance.new("UIStroke", card)
+		st.Thickness = 1.2
+		st.Color = Color3.fromRGB(185, 175, 165)
+
+		local padInner = Instance.new("UIPadding", card)
+		padInner.PaddingTop = UDim.new(0, 8)
+		padInner.PaddingBottom = UDim.new(0, 8)
+		padInner.PaddingLeft = UDim.new(0, 10)
+		padInner.PaddingRight = UDim.new(0, 10)
+
+		local lbl = Instance.new("TextLabel")
+		lbl.Size = UDim2.new(1, 0, 0, 0)
+		lbl.AutomaticSize = Enum.AutomaticSize.Y
+		lbl.BackgroundTransparency = 1
+		lbl.Text = initialText or ""
+		lbl.TextColor3 = Color3.fromRGB(70, 60, 50)
+		lbl.Font = Enum.Font.SourceSansBold
+		lbl.TextSize = 12
+		lbl.TextWrapped = true
+		lbl.TextXAlignment = Enum.TextXAlignment.Left
+		lbl.Parent = card
+
+		self.items[#self.items + 1] = {frame = card, search = (initialText or ""):lower()}
+		return function(txt)
+			lbl.Text = tostring(txt or "")
+		end
+	end
+
+	PagesMap[tabKey] = builder
+	return builder
+end
+
+-----------------------------------------------------------------
+-- إنشاء التبويبات في القائمة الجانبية
+-----------------------------------------------------------------
+local CatMain = AddCategoryHeader("MAIN", 1)
+local HomeBtn = AddTabButton("Home", "🏠", 2)
+local PlayBtn = AddTabButton("Play", "⚔️", 3)
+local BossesBtn = AddTabButton("Bosses", "👹", 4)
+local SummonBtn = AddTabButton("Summon", "✨", 5)
+local HeroesBtn = AddTabButton("Heroes", "🦸", 6)
+local GearPetsBtn = AddTabButton("GearPets", "🐾", 7)
+local GuildBtn = AddTabButton("Guild", "🛡️", 8)
+
+local CatSystem = AddCategoryHeader("SYSTEM", 9)
+local ExtrasBtn = AddTabButton("Extras", "🧩", 10)
+local SettingsBtn = AddTabButton("Settings", "⚙️", 11)
+
+-----------------------------------------------------------------
+-- صفحة Home (البطاقات الأصلية لـ ADK HUB + حالة السكربت)
+-----------------------------------------------------------------
+local HomePage = Instance.new("ScrollingFrame")
 HomePage.Name = "HomePage"
-HomePage.Position = UDim2.new(0, 12, 0, 46)
-HomePage.Size = UDim2.new(1, -24, 1, -54)
+HomePage.Size = UDim2.fromScale(1, 1)
 HomePage.BackgroundTransparency = 1
-HomePage.Parent = ContentPanel
+HomePage.BorderSizePixel = 0
+HomePage.ScrollBarThickness = 3
+HomePage.CanvasSize = UDim2.new(0, 0, 0, 240)
+HomePage.Visible = true
+HomePage.Parent = PagesContainer
+PagesMap["Home"] = {page = HomePage, items = {}}
 
 local StatusCard = Instance.new("Frame")
 StatusCard.Position = UDim2.new(0, 0, 0, 0)
-StatusCard.Size = UDim2.new(1, 0, 0, 104)
+StatusCard.Size = UDim2.new(1, 0, 0, 96)
 StatusCard.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
 StatusCard.Parent = HomePage
 Instance.new("UICorner", StatusCard).CornerRadius = UDim.new(0, 8)
-Instance.new("UIStroke", StatusCard).Color = Color3.fromRGB(180, 170, 160)
+local CardStroke = Instance.new("UIStroke", StatusCard)
+CardStroke.Thickness = 1.5
+CardStroke.Color = Color3.fromRGB(180, 170, 160)
 
 local CardTitle = Instance.new("TextLabel")
 CardTitle.Position = UDim2.new(0, 12, 0, 4)
@@ -591,65 +993,88 @@ LineDivider.Parent = StatusCard
 
 local StatusText1 = Instance.new("TextLabel")
 StatusText1.Position = UDim2.new(0, 12, 0, 30)
-StatusText1.Size = UDim2.new(1, -24, 0, 20)
+StatusText1.Size = UDim2.new(1, -24, 0, 18)
 StatusText1.BackgroundTransparency = 1
+StatusText1.Text = "Status: Idle"
 StatusText1.TextColor3 = Color3.fromRGB(90, 80, 70)
 StatusText1.Font = Enum.Font.SourceSansBold
-StatusText1.TextSize = 13
+StatusText1.TextSize = 12
 StatusText1.TextXAlignment = Enum.TextXAlignment.Left
+StatusText1.TextTruncate = Enum.TextTruncate.AtEnd
 StatusText1.Parent = StatusCard
 
 local StatusText2 = Instance.new("TextLabel")
-StatusText2.Position = UDim2.new(0, 12, 0, 52)
-StatusText2.Size = UDim2.new(1, -24, 0, 20)
+StatusText2.Position = UDim2.new(0, 12, 0, 50)
+StatusText2.Size = UDim2.new(1, -24, 0, 18)
 StatusText2.BackgroundTransparency = 1
-StatusText2.TextColor3 = Color3.fromRGB(180, 60, 40)
+StatusText2.Text = "Power: 0 · Gems: 0"
+StatusText2.TextColor3 = Color3.fromRGB(90, 80, 70)
 StatusText2.Font = Enum.Font.SourceSansBold
 StatusText2.TextSize = 12
-StatusText2.TextXAlignment = Enum.TextXAlignment.Left
+StatusText2.TextXAlignment = Enum2.TextXAlignment.Left
+StatusText2.TextTruncate = Enum.TextTruncate.AtEnd
 StatusText2.Parent = StatusCard
 
 local StatusText3 = Instance.new("TextLabel")
-StatusText3.Position = UDim2.new(0, 12, 0, 74)
-StatusText3.Size = UDim2.new(1, -24, 0, 20)
+StatusText3.Position = UDim2.new(0, 12, 0, 70)
+StatusText3.Size = UDim2.new(1, -24, 0, 18)
 StatusText3.BackgroundTransparency = 1
+StatusText3.Text = "Summons: 0 · Eggs: 0"
 StatusText3.TextColor3 = Color3.fromRGB(90, 80, 70)
 StatusText3.Font = Enum.Font.SourceSansBold
 StatusText3.TextSize = 12
 StatusText3.TextXAlignment = Enum.TextXAlignment.Left
+StatusText3.TextTruncate = Enum.TextTruncate.AtEnd
 StatusText3.Parent = StatusCard
 
-local KaitunCard = Instance.new("TextButton")
-KaitunCard.Position = UDim2.new(0, 0, 0, 110)
-KaitunCard.Size = UDim2.new(1, 0, 0, 32)
+local KaitunCard = Instance.new("Frame")
+KaitunCard.Position = UDim2.new(0, 0, 0, 102)
+KaitunCard.Size = UDim2.new(1, 0, 0, 54)
 KaitunCard.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
-KaitunCard.Text = ""
 KaitunCard.Parent = HomePage
 Instance.new("UICorner", KaitunCard).CornerRadius = UDim.new(0, 8)
-Instance.new("UIStroke", KaitunCard).Color = Color3.fromRGB(180, 170, 160)
+local KaitunStroke = Instance.new("UIStroke", KaitunCard)
+KaitunStroke.Thickness = 1.5
+KaitunStroke.Color = Color3.fromRGB(180, 170, 160)
 
 local KaitunTitle = Instance.new("TextLabel")
-KaitunTitle.Position = UDim2.new(0, 12, 0, 0)
-KaitunTitle.Size = UDim2.new(1, -24, 1, 0)
+KaitunTitle.Position = UDim2.new(0, 12, 0, 4)
+KaitunTitle.Size = UDim2.new(1, -24, 0, 18)
 KaitunTitle.BackgroundTransparency = 1
+KaitunTitle.Text = "⭐ Kaitun / Activity"
 KaitunTitle.TextColor3 = Color3.fromRGB(50, 40, 30)
 KaitunTitle.Font = Enum.Font.FredokaOne
-KaitunTitle.TextSize = 14
+KaitunTitle.TextSize = 13
 KaitunTitle.TextXAlignment = Enum.TextXAlignment.Left
 KaitunTitle.Parent = KaitunCard
 
+local KaitunLogLabel = Instance.new("TextLabel")
+KaitunLogLabel.Position = UDim2.new(0, 12, 0, 24)
+KaitunLogLabel.Size = UDim2.new(1, -24, 0, 24)
+KaitunLogLabel.BackgroundTransparency = 1
+KaitunLogLabel.Text = "Ready · Anime Pixel Legends Hub"
+KaitunLogLabel.TextColor3 = Color3.fromRGB(90, 80, 70)
+KaitunLogLabel.Font = Enum.Font.SourceSansBold
+KaitunLogLabel.TextSize = 12
+KaitunLogLabel.TextXAlignment = Enum.TextXAlignment.Left
+KaitunLogLabel.TextTruncate = Enum.TextTruncate.AtEnd
+KaitunLogLabel.Parent = KaitunCard
+
 local CreditsCard = Instance.new("Frame")
-CreditsCard.Position = UDim2.new(0, 0, 0, 148)
+CreditsCard.Position = UDim2.new(0, 0, 0, 162)
 CreditsCard.Size = UDim2.new(1, 0, 0, 74)
 CreditsCard.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
 CreditsCard.Parent = HomePage
 Instance.new("UICorner", CreditsCard).CornerRadius = UDim.new(0, 8)
-Instance.new("UIStroke", CreditsCard).Color = Color3.fromRGB(180, 170, 160)
+local CreditsStroke = Instance.new("UIStroke", CreditsCard)
+CreditsStroke.Thickness = 1.5
+CreditsStroke.Color = Color3.fromRGB(180, 170, 160)
 
 local CreditsTitle = Instance.new("TextLabel")
 CreditsTitle.Position = UDim2.new(0, 12, 0, 6)
 CreditsTitle.Size = UDim2.new(1, -24, 0, 20)
 CreditsTitle.BackgroundTransparency = 1
+CreditsTitle.Text = "© ADK HUB Credits & Discord"
 CreditsTitle.TextColor3 = Color3.fromRGB(50, 40, 30)
 CreditsTitle.Font = Enum.Font.FredokaOne
 CreditsTitle.TextSize = 14
@@ -660,6 +1085,7 @@ local CreditsOwner = Instance.new("TextLabel")
 CreditsOwner.Position = UDim2.new(0, 12, 0, 26)
 CreditsOwner.Size = UDim2.new(1, -24, 0, 18)
 CreditsOwner.BackgroundTransparency = 1
+CreditsOwner.Text = "All rights reserved © ADK HUB"
 CreditsOwner.TextColor3 = Color3.fromRGB(90, 80, 70)
 CreditsOwner.Font = Enum.Font.SourceSansBold
 CreditsOwner.TextSize = 13
@@ -670,6 +1096,7 @@ local DiscordLabel = Instance.new("TextLabel")
 DiscordLabel.Position = UDim2.new(0, 12, 0, 46)
 DiscordLabel.Size = UDim2.new(1, -135, 0, 20)
 DiscordLabel.BackgroundTransparency = 1
+DiscordLabel.Text = "Discord: discord.gg/783xPRJWuE"
 DiscordLabel.TextColor3 = Color3.fromRGB(88, 101, 242)
 DiscordLabel.Font = Enum.Font.SourceSansBold
 DiscordLabel.TextSize = 13
@@ -680,6 +1107,7 @@ local CopyDiscordBtn = Instance.new("TextButton")
 CopyDiscordBtn.Position = UDim2.new(1, -116, 0, 42)
 CopyDiscordBtn.Size = UDim2.new(0, 104, 0, 24)
 CopyDiscordBtn.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
+CopyDiscordBtn.Text = "📋 Copy Link"
 CopyDiscordBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 CopyDiscordBtn.Font = Enum.Font.FredokaOne
 CopyDiscordBtn.TextSize = 12
@@ -705,130 +1133,16 @@ CopyDiscordBtn.MouseButton1Click:Connect(function()
 	end)
 end)
 
--- ======================== GUARD PAGE ========================
-local GuardPage = Instance.new("ScrollingFrame")
-GuardPage.Name = "GuardPage"
-GuardPage.Position = UDim2.new(0, 12, 0, 46)
-GuardPage.Size = UDim2.new(1, -24, 1, -54)
-GuardPage.BackgroundTransparency = 1
-GuardPage.ScrollBarThickness = 3
-GuardPage.CanvasSize = UDim2.new(0, 0, 0, 320)
-GuardPage.Visible = false
-GuardPage.Parent = ContentPanel
-
-local GuardListLayout = Instance.new("UIListLayout")
-GuardListLayout.SortOrder = Enum.SortOrder.LayoutOrder
-GuardListLayout.Padding = UDim.new(0, 6)
-GuardListLayout.Parent = GuardPage
-
-local ToggleControls = {}
-
-local function CreateGuardToggle(langKey, order, defaultVal, onToggle)
-	local row = Instance.new("Frame")
-	row.Size = UDim2.new(1, -4, 0, 34)
-	row.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
-	row.LayoutOrder = order
-	row.Parent = GuardPage
-	Instance.new("UICorner", row).CornerRadius = UDim.new(0, 8)
-	Instance.new("UIStroke", row).Color = Color3.fromRGB(180, 170, 160)
-
-	local label = Instance.new("TextLabel")
-	label.Position = UDim2.new(0, 12, 0, 0)
-	label.Size = UDim2.new(1, -64, 1, 0)
-	label.BackgroundTransparency = 1
-	label.Text = Translations[CurrentLang][langKey]
-	label.TextColor3 = Color3.fromRGB(50, 40, 30)
-	label.Font = Enum.Font.SourceSansBold
-	label.TextSize = 14
-	label.TextXAlignment = Enum.TextXAlignment.Left
-	label.Parent = row
-
-	local track = Instance.new("Frame")
-	track.Size = UDim2.new(0, 40, 0, 20)
-	track.Position = UDim2.new(1, -50, 0.5, -10)
-	track.BackgroundColor3 = defaultVal and Color3.fromRGB(255, 130, 30) or Color3.fromRGB(185, 175, 165)
-	track.Parent = row
-	Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
-
-	local knob = Instance.new("Frame")
-	knob.Size = UDim2.new(0, 16, 0, 16)
-	knob.Position = defaultVal and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8)
-	knob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-	knob.Parent = track
-	Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)
-
-	local state = defaultVal
-	local btn = Instance.new("TextButton")
-	btn.Size = UDim2.new(1, 0, 1, 0)
-	btn.BackgroundTransparency = 1
-	btn.Text = ""
-	btn.Parent = row
-
-	local function SetVisual(val)
-		state = val
-		TweenService:Create(track, TweenInfo.new(0.18), {
-			BackgroundColor3 = state and Color3.fromRGB(255, 130, 30) or Color3.fromRGB(185, 175, 165)
-		}):Play()
-		TweenService:Create(knob, TweenInfo.new(0.18), {
-			Position = state and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8)
-		}):Play()
-	end
-
-	btn.MouseButton1Click:Connect(function()
-		SetVisual(not state)
-		onToggle(state)
-	end)
-
-	table.insert(ToggleControls, {
-		Frame = row,
-		Label = label,
-		LangKey = langKey,
-		SetVisual = SetVisual,
-	})
-
-	return SetVisual
-end
-
-CreateGuardToggle("tMaxGuard", 1, true, function(v) Config.MaxGuard = v end)
-CreateGuardToggle("tAntiVoid", 2, true, function(v) Config.AntiVoid = v end)
-CreateGuardToggle("tAntiKnockback", 3, true, function(v) Config.AntiKnockback = v end)
-CreateGuardToggle("tAntiAFK", 4, true, function(v) Config.AntiAFK = v end)
-local SetESPUI = CreateGuardToggle("tEggESP", 5, false, function(v)
-	Config.EggESP = v
-	if v then UpdateESP() else ClearESP() end
-end)
-CreateGuardToggle("tSafeFly", 6, false, function(v)
-	Config.SafeFly = v
-	if v then StartSafeFly() else StopSafeFly() end
-end)
-
-local RescueBtn = Instance.new("TextButton")
-RescueBtn.Size = UDim2.new(1, -4, 0, 34)
-RescueBtn.BackgroundColor3 = Color3.fromRGB(60, 140, 190)
-RescueBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-RescueBtn.Font = Enum.Font.FredokaOne
-RescueBtn.TextSize = 13
-RescueBtn.LayoutOrder = 7
-RescueBtn.Parent = GuardPage
-Instance.new("UICorner", RescueBtn).CornerRadius = UDim.new(0, 8)
-RescueBtn.MouseButton1Click:Connect(RescueToSafeSpot)
-
-local quickComboState = false
-KaitunCard.MouseButton1Click:Connect(function()
-	quickComboState = not quickComboState
-	Config.EggESP = quickComboState
-	SetESPUI(quickComboState)
-	if quickComboState then UpdateESP() else ClearESP() end
-end)
-
--- ======================== SETTINGS PAGE ========================
+-----------------------------------------------------------------
+-- صفحة Settings (اللغة)
+-----------------------------------------------------------------
 local SettingsPage = Instance.new("Frame")
 SettingsPage.Name = "SettingsPage"
-SettingsPage.Position = UDim2.new(0, 12, 0, 46)
-SettingsPage.Size = UDim2.new(1, -24, 1, -54)
+SettingsPage.Size = UDim2.fromScale(1, 1)
 SettingsPage.BackgroundTransparency = 1
 SettingsPage.Visible = false
-SettingsPage.Parent = ContentPanel
+SettingsPage.Parent = PagesContainer
+PagesMap["Settings"] = {page = SettingsPage, items = {}}
 
 local LangCard = Instance.new("Frame")
 LangCard.Position = UDim2.new(0, 0, 0, 0)
@@ -836,12 +1150,15 @@ LangCard.Size = UDim2.new(1, 0, 0, 165)
 LangCard.BackgroundColor3 = Color3.fromRGB(255, 252, 245)
 LangCard.Parent = SettingsPage
 Instance.new("UICorner", LangCard).CornerRadius = UDim.new(0, 8)
-Instance.new("UIStroke", LangCard).Color = Color3.fromRGB(180, 170, 160)
+local LangStroke = Instance.new("UIStroke", LangCard)
+LangStroke.Thickness = 1.5
+LangStroke.Color = Color3.fromRGB(180, 170, 160)
 
 local LangCardTitle = Instance.new("TextLabel")
 LangCardTitle.Position = UDim2.new(0, 12, 0, 6)
 LangCardTitle.Size = UDim2.new(1, -24, 0, 22)
 LangCardTitle.BackgroundTransparency = 1
+LangCardTitle.Text = "⚙️ Language Settings"
 LangCardTitle.TextColor3 = Color3.fromRGB(50, 40, 30)
 LangCardTitle.Font = Enum.Font.FredokaOne
 LangCardTitle.TextSize = 14
@@ -852,6 +1169,7 @@ local LangDescLabel = Instance.new("TextLabel")
 LangDescLabel.Position = UDim2.new(0, 12, 0, 32)
 LangDescLabel.Size = UDim2.new(1, -24, 0, 20)
 LangDescLabel.BackgroundTransparency = 1
+LangDescLabel.Text = "Choose Hub Language:"
 LangDescLabel.TextColor3 = Color3.fromRGB(90, 80, 70)
 LangDescLabel.Font = Enum.Font.SourceSansBold
 LangDescLabel.TextSize = 13
@@ -888,10 +1206,8 @@ for _, opt in ipairs(LanguageOptions) do
 	lBtn.LayoutOrder = opt.order
 	lBtn.Parent = LangButtonsContainer
 	Instance.new("UICorner", lBtn).CornerRadius = UDim.new(0, 8)
-
-	local lStroke = Instance.new("UIStroke")
+	local lStroke = Instance.new("UIStroke", lBtn)
 	lStroke.Thickness = 1.5
-	lStroke.Parent = lBtn
 
 	lBtn.MouseButton1Click:Connect(function()
 		CurrentLang = opt.code
@@ -903,10 +1219,18 @@ end
 
 local function GetLocalizedTabName(tabKey)
 	local t = Translations[CurrentLang]
-	if tabKey == "Home" then return t.tabHome end
-	if tabKey == "Guard" then return t.tabGuard end
-	if tabKey == "Settings" then return t.tabSettings end
-	return tabKey
+	local map = {
+		Home = t.tabHome,
+		Play = t.tabPlay,
+		Bosses = t.tabBosses,
+		Summon = t.tabSummon,
+		Heroes = t.tabHeroes,
+		GearPets = t.tabGearPets,
+		Guild = t.tabGuild,
+		Extras = t.tabExtras,
+		Settings = t.tabSettings,
+	}
+	return map[tabKey] or tabKey
 end
 
 local function RefreshTabVisuals()
@@ -921,28 +1245,17 @@ end
 
 ApplyLanguage = function()
 	local t = Translations[CurrentLang]
-
 	CatMain.Text = t.catMain
 	CatSystem.Text = t.catSystem
 	SearchBox.PlaceholderText = t.searchPlaceholder
 	CardTitle.Text = t.statusTitle
-	StatusText1.Text = t.statusLine1
-	StatusText2.Text = t.statusLine2
-	StatusText3.Text = t.statusLine3
 	KaitunTitle.Text = t.kaitunTitle
-
 	CreditsTitle.Text = t.creditsTitle
 	CreditsOwner.Text = t.creditsOwner
 	DiscordLabel.Text = t.discordLabel
 	if not isCopiedState then
 		CopyDiscordBtn.Text = t.copyBtn
 	end
-
-	for _, ctrl in ipairs(ToggleControls) do
-		ctrl.Label.Text = t[ctrl.LangKey]
-	end
-	RescueBtn.Text = t.btnSafeRescue
-
 	LangCardTitle.Text = t.settingsTitle
 	LangDescLabel.Text = t.languageDesc
 
@@ -956,44 +1269,55 @@ ApplyLanguage = function()
 	RefreshTabVisuals()
 end
 
-SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
-	local q = string.lower(SearchBox.Text)
-	if q ~= "" and ActiveTabKey ~= "Guard" then
-		ActiveTabKey = "Guard"
-		HomePage.Visible = false
-		GuardPage.Visible = true
-		SettingsPage.Visible = false
-		RefreshTabVisuals()
+local function ApplySearchFilter()
+	local q = SearchBox.Text:lower():gsub("^%s+", ""):gsub("%s+$", "")
+	local builder = PagesMap[ActiveTabKey]
+	if not builder or not builder.items then return end
+	for _, entry in ipairs(builder.items) do
+		if entry.frame and entry.frame.Parent then
+			entry.frame.Visible = (q == "" or string.find(entry.search, q, 1, true) ~= nil)
+		end
 	end
-	for _, ctrl in ipairs(ToggleControls) do
-		local txt = string.lower(ctrl.Label.Text)
-		ctrl.Frame.Visible = (q == "" or string.find(txt, q) ~= nil)
-	end
-end)
+end
+
+SearchBox:GetPropertyChangedSignal("Text"):Connect(ApplySearchFilter)
 
 local function SwitchTab(tabKey)
 	ActiveTabKey = tabKey
-	HomePage.Visible = (tabKey == "Home")
-	GuardPage.Visible = (tabKey == "Guard")
-	SettingsPage.Visible = (tabKey == "Settings")
+	for k, b in pairs(PagesMap) do
+		if b.page then
+			b.page.Visible = (k == tabKey)
+		end
+	end
+	SearchBox.Text = ""
+	ApplySearchFilter()
 	RefreshTabVisuals()
 end
 
 HomeBtn.MouseButton1Click:Connect(function() SwitchTab("Home") end)
-GuardBtn.MouseButton1Click:Connect(function() SwitchTab("Guard") end)
+PlayBtn.MouseButton1Click:Connect(function() SwitchTab("Play") end)
+BossesBtn.MouseButton1Click:Connect(function() SwitchTab("Bosses") end)
+SummonBtn.MouseButton1Click:Connect(function() SwitchTab("Summon") end)
+HeroesBtn.MouseButton1Click:Connect(function() SwitchTab("Heroes") end)
+GearPetsBtn.MouseButton1Click:Connect(function() SwitchTab("GearPets") end)
+GuildBtn.MouseButton1Click:Connect(function() SwitchTab("Guild") end)
+ExtrasBtn.MouseButton1Click:Connect(function() SwitchTab("Extras") end)
 SettingsBtn.MouseButton1Click:Connect(function() SwitchTab("Settings") end)
 
 ApplyLanguage()
 
+-- أنيميشن الإغلاق والتصغير
 CloseBtn.MouseButton1Click:Connect(function()
-	ClearESP()
-	StopSafeFly()
 	local closeTween = TweenService:Create(MainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.In), {
 		Size = UDim2.new(0, 0, 0, 0)
 	})
 	closeTween:Play()
 	closeTween.Completed:Connect(function()
-		ScreenGui:Destroy()
+		if H.Unload then
+			H.Unload()
+		else
+			ScreenGui:Destroy()
+		end
 	end)
 end)
 
@@ -1024,67 +1348,286 @@ MinBtn.MouseButton1Click:Connect(function()
 	end
 end)
 
-UserInputService.InputBegan:Connect(function(input, gpe)
-	if gpe then return end
-	if input.KeyCode == Enum.KeyCode.RightShift then
-		MainFrame.Visible = not MainFrame.Visible
+-----------------------------------------------------------------
+-- منطق لعبة Anime Pixel Legends
+-----------------------------------------------------------------
+local IsAPL = (game.GameId == 10774764208)
+if not game:IsLoaded() then
+	pcall(function() game.Loaded:Wait() end)
+end
+
+local R = ReplicatedStorage:FindFirstChild("Remotes")
+local function callRemote(name, ...)
+	if not IsAPL or not R or tostring(name):find("Admin") then
+		return nil
 	end
-end)
-
-local frameCount = 0
-local lastCheck = os.clock()
-local startTime = os.time()
-
-RunService.RenderStepped:Connect(function()
-	frameCount = frameCount + 1
-	local now = os.clock()
-	if now - lastCheck >= 1 then
-		local fps = math.floor(frameCount / (now - lastCheck))
-		local ping = math.floor(Stats.Network.ServerStatsItem["Data Ping"]:GetValue())
-		local elapsed = os.time() - startTime
-		local mins = math.floor(elapsed / 60)
-		local secs = elapsed % 60
-
-		PillText.Text = string.format(Translations[CurrentLang].topBarFormat, fps, ping, mins, secs)
-
-		frameCount = 0
-		lastCheck = now
+	local rem = R:FindFirstChild(name)
+	if not (rem and rem:IsA("RemoteFunction")) then
+		return nil
 	end
-end)
-
-task.spawn(function()
-	while task.wait(6) do
-		if Config.EggESP then
-			UpdateESP()
-		end
+	local okCall, res = pcall(rem.InvokeServer, rem, ...)
+	if okCall and type(res) == "table" then
+		return res
 	end
-end)
+	return nil
+end
 
-task.spawn(function()
-	while task.wait(0.5) do
-		local root = GetRoot()
-		local hum = GetHumanoid()
+local function fireRemote(name, ...)
+	if not IsAPL or not R then
+		return
+	end
+	local rem = R:FindFirstChild(name)
+	if rem and rem:IsA("RemoteEvent") then
+		pcall(rem.FireServer, rem, ...)
+	end
+end
 
-		if root and hum and hum.FloorMaterial ~= Enum.Material.Air and root.Position.Y > (Workspace.FallenPartsDestroyHeight + 18) then
-			lastSafeCFrame = root.CFrame
-		end
+local function isOk(res)
+	return type(res) == "table" and res.ok ~= false
+end
 
-		if Config.MaxGuard and hum and hum.MaxHealth > 0 and hum.Health < hum.MaxHealth * Config.LowHPThreshold and lastSafeCFrame then
-			RescueToSafeSpot()
-			task.wait(1.5)
-		end
+local function getMod(folder, n)
+	if not IsAPL then
+		return nil
+	end
+	local f = ReplicatedStorage:FindFirstChild(folder)
+	local m = f and f:FindFirstChild(n)
+	return (m and m:IsA("ModuleScript")) and side(require, m) or nil
+end
 
-		if Config.AntiVoid and root and root.Position.Y < (Workspace.FallenPartsDestroyHeight + 14) and lastSafeCFrame then
-			RescueToSafeSpot()
-			task.wait(1.2)
-		end
+local function callMod(tbl, fn, ...)
+	local f = type(tbl) == "table" and tbl[fn]
+	if type(f) ~= "function" then
+		return nil
+	end
+	return side(f, ...)
+end
 
-		if Config.AntiKnockback and root and not Flying then
-			local vel = root.AssemblyLinearVelocity
-			if vel.Magnitude > 125 then
-				root.AssemblyLinearVelocity = Vector3.zero
-				root.AssemblyAngularVelocity = Vector3.zero
+local GM = {}
+for _, n in ipairs({"Story", "Defs", "Raid", "BossRush", "ElemRush", "WorldBoss", "Tavern", "Ramen", "Pets", "Meta", "Guild", "TokenShop", "SkillTree", "Balance", "Crests", "Equip", "Arena"}) do
+	GM[n] = getMod("Shared", n)
+end
+GM.BannerUI = getMod("Client", "BannerUI")
+
+local function nowSec()
+	return math.floor(workspace:GetServerTimeNow())
+end
+
+local D = {}
+if IsAPL and R then
+	local UIm = getMod("Client", "UI")
+	if UIm and getupvalues then
+		pcall(function()
+			for _, x in pairs(getupvalues(UIm.OnData)) do
+				if type(x) == "table" and type(rawget(x, "gems")) == "number" and type(rawget(x, "owned")) == "table" then
+					D = x
+				end
 			end
+		end)
+	end
+	local dataEv = R:FindFirstChild("Data")
+	if dataEv and dataEv:IsA("RemoteEvent") then
+		conn(dataEv.OnClientEvent, function(payload)
+			if type(payload) == "table" then
+				D = payload
+			end
+		end)
+	end
+end
+
+local function ownedList()
+	local t = {}
+	for k in pairs(D.owned or {}) do
+		t[#t + 1] = k
+	end
+	return t
+end
+
+local function charDef(k)
+	return GM.Defs and GM.Defs.Chars and GM.Defs.Chars[k]
+end
+
+local function charRarity(k)
+	local c = charDef(k)
+	return c and c.rarity or 0
+end
+
+local function charName(k)
+	local c = charDef(k)
+	return c and c.name or tostring(k)
+end
+
+local function getPower()
+	return tonumber(LocalPlayer:GetAttribute("Power")) or 0
+end
+
+local SES = {
+	gems0 = nil,
+	spent = 0,
+	summons = 0,
+	revives = 0,
+	losses = 0,
+	restUntil = 0,
+	log = {},
+}
+
+local function note(msg)
+	table.insert(SES.log, 1, os.date("%H:%M ") .. tostring(msg))
+	if #SES.log > 8 then
+		table.remove(SES.log)
+	end
+	KaitunLogLabel.Text = SES.log[1]
+end
+
+local function canSpend(cost)
+	if (D.gems or 0) - cost < S.GemReserve then
+		return false
+	end
+	if S.GemCap > 0 and SES.spent + cost > S.GemCap then
+		return false
+	end
+	return true
+end
+
+local B = {
+	mode = "infinite",
+	st = nil,
+	since = os.clock(),
+	rushBosses = 0,
+	busy = false,
+	last = {},
+}
+
+local MODE_KEYS = {"story", "raid", "gboss", "erush", "duel", "rush", "dg", "arena", "wb", "sb", "secret"}
+local function modeOf(p)
+	if type(p) ~= "table" then
+		return "infinite"
+	end
+	for _, k in ipairs(MODE_KEYS) do
+		if p[k] then
+			return k
 		end
 	end
-end)
+	return "infinite"
+end
+
+local LEAVE_MAP = {rushend = "BossRush", raidend = "Raid", erushend = "Elem", arenaend = "Arena", dgend = "Dungeon"}
+local handlers = {}
+
+if IsAPL and R then
+	local bEv = R:FindFirstChild("Battle")
+	if bEv and bEv:IsA("RemoteEvent") then
+		conn(bEv.OnClientEvent, function(k, p)
+			if k == "state" then
+				local m = modeOf(p)
+				if m ~= B.mode then
+					B.since = os.clock()
+					if m == "rush" then
+						B.rushBosses = 0
+					end
+				end
+				B.mode, B.st = m, p
+			elseif LEAVE_MAP[k] then
+				local rName = LEAVE_MAP[k] == "BossRush" and "Rush" or LEAVE_MAP[k]
+				task.delay(2.5, function()
+					callRemote(rName, "leave")
+				end)
+			end
+			local h = handlers[k]
+			if h then
+				task.spawn(pcall, h, p)
+			end
+		end)
+	end
+end
+
+local function isIdle()
+	return B.mode == "infinite" and not B.busy
+end
+
+local function optSet(key, val)
+	fireRemote("Setting", "opt", {key, val})
+	if type(D.opts) == "table" then
+		D.opts[key] = val
+	end
+end
+
+local function speedOptions()
+	local mx = tonumber(callMod(GM.Defs, "MaxSpeed", D)) or 1
+	local t = {"Fastest unlocked"}
+	for i = 1, math.max(1, math.floor(mx)) do
+		t[#t + 1] = i .. "x"
+	end
+	t[#t + 1] = "Off"
+	return t
+end
+
+local function applySpeed()
+	if S.SpeedPick == "Off" then
+		return
+	end
+	local mx = tonumber(callMod(GM.Defs, "MaxSpeed", D)) or 1
+	local want = (S.SpeedPick == "Fastest unlocked") and mx or (tonumber(tostring(S.SpeedPick):match("%d+")) or 1)
+	want = math.clamp(want, 1, mx)
+	if D.speed ~= want then
+		fireRemote("Setting", "speed", want)
+	end
+end
+
+-- Mode Queue
+local Q = {}
+local qNext = {}
+local function refuse(n, secs)
+	qNext[n] = os.clock() + (secs or 60)
+end
+
+local function storyDiffOptions()
+	local t = {"Auto"}
+	for _, d in ipairs(GM.Story and GM.Story.Diffs or {}) do
+		t[#t + 1] = d.name
+	end
+	return t
+end
+
+local function diffIndex(name, list)
+	for i, d in ipairs(list or {}) do
+		if d.name == name then
+			return i
+		end
+	end
+	return 1
+end
+
+Q.Story = {
+	on = function() return S.Story ~= "Off" end,
+	ready = function() return os.clock() >= SES.restUntil end,
+	start = function()
+		local St = GM.Story
+		if not St then return false end
+		local di, stage
+		if S.Story == "Progress" then
+			if S.StoryDiff == "Auto" then
+				di, stage = callMod(St, "Continue", D)
+			else
+				di = diffIndex(S.StoryDiff, St.Diffs)
+				stage = callMod(St, "Next", callMod(St, "Prog", D, di))
+			end
+		else
+			di = (S.StoryDiff == "Auto") and 1 or diffIndex(S.StoryDiff, St.Diffs)
+			stage = S.StoryStage
+		end
+		di, stage = tonumber(di) or 1, tonumber(stage) or 1
+		local rec = tonumber(callMod(St, "RecPower", stage, di)) or 0
+		if rec > 0 and getPower() < rec * S.PowerGate / 100 then
+			refuse("Story", 120)
+			B.last.Story = "power gate"
+			return false
+		end
+		local autoMode = (S.Story == "Repeat") and "repeat" or true
+		if D.storyAuto ~= autoMode then
+			fireRemote("Setting", "storyAuto", autoMode)
+			D.storyAuto = autoMode
+		end
+		local diffId = St.Diffs and St.Diffs[di] and St.Diffs[di].id or di
+		local res = callRemote("Story", "start", stage, diffId)
+		B.last.Story = (isOk(res) and "started " or "
