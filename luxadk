@@ -1,859 +1,1362 @@
-local _0x2A86 = game:GetService(string.char(80,108,97,121,101,114,115))
-local _0x0879 = game:GetService(string.char(72,116,116,112,83,101,114,118,105,99,101))
-local _0xF61A = game:GetService(string.char(83,116,97,114,116,101,114,71,117,105))
-local _0x9083 = game:GetService(string.char(85,115,101,114,73,110,112,117,116,83,101,114,118,105,99,101))
-local _0xDBF9 = game:GetService(string.char(84,119,101,101,110,83,101,114,118,105,99,101))
-local _0xBCBA = game:GetService(string.char(82,117,110,83,101,114,118,105,99,101))
-local _0x6F89 = game:GetService(string.char(82,101,112,108,105,99,97,116,101,100,83,116,111,114,97,103,101))
-local _0xC9DA = game:GetService(string.char(76,105,103,104,116,105,110,103))
-local _0x3C55 = game:GetService(string.char(84,101,108,101,112,111,114,116,83,101,114,118,105,99,101))
-local _0x4686 = _0x2A86.LocalPlayer
-local _0xA7FE = _0x4686
-local _0x4165 = {
-Title =string.char(65,68,75,32,72,85,66),
-Discord =string.char(104,116,116,112,115,58,47,47,100,105,115,99,111,114,100,46,103,103,47,71,115,97,80,78,114,82,75,100,54),
-TargetUsername =string.char(108,100,108,95,49,54,48,49,48,48),
-CacheFile =string.char(108,117,120,95,102,111,108,108,111,119,95,99,97,99,104,101,95,118,50,46,106,115,111,110),
-BackgroundId =string.char(57,48,56,57,54,55,48,54,52,48,48,57,51,56),LogoId =string.char(49,51,52,48,51,49,48,57,54,54,51,56,55,51,48),UseThumbFallback = true,
-BackgroundTransparency = 0.25,
-Accent = Color3.fromRGB(180, 160, 255),
-Panel = Color3.fromRGB(45, 38, 66),
-Card = Color3.fromRGB(32, 26, 48),
-DefaultLang =string.char(65,82),}
-local _0x68E2 = Color3.new(1, 1, 1)
-local _0x844A = UDim2.fromOffset(620, 470)
-local _0x70A5 = UDim2.fromScale(0.5, 0.5)
-local _0xE48E = {
-AR = {
-TabInfo =string.char(217,133,216,185,217,132,217,136,217,133,216,167,216,170),
-TabMain =string.char(216,177,216,166,217,138,216,179,217,138),
-TabEmotes =string.char(216,167,217,132,216,177,217,130,216,181,216,167,216,170),
-TabVision =string.char(216,167,217,132,216,177,216,164,217,138,216,169),
-TabMurder =string.char(216,167,217,132,217,130,216,167,216,170,217,132),
-TabSheriff =string.char(216,167,217,132,216,180,216,177,217,138,217,129),
-TabFling =string.char(216,167,217,132,217,129,217,132,217,134,217,130),
-TabPlayer =string.char(216,167,217,132,217,132,216,167,216,185,216,168),
-TabSettings =string.char(216,167,217,132,217,132,216,186,216,169),
-Community =string.char(216,167,217,132,217,133,216,172,216,170,217,133,216,185),
-CopyDiscord =string.char(217,134,216,179,216,174,32,216,177,216,167,216,168,216,183,32,216,167,217,132,216,175,216,179,217,131,217,136,216,177,216,175),
-CopiedDiscord =string.char(216,170,217,133,32,217,134,216,179,216,174,32,216,177,216,167,216,168,216,183,32,216,167,217,132,216,175,216,179,217,131,217,136,216,177,216,175,32,226,156,147),
-CoinFarm =string.char(65,117,116,111,32,67,111,105,110,32,70,97,114,109),
-TPMap =string.char(216,167,217,132,216,167,217,134,216,170,217,130,216,167,217,132,32,216,167,217,132,217,132,216,173,216,184,217,138,32,217,132,217,132,217,133,216,167,216,168),
-AutoGetGun =string.char(216,172,217,132,216,168,32,216,167,217,132,216,179,217,132,216,167,216,173,32,216,167,217,132,216,179,216,167,217,130,216,183,32,216,170,217,132,217,130,216,167,216,166,217,138,216,167,217,139),
-EmotesSection =string.char(216,177,217,130,216,181,216,167,216,170,32,77,77,50),
-VisionSection =string.char(216,167,217,132,216,177,216,164,217,138,216,169,32,217,136,32,69,83,80),
-ESPToggle =string.char(216,170,217,129,216,185,217,138,217,132,32,76,117,120,45,65,100,107,32,69,83,80),
-ESPNames =string.char(216,165,216,184,217,135,216,167,216,177,32,216,163,216,179,217,133,216,167,216,161,32,216,167,217,132,217,132,216,167,216,185,216,168,217,138,217,134),
-ESPDist =string.char(216,165,216,184,217,135,216,167,216,177,32,216,167,217,132,217,133,216,179,216,167,217,129,216,169),
-GunESP =string.char(217,131,216,167,216,180,217,129,32,216,167,217,132,216,179,217,132,216,167,216,173,32,216,167,217,132,216,179,216,167,217,130,216,183),
-NoFog =string.char(216,165,216,178,216,167,217,132,216,169,32,216,167,217,132,216,182,216,168,216,167,216,168),
-FullBright =string.char(216,167,217,132,216,165,216,182,216,167,216,161,216,169,32,216,167,217,132,217,131,216,167,217,133,217,132,216,169),
-Xray =string.char(216,167,217,132,216,177,216,164,217,138,216,169,32,216,185,216,168,216,177,32,216,167,217,132,216,172,216,175,216,177,216,167,217,134),
-UnXray =string.char(216,165,217,132,216,186,216,167,216,161,32,216,167,217,132,216,177,216,164,217,138,216,169,32,216,185,216,168,216,177,32,216,167,217,132,216,172,216,175,216,177,216,167,217,134),
-MurderSection =string.char(216,167,217,132,217,130,216,167,216,170,217,132),
-HitboxSize =string.char(216,173,216,172,217,133,32,216,167,217,132,217,128,32,72,105,116,98,111,120,32,40,53,32,45,32,53,48,41),
-HitboxToggle =string.char(216,170,217,129,216,185,217,138,217,132,32,216,170,217,131,216,168,217,138,216,177,32,216,167,217,132,217,128,32,72,105,116,98,111,120),
-KillAll =string.char(216,178,216,177,32,75,73,76,76,32,65,76,76,32,216,167,217,132,216,180,216,167,216,180,216,169),
-TPSheriff =string.char(216,167,217,132,216,167,217,134,216,170,217,130,216,167,217,132,32,216,174,217,132,217,129,32,216,167,217,132,216,180,216,177,217,138,217,129),
-PullPlayers =string.char(216,179,216,173,216,168,32,216,172,217,133,217,138,216,185,32,216,167,217,132,217,132,216,167,216,185,216,168,217,138,217,134,32,217,132,217,132,216,179,217,131,217,138,217,134),
-AutoKillSheriff =string.char(217,130,216,170,216,167,217,132,32,216,167,217,132,216,180,216,177,217,138,217,129,32,216,170,217,132,217,130,216,167,216,166,217,138,216,167,217,139),
-SheriffSection =string.char(216,167,217,132,216,180,216,177,217,138,217,129),
-ShootMurder =string.char(216,178,216,177,32,83,72,79,79,84,32,77,85,82,68,69,82),
-GetGunBtn =string.char(216,178,216,177,32,216,172,217,132,216,168,32,216,167,217,132,216,179,217,132,216,167,216,173,32,216,167,217,132,216,185,216,167,216,166,217,133),
-TPGun =string.char(216,167,217,132,216,167,217,134,216,170,217,130,216,167,217,132,32,217,132,217,133,217,131,216,167,217,134,32,216,167,217,132,216,179,217,132,216,167,216,173,32,216,167,217,132,216,179,216,167,217,130,216,183),
-TPSafe =string.char(216,167,217,132,216,167,217,134,216,170,217,130,216,167,217,132,32,216,168,216,185,217,138,216,175,216,167,217,139,32,216,185,217,134,32,216,167,217,132,217,130,216,167,216,170,217,132),
-FlingSection =string.char(216,167,217,132,217,129,217,132,217,134,217,130,216,167,216,170),
-TouchFling =string.char(216,170,217,129,216,185,217,138,217,132,32,84,111,117,99,104,32,70,108,105,110,103),
-FlingMurder =string.char(217,129,217,132,217,134,217,130,32,217,136,217,130,216,170,217,132,32,216,167,217,132,217,130,216,167,216,170,217,132),
-FlingSheriff =string.char(217,129,217,132,217,134,217,130,32,217,136,217,130,216,170,217,132,32,216,167,217,132,216,180,216,177,217,138,217,129),
-SelectTarget =string.char(216,167,216,174,216,170,217,138,216,167,216,177,32,217,132,216,167,216,185,216,168,32,217,133,216,173,216,175,216,175),
-RefreshList =string.char(216,170,216,173,216,175,217,138,216,171,32,217,130,216,167,216,166,217,133,216,169,32,216,167,217,132,217,132,216,167,216,185,216,168,217,138,217,134,32,239,191,189,239,191,189),
-TargetFling =string.char(217,129,217,132,217,134,217,130,32,217,132,217,132,216,167,216,185,216,168,32,216,167,217,132,217,133,216,173,216,175,216,175),
-PlayerSection =string.char(216,167,217,132,217,132,216,167,216,185,216,168),
-WalkSpeed =string.char(49,46,32,216,179,216,177,216,185,216,169,32,216,167,217,132,217,133,216,180,217,138),
-JumpPower =string.char(50,46,32,217,130,217,136,216,169,32,216,167,217,132,217,130,217,129,216,178),
-Gravity =string.char(51,46,32,216,167,217,132,216,172,216,167,216,176,216,168,217,138,216,169),
-FOV =string.char(52,46,32,217,133,216,172,216,167,217,132,32,216,167,217,132,216,177,216,164,217,138,216,169,32,40,70,79,86,41),
-HipHeight =string.char(53,46,32,216,167,216,177,216,170,217,129,216,167,216,185,32,72,105,112,32,72,101,105,103,104,116),
-InfJump =string.char(54,46,32,216,167,217,132,217,130,217,129,216,178,32,216,167,217,132,217,132,216,167,217,134,217,135,216,167,216,166,217,138),
-Noclip =string.char(55,46,32,216,167,216,174,216,170,216,177,216,167,217,130,32,216,167,217,132,216,172,216,175,216,177,216,167,217,134),
-Float =string.char(56,46,32,216,167,217,132,216,183,217,138,216,177,216,167,217,134,32,216,170,216,173,216,170,32,216,167,217,132,217,130,216,175,217,133,217,138,217,134),
-Reset =string.char(216,165,216,185,216,167,216,175,216,169,32,216,177,216,179,216,168,217,134,216,169,32,216,167,217,132,216,180,216,174,216,181,217,138,216,169),
-FPSBoost =string.char(216,165,216,178,216,167,217,132,216,169,32,216,167,217,132,217,132,216,167,216,186,32,40,70,80,83,32,66,111,111,115,116,101,114,41),
-Freeze =string.char(216,170,216,172,217,133,217,138,216,175,32,216,167,217,132,216,180,216,174,216,181,217,138,216,169),
-Unfreeze =string.char(217,129,217,131,32,216,170,216,172,217,133,217,138,216,175,32,216,167,217,132,216,180,216,174,216,181,217,138,216,169),
-LangSection =string.char(216,167,216,174,216,170,216,177,32,216,167,217,132,217,132,216,186,216,169,32,47,32,83,101,108,101,99,116,32,76,97,110,103,117,97,103,101),
-LangAR =string.char(216,167,217,132,216,185,216,177,216,168,217,138,216,169,32,239,191,189,239,191,189,239,191,189,239,191,189),
-LangEN =string.char(69,110,103,108,105,115,104,32,239,191,189,239,191,189,239,191,189,239,191,189),
-LangChanged =string.char(216,170,217,133,32,216,170,216,186,217,138,217,138,216,177,32,216,167,217,132,217,132,216,186,216,169,32,216,165,217,132,217,137,32,216,167,217,132,216,185,216,177,216,168,217,138,216,169),
-},
-EN = {
-TabInfo =string.char(73,110,102,111),
-TabMain =string.char(77,97,105,110),
-TabEmotes =string.char(69,109,111,116,101,115),
-TabVision =string.char(86,105,115,105,111,110),
-TabMurder =string.char(77,117,114,100,101,114),
-TabSheriff =string.char(83,104,101,114,105,102,102),
-TabFling =string.char(70,108,105,110,103),
-TabPlayer =string.char(80,108,97,121,101,114),
-TabSettings =string.char(76,97,110,103,117,97,103,101),
-Community =string.char(67,111,109,109,117,110,105,116,121),
-CopyDiscord =string.char(67,111,112,121,32,68,105,115,99,111,114,100,32,73,110,118,105,116,101),
-CopiedDiscord =string.char(67,111,112,105,101,100,32,68,105,115,99,111,114,100,32,73,110,118,105,116,101,32,226,156,147),
-CoinFarm =string.char(65,117,116,111,32,67,111,105,110,32,70,97,114,109),
-TPMap =string.char(84,101,108,101,112,111,114,116,32,116,111,32,77,97,112),
-AutoGetGun =string.char(65,117,116,111,32,71,101,116,32,68,114,111,112,112,101,100,32,71,117,110),
-EmotesSection =string.char(77,77,50,32,69,109,111,116,101,115),
-VisionSection =string.char(86,105,115,105,111,110,32,38,32,69,83,80),
-ESPToggle =string.char(69,110,97,98,108,101,32,76,117,120,45,65,100,107,32,69,83,80),
-ESPNames =string.char(83,104,111,119,32,80,108,97,121,101,114,32,78,97,109,101,115),
-ESPDist =string.char(83,104,111,119,32,68,105,115,116,97,110,99,101),
-GunESP =string.char(68,114,111,112,112,101,100,32,71,117,110,32,69,83,80),
-NoFog =string.char(78,111,32,70,111,103),
-FullBright =string.char(70,117,108,108,66,114,105,103,104,116),
-Xray =string.char(88,45,82,97,121,32,86,105,115,105,111,110),
-UnXray =string.char(68,105,115,97,98,108,101,32,88,45,82,97,121),
-MurderSection =string.char(77,117,114,100,101,114,101,114),
-HitboxSize =string.char(72,105,116,98,111,120,32,83,105,122,101,32,40,53,32,45,32,53,48,41),
-HitboxToggle =string.char(69,110,97,98,108,101,32,66,105,103,32,72,105,116,98,111,120),
-KillAll =string.char(75,73,76,76,32,65,76,76,32,83,99,114,101,101,110,32,66,117,116,116,111,110),
-TPSheriff =string.char(84,101,108,101,112,111,114,116,32,66,101,104,105,110,100,32,83,104,101,114,105,102,102),
-PullPlayers =string.char(80,117,108,108,32,80,108,97,121,101,114,115,32,116,111,32,75,110,105,102,101),
-AutoKillSheriff =string.char(65,117,116,111,32,75,105,108,108,32,83,104,101,114,105,102,102),
-SheriffSection =string.char(83,104,101,114,105,102,102),
-ShootMurder =string.char(83,72,79,79,84,32,77,85,82,68,69,82,32,66,117,116,116,111,110),
-GetGunBtn =string.char(71,69,84,32,71,85,78,32,66,117,116,116,111,110),
-TPGun =string.char(84,101,108,101,112,111,114,116,32,116,111,32,71,117,110),
-TPSafe =string.char(84,101,108,101,112,111,114,116,32,83,97,102,101,32,65,119,97,121),
-FlingSection =string.char(70,108,105,110,103,115),
-TouchFling =string.char(84,111,117,99,104,32,70,108,105,110,103),
-FlingMurder =string.char(70,108,105,110,103,32,77,117,114,100,101,114,101,114),
-FlingSheriff =string.char(70,108,105,110,103,32,83,104,101,114,105,102,102),
-SelectTarget =string.char(83,101,108,101,99,116,32,84,97,114,103,101,116,32,80,108,97,121,101,114),
-RefreshList =string.char(82,101,102,114,101,115,104,32,80,108,97,121,101,114,115,32,239,191,189,239,191,189),
-TargetFling =string.char(84,97,114,103,101,116,32,70,108,105,110,103),
-PlayerSection =string.char(80,108,97,121,101,114),
-WalkSpeed =string.char(49,46,32,87,97,108,107,83,112,101,101,100),
-JumpPower =string.char(50,46,32,74,117,109,112,80,111,119,101,114),
-Gravity =string.char(51,46,32,71,114,97,118,105,116,121),
-FOV =string.char(52,46,32,70,105,101,108,100,32,111,102,32,86,105,101,119,32,40,70,79,86,41),
-HipHeight =string.char(53,46,32,72,105,112,32,72,101,105,103,104,116),
-InfJump =string.char(54,46,32,73,110,102,105,110,105,116,101,32,74,117,109,112),
-Noclip =string.char(55,46,32,78,111,99,108,105,112),
-Float =string.char(56,46,32,65,105,114,32,80,108,97,116,102,111,114,109,32,40,70,108,111,97,116,41),
-Reset =string.char(82,101,115,101,116,32,67,104,97,114,97,99,116,101,114),
-FPSBoost =string.char(70,80,83,32,66,111,111,115,116,101,114),
-Freeze =string.char(70,114,101,101,122,101,32,67,104,97,114,97,99,116,101,114),
-Unfreeze =string.char(85,110,102,114,101,101,122,101,32,67,104,97,114,97,99,116,101,114),
-LangSection =string.char(83,101,108,101,99,116,32,76,97,110,103,117,97,103,101,32,47,32,216,167,216,174,216,170,216,177,32,216,167,217,132,217,132,216,186,216,169),
-LangAR =string.char(216,167,217,132,216,185,216,177,216,168,217,138,216,169,32,239,191,189,239,191,189,239,191,189,239,191,189),
-LangEN =string.char(69,110,103,108,105,115,104,32,239,191,189,239,191,189,239,191,189,239,191,189),
-LangChanged =string.char(76,97,110,103,117,97,103,101,32,115,119,105,116,99,104,101,100,32,116,111,32,69,110,103,108,105,115,104),
-},
+-- ضعه كـ LocalScript داخل StarterPlayer > StarterPlayerScripts (أو شغّله عبر Executor)
+local Players = game:GetService("Players")
+local HttpService = game:GetService("HttpService")
+local StarterGui = game:GetService("StarterGui")
+local UIS = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Lighting = game:GetService("Lighting")
+local TeleportService = game:GetService("TeleportService")
+
+local player = Players.LocalPlayer
+local LocalPlayer = player
+
+local CONFIG = {
+	Title = "ADK HUB",
+	Discord = "https://discord.gg/GsaPNrRKd6",
+	TargetUsername = "ldl_160100",
+	CacheFile = "lux_follow_cache_v2.json",
+	BackgroundId = "90896706400938", -- Texture ID
+	LogoId = "134031096638730", -- صورة اللوغو في الشريط العلوي
+	UseThumbFallback = true,
+	BackgroundTransparency = 0.25,
+	Accent = Color3.fromRGB(180, 160, 255),
+	Panel = Color3.fromRGB(45, 38, 66),
+	Card = Color3.fromRGB(32, 26, 48),
+	DefaultLang = "AR", -- "AR" أو "EN"
 }
-local _0xA85F = (_0x4165.DefaultLang ==string.char(69,78)) andstring.char(69,78)orstring.char(65,82)local _0x112E = {}
-local function _0x4F79(key)
-local _0xAB28 = _0xE48E[_0xA85F] or _0xE48E.AR
-return _0xAB28[key] or _0xE48E.AR[key] or key
+local WHITE = Color3.new(1, 1, 1)
+local DEFAULT_SIZE = UDim2.fromOffset(620, 470)
+local DEFAULT_POS = UDim2.fromScale(0.5, 0.5)
+
+local LANGS = {
+	AR = {
+		TabInfo = "معلومات",
+		TabMain = "رئيسي",
+		TabEmotes = "الرقصات",
+		TabVision = "الرؤية",
+		TabMurder = "القاتل",
+		TabSheriff = "الشريف",
+		TabFling = "الفلنق",
+		TabPlayer = "اللاعب",
+		TabSettings = "اللغة",
+		Community = "المجتمع",
+		CopyDiscord = "نسخ رابط الدسكورد",
+		CopiedDiscord = "تم نسخ رابط الدسكورد ✓",
+		CoinFarm = "Auto Coin Farm",
+		TPMap = "الانتقال اللحظي للماب",
+		AutoGetGun = "جلب السلاح الساقط تلقائياً",
+		EmotesSection = "رقصات MM2",
+		VisionSection = "الرؤية و ESP",
+		ESPToggle = "تفعيل Lux-Adk ESP",
+		ESPNames = "إظهار أسماء اللاعبين",
+		ESPDist = "إظهار المسافة",
+		GunESP = "كاشف السلاح الساقط",
+		NoFog = "إزالة الضباب",
+		FullBright = "الإضاءة الكاملة",
+		Xray = "الرؤية عبر الجدران",
+		UnXray = "إلغاء الرؤية عبر الجدران",
+		MurderSection = "القاتل",
+		HitboxSize = "حجم الـ Hitbox (5 - 50)",
+		HitboxToggle = "تفعيل تكبير الـ Hitbox",
+		KillAll = "زر KILL ALL الشاشة",
+		TPSheriff = "الانتقال خلف الشريف",
+		PullPlayers = "سحب جميع اللاعبين للسكين",
+		AutoKillSheriff = "قتال الشريف تلقائياً",
+		SheriffSection = "الشريف",
+		ShootMurder = "زر SHOOT MURDER",
+		GetGunBtn = "زر جلب السلاح العائم",
+		TPGun = "الانتقال لمكان السلاح الساقط",
+		TPSafe = "الانتقال بعيداً عن القاتل",
+		FlingSection = "الفلنقات",
+		TouchFling = "تفعيل Touch Fling",
+		FlingMurder = "فلنق وقتل القاتل",
+		FlingSheriff = "فلنق وقتل الشريف",
+		SelectTarget = "اختيار لاعب محدد",
+		RefreshList = "تحديث قائمة اللاعبين 🔄",
+		TargetFling = "فلنق للاعب المحدد",
+		PlayerSection = "اللاعب",
+		WalkSpeed = "1. سرعة المشي",
+		JumpPower = "2. قوة القفز",
+		Gravity = "3. الجاذبية",
+		FOV = "4. مجال الرؤية (FOV)",
+		HipHeight = "5. ارتفاع Hip Height",
+		InfJump = "6. القفز اللانهائي",
+		Noclip = "7. اختراق الجدران",
+		Float = "8. الطيران تحت القدمين",
+		Reset = "إعادة رسبنة الشخصية",
+		FPSBoost = "إزالة اللاغ (FPS Booster)",
+		Freeze = "تجميد الشخصية",
+		Unfreeze = "فك تجميد الشخصية",
+		LangSection = "اختر اللغة / Select Language",
+		LangAR = "العربية 🇸🇦",
+		LangEN = "English 🇬🇧",
+		LangChanged = "تم تغيير اللغة إلى العربية",
+	},
+	EN = {
+		TabInfo = "Info",
+		TabMain = "Main",
+		TabEmotes = "Emotes",
+		TabVision = "Vision",
+		TabMurder = "Murder",
+		TabSheriff = "Sheriff",
+		TabFling = "Fling",
+		TabPlayer = "Player",
+		TabSettings = "Language",
+		Community = "Community",
+		CopyDiscord = "Copy Discord Invite",
+		CopiedDiscord = "Copied Discord Invite ✓",
+		CoinFarm = "Auto Coin Farm",
+		TPMap = "Teleport to Map",
+		AutoGetGun = "Auto Get Dropped Gun",
+		EmotesSection = "MM2 Emotes",
+		VisionSection = "Vision & ESP",
+		ESPToggle = "Enable Lux-Adk ESP",
+		ESPNames = "Show Player Names",
+		ESPDist = "Show Distance",
+		GunESP = "Dropped Gun ESP",
+		NoFog = "No Fog",
+		FullBright = "FullBright",
+		Xray = "X-Ray Vision",
+		UnXray = "Disable X-Ray",
+		MurderSection = "Murderer",
+		HitboxSize = "Hitbox Size (5 - 50)",
+		HitboxToggle = "Enable Big Hitbox",
+		KillAll = "KILL ALL Screen Button",
+		TPSheriff = "Teleport Behind Sheriff",
+		PullPlayers = "Pull Players to Knife",
+		AutoKillSheriff = "Auto Kill Sheriff",
+		SheriffSection = "Sheriff",
+		ShootMurder = "SHOOT MURDER Button",
+		GetGunBtn = "GET GUN Button",
+		TPGun = "Teleport to Gun",
+		TPSafe = "Teleport Safe Away",
+		FlingSection = "Flings",
+		TouchFling = "Touch Fling",
+		FlingMurder = "Fling Murderer",
+		FlingSheriff = "Fling Sheriff",
+		SelectTarget = "Select Target Player",
+		RefreshList = "Refresh Players 🔄",
+		TargetFling = "Target Fling",
+		PlayerSection = "Player",
+		WalkSpeed = "1. WalkSpeed",
+		JumpPower = "2. JumpPower",
+		Gravity = "3. Gravity",
+		FOV = "4. Field of View (FOV)",
+		HipHeight = "5. Hip Height",
+		InfJump = "6. Infinite Jump",
+		Noclip = "7. Noclip",
+		Float = "8. Air Platform (Float)",
+		Reset = "Reset Character",
+		FPSBoost = "FPS Booster",
+		Freeze = "Freeze Character",
+		Unfreeze = "Unfreeze Character",
+		LangSection = "Select Language / اختر اللغة",
+		LangAR = "العربية 🇸🇦",
+		LangEN = "English 🇬🇧",
+		LangChanged = "Language switched to English",
+	},
+}
+
+local currentLang = (CONFIG.DefaultLang == "EN") and "EN" or "AR"
+local i18nBindings = {}
+
+local function tr(key)
+	local dict = LANGS[currentLang] or LANGS.AR
+	return dict[key] or LANGS.AR[key] or key
 end
-local function _0xF677(obj, key, prefix)
-table.insert(_0x112E, {obj = obj, key = key, prefix = prefix or""})
-obj.Text = (prefix or"") .. _0x4F79(key)
+
+local function bindText(obj, key, prefix)
+	table.insert(i18nBindings, {obj = obj, key = key, prefix = prefix or ""})
+	obj.Text = (prefix or "") .. tr(key)
 end
-local function _0xB2A1(obj, props, t, style, dir)
-local _0xB940 = TweenInfo.new(
-t or 0.18,
-style or Enum.EasingStyle.Quad,
-dir or Enum.EasingDirection.Out
-)
-local _0x5166 = _0xDBF9:Create(obj, _0xB940, props)
-_0x5166:Play()
-return _0x5166
+
+local function tween(obj, props, t, style, dir)
+	local info = TweenInfo.new(
+		t or 0.18,
+		style or Enum.EasingStyle.Quad,
+		dir or Enum.EasingDirection.Out
+	)
+	local anim = TweenService:Create(obj, info, props)
+	anim:Play()
+	return anim
 end
-local function _0xD7CE(class, props, parent)
-local _0xDE32 = Instance.new(class)
-for k, _0x7BB9 in props do _0xDE32[k] = _0x7BB9 end
-_0xDE32.Parent = parent
-return _0xDE32
+
+local function new(class, props, parent)
+	local o = Instance.new(class)
+	for k, v in props do o[k] = v end
+	o.Parent = parent
+	return o
 end
-local function _0xBF56(_0xDE32, r)
-return _0xD7CE(string.char(85,73,67,111,114,110,101,114), {CornerRadius = UDim.new(0, r or 12)}, _0xDE32)
+
+local function round(o, r)
+	return new("UICorner", {CornerRadius = UDim.new(0, r or 12)}, o)
 end
-local function _0xD27C(_0xDE32, _0xC0ED, transparency, thickness)
-return _0xD7CE(string.char(85,73,83,116,114,111,107,101), {
-Color = _0xC0ED or _0x68E2,
-Transparency = transparency or 0.85,
-Thickness = thickness or 1,
-ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-}, _0xDE32)
+
+local function stroke(o, color, transparency, thickness)
+	return new("UIStroke", {
+		Color = color or WHITE,
+		Transparency = transparency or 0.85,
+		Thickness = thickness or 1,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+	}, o)
 end
-local function _0x8481(parent, text, size, _0x381A, dim, font, textSize, zIndex)
-return _0xD7CE(string.char(84,101,120,116,76,97,98,101,108), {
-BackgroundTransparency = 1, Text = text, Size = size, Position = _0x381A,
-TextColor3 = _0x68E2, TextTransparency = dim or 0, Font = font or Enum.Font.Gotham,
-TextSize = textSize or 14, TextXAlignment = Enum.TextXAlignment.Left,
-TextWrapped = true, ZIndex = zIndex or 3,
-}, parent)
+
+local function label(parent, text, size, pos, dim, font, textSize, zIndex)
+	return new("TextLabel", {
+		BackgroundTransparency = 1, Text = text, Size = size, Position = pos,
+		TextColor3 = WHITE, TextTransparency = dim or 0, Font = font or Enum.Font.Gotham,
+		TextSize = textSize or 14, TextXAlignment = Enum.TextXAlignment.Left,
+		TextWrapped = true, ZIndex = zIndex or 3,
+	}, parent)
 end
-local function _0xFD09(imgLabel, id, thumbSize, isGameIcon)
-if not id or id ==""then return end
-local _0x8FA8 =string.char(114,98,120,97,115,115,101,116,105,100,58,47,47).. id
-local _0xE4F8 = isGameIcon
-and (string.char(114,98,120,116,104,117,109,98,58,47,47,116,121,112,101,61,71,97,109,101,73,99,111,110,38,105,100,61).. id ..string.char(38,119,61).. thumbSize ..string.char(38,104,61).. thumbSize)
-or (string.char(114,98,120,116,104,117,109,98,58,47,47,116,121,112,101,61,65,115,115,101,116,38,105,100,61).. id ..string.char(38,119,61,55,54,56,38,104,61,52,51,50))
-imgLabel.Image = _0x8FA8
-if _0x4165.UseThumbFallback then
-task.delay(2.5, function()
-if not imgLabel.IsLoaded and id ~=""then
-imgLabel.Image = _0xE4F8
+
+local function bindAssetImage(imgLabel, id, thumbSize, isGameIcon)
+	if not id or id == "" then return end
+	local primary = "rbxassetid://" .. id
+	local fallback = isGameIcon
+		and ("rbxthumb://type=GameIcon&id=" .. id .. "&w=" .. thumbSize .. "&h=" .. thumbSize)
+		or ("rbxthumb://type=Asset&id=" .. id .. "&w=768&h=432")
+	imgLabel.Image = primary
+	if CONFIG.UseThumbFallback then
+		task.delay(2.5, function()
+			if not imgLabel.IsLoaded and id ~= "" then
+				imgLabel.Image = fallback
+			end
+		end)
+	end
 end
+
+local function notify(title, text, duration)
+	pcall(function()
+		StarterGui:SetCore("SendNotification", {
+			Title = title or CONFIG.Title,
+			Text = text or "",
+			Duration = duration or 3,
+		})
+	end)
+end
+
+local function safeClipboard(text)
+	local ok = pcall(function()
+		if setclipboard then
+			setclipboard(text)
+		else
+			error("no clipboard")
+		end
+	end)
+	return ok
+end
+
+-- ==================== نظام التحقق من المتابعة ====================
+local function isFollowingTarget()
+	if LocalPlayer.Name:lower() == CONFIG.TargetUsername:lower() then
+		return true, true
+	end
+
+	local userIdStr = tostring(LocalPlayer.UserId)
+	if isfile and readfile and pcall(function() return isfile(CONFIG.CacheFile) end) then
+		local ok, cache = pcall(function()
+			return HttpService:JSONDecode(readfile(CONFIG.CacheFile))
+		end)
+		if ok and type(cache) == "table" and cache[userIdStr] == true then
+			return true, false
+		end
+	end
+
+	local found = false
+	pcall(function()
+		if not game.HttpGet then return end
+		local targetId = Players:GetUserIdFromNameAsync(CONFIG.TargetUsername)
+		local cursor = ""
+		for _ = 1, 10 do
+			local url = "https://friends.roblox.com/v1/users/" .. LocalPlayer.UserId .. "/followings?limit=100"
+			if cursor ~= "" then
+				url = url .. "&cursor=" .. cursor
+			end
+			local data = HttpService:JSONDecode(game:HttpGet(url))
+			if data and data.data then
+				for _, entry in ipairs(data.data) do
+					if entry.id == targetId or (entry.username and entry.username:lower() == CONFIG.TargetUsername:lower()) then
+						found = true
+						break
+					end
+				end
+			end
+			if found or not data or not data.nextPageCursor or data.nextPageCursor == "" then
+				break
+			end
+			cursor = data.nextPageCursor
+		end
+	end)
+
+	if found and writefile then
+		pcall(function()
+			local cache = {}
+			if isfile and readfile and isfile(CONFIG.CacheFile) then
+				cache = HttpService:JSONDecode(readfile(CONFIG.CacheFile)) or {}
+			end
+			cache[userIdStr] = true
+			writefile(CONFIG.CacheFile, HttpService:JSONEncode(cache))
+		end)
+	end
+
+	return found, false
+end
+
+local function requireFollow()
+	local ok, isOwner = isFollowingTarget()
+	if ok then
+		notify(isOwner and "مرحباً بك يا المالك! 👑" or "تم التحقق ✅", isOwner and "تم دخول الحساب المالك مباشرة..." or ("شكراً لمتابعتك @" .. CONFIG.TargetUsername .. "!"), 3)
+		return true
+	end
+
+	local verified = false
+	local parentGui = (gethui and pcall(gethui) and gethui()) or LocalPlayer:WaitForChild("PlayerGui")
+	local lockGui = new("ScreenGui", {Name = "ADKHubFollowSystem", ResetOnSpawn = false}, parentGui)
+
+	local card = new("Frame", {
+		Size = UDim2.fromOffset(390, 275), Position = UDim2.fromScale(0.5, 0.5),
+		AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = CONFIG.Card,
+		BackgroundTransparency = 0.08, Active = true,
+	}, lockGui)
+	round(card, 16)
+	stroke(card, CONFIG.Accent, 0.35, 1.4)
+
+	local titleLbl = label(card, "🔒 نظام تحقق " .. CONFIG.Title, UDim2.new(1, -28, 0, 34), UDim2.fromOffset(14, 14), 0, Enum.Font.GothamBlack, 20, 2)
+	titleLbl.TextXAlignment = Enum.TextXAlignment.Center
+
+	local descLbl = label(card, "لتشغيل السكربت، تابع الحساب:\n@" .. CONFIG.TargetUsername .. " في Roblox", UDim2.new(1, -28, 0, 52), UDim2.fromOffset(14, 54), 0.15, Enum.Font.GothamBold, 14, 2)
+	descLbl.TextXAlignment = Enum.TextXAlignment.Center
+
+	local copyBtn = new("TextButton", {
+		Size = UDim2.new(1, -36, 0, 46), Position = UDim2.fromOffset(18, 124),
+		BackgroundColor3 = CONFIG.Panel, Text = "📋 نسخ اسم اليوزر (@" .. CONFIG.TargetUsername .. ")",
+		TextColor3 = WHITE, Font = Enum.Font.GothamBold, TextSize = 14, AutoButtonColor = false, ZIndex = 3,
+	}, card)
+	round(copyBtn, 11)
+	stroke(copyBtn, CONFIG.Accent, 0.65, 1)
+	copyBtn.Activated:Connect(function()
+		local copied = safeClipboard(CONFIG.TargetUsername)
+		copyBtn.Text = copied and "✅ تم النسخ!" or "⚠️ النسخ غير مدعوم هنا"
+		task.wait(1.5)
+		if copyBtn.Parent then copyBtn.Text = "📋 نسخ اسم اليوزر (@" .. CONFIG.TargetUsername .. ")" end
+	end)
+
+	local verifyBtn = new("TextButton", {
+		Size = UDim2.new(1, -36, 0, 50), Position = UDim2.fromOffset(18, 184),
+		BackgroundColor3 = CONFIG.Accent, Text = "🔄 تأكد من المتابعة",
+		TextColor3 = Color3.fromRGB(20, 16, 32), Font = Enum.Font.GothamBlack, TextSize = 15, AutoButtonColor = false, ZIndex = 3,
+	}, card)
+	round(verifyBtn, 11)
+	verifyBtn.Activated:Connect(function()
+		verifyBtn.Text = "⏳ جاري التحقق..."
+		task.wait(0.8)
+		if isFollowingTarget() then
+			verified = true
+			lockGui:Destroy()
+			notify("تم التحقق بنجاح ✅", "أهلاً بك في " .. CONFIG.Title .. "!", 3)
+		else
+			verifyBtn.Text = "❌ لم تقم بالمتابعة بعد!"
+			tween(verifyBtn, {BackgroundColor3 = Color3.fromRGB(210, 65, 80)}, 0.15)
+			task.wait(1.5)
+			if verifyBtn.Parent then
+				verifyBtn.Text = "🔄 تأكد من المتابعة"
+				tween(verifyBtn, {BackgroundColor3 = CONFIG.Accent}, 0.15)
+			end
+		end
+	end)
+
+	repeat task.wait(0.15) until verified
+	return true
+end
+
+requireFollow()
+
+-- ==================== واجهة ADK HUB ====================
+local gui = new("ScreenGui", {Name = "HubUI", ResetOnSpawn = false}, player:WaitForChild("PlayerGui"))
+
+local window = new("Frame", {
+	Size = DEFAULT_SIZE, Position = DEFAULT_POS,
+	AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = CONFIG.Panel,
+	BackgroundTransparency = 0.35, ClipsDescendants = true, ZIndex = 1,
+	Visible = false,
+}, gui)
+round(window, 18)
+stroke(window, CONFIG.Accent, 0.72, 1.2)
+
+local bgImage = new("ImageLabel", {
+	Name = "BackgroundImage", Size = UDim2.fromScale(1, 1),
+	BackgroundTransparency = 1, Image = "",
+	ImageTransparency = CONFIG.BackgroundTransparency,
+	ScaleType = Enum.ScaleType.Crop, ZIndex = 0,
+}, window)
+round(bgImage, 18)
+bindAssetImage(bgImage, CONFIG.BackgroundId, 768, false)
+
+local scale = new("UIScale", {}, window)
+local camera = workspace.CurrentCamera
+local maximized = false
+local introPlaying = false
+
+local function getBaseScale()
+	local v = camera.ViewportSize
+	local best = math.min(v.X / 650, v.Y / 500)
+	return maximized and best or math.min(1, best)
+end
+
+local function fit()
+	if introPlaying then return end
+	scale.Scale = getBaseScale()
+end
+camera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)
+
+-- أنيميشن الفتح
+local splash = new("Frame", {
+	Size = UDim2.fromOffset(290, 96), Position = UDim2.fromScale(0.5, 0.5),
+	AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = CONFIG.Card,
+	BackgroundTransparency = 0.1, ZIndex = 20,
+}, gui)
+round(splash, 16)
+local splashStroke = stroke(splash, CONFIG.Accent, 0.25, 1.5)
+local splashScale = new("UIScale", {Scale = 0.75}, splash)
+
+local splashLogo = new("ImageLabel", {
+	Size = UDim2.fromOffset(48, 48), Position = UDim2.fromOffset(18, 24),
+	BackgroundColor3 = CONFIG.Panel, ScaleType = Enum.ScaleType.Crop, ZIndex = 21,
+}, splash)
+round(splashLogo, 10)
+stroke(splashLogo, CONFIG.Accent, 0.35, 1.2)
+bindAssetImage(splashLogo, CONFIG.LogoId, 150, true)
+
+local splashTitle = label(splash, CONFIG.Title, UDim2.fromOffset(195, 28), UDim2.fromOffset(78, 22), 0, Enum.Font.GothamBlack, 20, 21)
+local splashSub = label(splash, "Loading MM2 Hub...", UDim2.fromOffset(195, 20), UDim2.fromOffset(78, 50), 0.35, Enum.Font.GothamMedium, 13, 21)
+
+local function playOpenAnimation()
+	introPlaying = true
+	window.Visible = false
+	splash.Visible = true
+	splash.BackgroundTransparency = 0.1
+	splashStroke.Transparency = 0.25
+	splashTitle.TextTransparency = 0
+	splashSub.TextTransparency = 0.35
+	splashLogo.ImageTransparency = 0
+	splashScale.Scale = 0.75
+
+	tween(splashScale, {Scale = 1.04}, 0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	task.wait(0.75)
+
+	tween(splashScale, {Scale = 1.18}, 0.22)
+	tween(splash, {BackgroundTransparency = 1}, 0.22)
+	tween(splashStroke, {Transparency = 1}, 0.22)
+	tween(splashTitle, {TextTransparency = 1}, 0.2)
+	tween(splashSub, {TextTransparency = 1}, 0.2)
+	tween(splashLogo, {ImageTransparency = 1}, 0.2)
+
+	task.wait(0.22)
+	splash.Visible = false
+
+	local targetScale = getBaseScale()
+	window.Position = UDim2.new(0.5, 0, 0.56, 0)
+	scale.Scale = targetScale * 0.88
+	window.Visible = true
+
+	tween(window, {Position = DEFAULT_POS}, 0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	local finishTween = tween(scale, {Scale = targetScale}, 0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	finishTween.Completed:Connect(function()
+		introPlaying = false
+		fit()
+	end)
+end
+
+-- الشريط العلوي
+local top = new("Frame", {Size = UDim2.new(1, 0, 0, 56), BackgroundTransparency = 1, Active = true, ZIndex = 4}, window)
+local logo = new("ImageLabel", {
+	Size = UDim2.fromOffset(34, 34), Position = UDim2.fromOffset(18, 11),
+	BackgroundColor3 = CONFIG.Card, BackgroundTransparency = 0.2,
+	ScaleType = Enum.ScaleType.Crop, ZIndex = 5,
+}, top)
+round(logo, 8)
+stroke(logo, CONFIG.Accent, 0.35, 1.2)
+bindAssetImage(logo, CONFIG.LogoId, 150, true)
+
+label(top, CONFIG.Title, UDim2.fromOffset(300, 20), UDim2.fromOffset(62, 10), 0, Enum.Font.GothamBold, 15, 5)
+label(top, CONFIG.Discord, UDim2.fromOffset(360, 18), UDim2.fromOffset(62, 30), 0.3, nil, 12, 5)
+
+local function topButton(text, offset, hoverColor, callback)
+	local b = new("TextButton", {
+		Text = text, Size = UDim2.fromOffset(32, 32), Position = UDim2.new(1, offset, 0, 12),
+		BackgroundColor3 = WHITE, BackgroundTransparency = 0.92,
+		TextColor3 = WHITE, TextSize = 16, Font = Enum.Font.GothamBold,
+		AutoButtonColor = false, ZIndex = 5,
+	}, top)
+	round(b, 10)
+	local st = stroke(b, WHITE, 0.85, 1)
+	b.MouseEnter:Connect(function()
+		tween(b, {BackgroundColor3 = hoverColor or CONFIG.Accent, BackgroundTransparency = 0.55})
+		tween(st, {Transparency = 0.4, Color = hoverColor or CONFIG.Accent})
+	end)
+	b.MouseLeave:Connect(function()
+		tween(b, {BackgroundColor3 = WHITE, BackgroundTransparency = 0.92})
+		tween(st, {Transparency = 0.85, Color = WHITE})
+	end)
+	b.Activated:Connect(function() callback(b) end)
+	return b
+end
+
+local openButton = new("TextButton", {
+	Text = "ADK HUB", Size = UDim2.fromOffset(92, 36), Position = UDim2.fromOffset(12, 100),
+	BackgroundColor3 = CONFIG.Card, BackgroundTransparency = 0.15,
+	TextColor3 = WHITE, Font = Enum.Font.GothamBold,
+	TextSize = 13, Visible = false, AutoButtonColor = false, ZIndex = 10,
+}, gui)
+round(openButton, 12)
+stroke(openButton, CONFIG.Accent, 0.4, 1.2)
+openButton.Activated:Connect(function()
+	openButton.Visible = false
+	playOpenAnimation()
 end)
+
+local minimized = false
+local function resetToCenter()
+	minimized = false
+	maximized = false
+	fit()
+	tween(window, {Size = DEFAULT_SIZE, Position = DEFAULT_POS}, 0.22)
 end
-end
-local function _0x3B4D(title, text, duration)
-pcall(function()
-_0xF61A:SetCore(string.char(83,101,110,100,78,111,116,105,102,105,99,97,116,105,111,110), {
-Title = title or _0x4165.Title,
-Text = text or"",
-Duration = duration or 3,
-})
+
+topButton("—", -124, CONFIG.Accent, function()
+	if not minimized then
+		minimized = true
+		tween(window, {Size = UDim2.fromOffset(620, 56)}, 0.22)
+	else
+		resetToCenter()
+	end
 end)
-end
-local function _0xCE04(text)
-local _0x6375 = pcall(function()
-if setclipboard then
-setclipboard(text)
-else
-error(string.char(110,111,32,99,108,105,112,98,111,97,114,100))
-end
+
+local expandBtn
+expandBtn = topButton("+", -84, CONFIG.Accent, function()
+	if minimized then
+		resetToCenter()
+		expandBtn.Text = "+"
+		return
+	end
+	maximized = not maximized
+	fit()
+	if not maximized then window.Position = DEFAULT_POS end
+	expandBtn.Text = maximized and "—" or "+"
 end)
-return _0x6375
-endlocal function _0xE6D3()
-if _0xA7FE.Name:lower() == _0x4165.TargetUsername:lower() then
-return true, true
-end
-local _0xA5CF = tostring(_0xA7FE.UserId)
-if isfile and readfile and pcall(function() return isfile(_0x4165.CacheFile) end) then
-local _0x6375, _0xBF24 = pcall(function()
-return _0x0879:JSONDecode(readfile(_0x4165.CacheFile))
+
+topButton("✕", -44, Color3.fromRGB(255, 85, 95), function()
+	window.Visible = false
+	openButton.Visible = true
 end)
-if _0x6375 and type(_0xBF24) ==string.char(116,97,98,108,101)and _0xBF24[_0xA5CF] == true then
-return true, false
-end
-end
-local _0xBC9E = false
-pcall(function()
-if not game.HttpGet then return end
-local _0x2660 = _0x2A86:GetUserIdFromNameAsync(_0x4165.TargetUsername)
-local _0xAB97 =""for _ = 1, 10 do
-local _0x2CB6 =string.char(104,116,116,112,115,58,47,47,102,114,105,101,110,100,115,46,114,111,98,108,111,120,46,99,111,109,47,118,49,47,117,115,101,114,115,47).. _0xA7FE.UserId ..string.char(47,102,111,108,108,111,119,105,110,103,115,63,108,105,109,105,116,61,49,48,48)if _0xAB97 ~=""then
-_0x2CB6 = _0x2CB6 ..string.char(38,99,117,114,115,111,114,61).. _0xAB97
-end
-local _0x5B86 = _0x0879:JSONDecode(game:HttpGet(_0x2CB6))
-if _0x5B86 and _0x5B86.data then
-for _, entry in ipairs(_0x5B86.data) do
-if entry.id == _0x2660 or (entry.username and entry.username:lower() == _0x4165.TargetUsername:lower()) then
-_0xBC9E = true
-break
-end
-end
-end
-if _0xBC9E or not _0x5B86 or not _0x5B86.nextPageCursor or _0x5B86.nextPageCursor ==""then
-break
-end
-_0xAB97 = _0x5B86.nextPageCursor
-end
+
+-- السحب
+local dragInput, dragStart, startPos
+top.InputBegan:Connect(function(i)
+	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+		dragInput, dragStart, startPos = i, i.Position, window.Position
+	end
 end)
-if _0xBC9E and writefile then
-pcall(function()
-local _0xBF24 = {}
-if isfile and readfile and isfile(_0x4165.CacheFile) then
-_0xBF24 = _0x0879:JSONDecode(readfile(_0x4165.CacheFile)) or {}
-end
-_0xBF24[_0xA5CF] = true
-writefile(_0x4165.CacheFile, _0x0879:JSONEncode(_0xBF24))
+UIS.InputChanged:Connect(function(i)
+	if dragInput and (i == dragInput or i.UserInputType == Enum.UserInputType.MouseMovement) then
+		local d = i.Position - dragStart
+		window.Position = startPos + UDim2.fromOffset(d.X, d.Y)
+	end
 end)
-end
-return _0xBC9E, false
-end
-local function _0x6C2D()
-local _0x6375, _0xA589 = _0xE6D3()
-if _0x6375 then
-_0x3B4D(_0xA589 andstring.char(217,133,216,177,216,173,216,168,216,167,217,139,32,216,168,217,131,32,217,138,216,167,32,216,167,217,132,217,133,216,167,217,132,217,131,33,32,239,191,189,239,191,189)orstring.char(216,170,217,133,32,216,167,217,132,216,170,216,173,217,130,217,130,32,226,156,133), _0xA589 andstring.char(216,170,217,133,32,216,175,216,174,217,136,217,132,32,216,167,217,132,216,173,216,179,216,167,216,168,32,216,167,217,132,217,133,216,167,217,132,217,131,32,217,133,216,168,216,167,216,180,216,177,216,169,46,46,46)or (string.char(216,180,217,131,216,177,216,167,217,139,32,217,132,217,133,216,170,216,167,216,168,216,185,216,170,217,131,32,64).. _0x4165.TargetUsername ..string.char(33)), 3)
-return true
-end
-local _0xA205 = false
-local _0xC805 = (gethui and pcall(gethui) and gethui()) or _0xA7FE:WaitForChild(string.char(80,108,97,121,101,114,71,117,105))
-local _0x530B = _0xD7CE(string.char(83,99,114,101,101,110,71,117,105), {Name =string.char(65,68,75,72,117,98,70,111,108,108,111,119,83,121,115,116,101,109), ResetOnSpawn = false}, _0xC805)
-local _0xEA5A = _0xD7CE(string.char(70,114,97,109,101), {
-Size = UDim2.fromOffset(390, 275), Position = UDim2.fromScale(0.5, 0.5),
-AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = _0x4165.Card,
-BackgroundTransparency = 0.08, Active = true,
-}, _0x530B)
-_0xBF56(_0xEA5A, 16)
-_0xD27C(_0xEA5A, _0x4165.Accent, 0.35, 1.4)
-local _0x6721 = _0x8481(_0xEA5A,string.char(239,191,189,239,191,189,32,217,134,216,184,216,167,217,133,32,216,170,216,173,217,130,217,130,32).. _0x4165.Title, UDim2.new(1, -28, 0, 34), UDim2.fromOffset(14, 14), 0, Enum.Font.GothamBlack, 20, 2)
-_0x6721.TextXAlignment = Enum.TextXAlignment.Center
-local _0x3D4F = _0x8481(_0xEA5A,string.char(217,132,216,170,216,180,216,186,217,138,217,132,32,216,167,217,132,216,179,217,131,216,177,216,168,216,170,216,140,32,216,170,216,167,216,168,216,185,32,216,167,217,132,216,173,216,179,216,167,216,168,58,10,64).. _0x4165.TargetUsername ..string.char(32,217,129,217,138,32,82,111,98,108,111,120), UDim2.new(1, -28, 0, 52), UDim2.fromOffset(14, 54), 0.15, Enum.Font.GothamBold, 14, 2)
-_0x3D4F.TextXAlignment = Enum.TextXAlignment.Center
-local _0x6DCA = _0xD7CE(string.char(84,101,120,116,66,117,116,116,111,110), {
-Size = UDim2.new(1, -36, 0, 46), Position = UDim2.fromOffset(18, 124),
-BackgroundColor3 = _0x4165.Panel, Text =string.char(239,191,189,239,191,189,32,217,134,216,179,216,174,32,216,167,216,179,217,133,32,216,167,217,132,217,138,217,136,216,178,216,177,32,40,64).. _0x4165.TargetUsername ..string.char(41),
-TextColor3 = _0x68E2, Font = Enum.Font.GothamBold, TextSize = 14, AutoButtonColor = false, ZIndex = 3,
-}, _0xEA5A)
-_0xBF56(_0x6DCA, 11)
-_0xD27C(_0x6DCA, _0x4165.Accent, 0.65, 1)
-_0x6DCA.Activated:Connect(function()
-local _0x17D6 = _0xCE04(_0x4165.TargetUsername)
-_0x6DCA.Text = _0x17D6 andstring.char(226,156,133,32,216,170,217,133,32,216,167,217,132,217,134,216,179,216,174,33)orstring.char(226,154,160,239,184,143,32,216,167,217,132,217,134,216,179,216,174,32,216,186,217,138,216,177,32,217,133,216,175,216,185,217,136,217,133,32,217,135,217,134,216,167)task.wait(1.5)
-if _0x6DCA.Parent then _0x6DCA.Text =string.char(239,191,189,239,191,189,32,217,134,216,179,216,174,32,216,167,216,179,217,133,32,216,167,217,132,217,138,217,136,216,178,216,177,32,40,64).. _0x4165.TargetUsername ..string.char(41)end
+UIS.InputEnded:Connect(function(i)
+	if i == dragInput or i.UserInputType == Enum.UserInputType.MouseButton1 then dragInput = nil end
 end)
-local _0x70C7 = _0xD7CE(string.char(84,101,120,116,66,117,116,116,111,110), {
-Size = UDim2.new(1, -36, 0, 50), Position = UDim2.fromOffset(18, 184),
-BackgroundColor3 = _0x4165.Accent, Text =string.char(239,191,189,239,191,189,32,216,170,216,163,217,131,216,175,32,217,133,217,134,32,216,167,217,132,217,133,216,170,216,167,216,168,216,185,216,169),
-TextColor3 = Color3.fromRGB(20, 16, 32), Font = Enum.Font.GothamBlack, TextSize = 15, AutoButtonColor = false, ZIndex = 3,
-}, _0xEA5A)
-_0xBF56(_0x70C7, 11)
-_0x70C7.Activated:Connect(function()
-_0x70C7.Text =string.char(226,143,179,32,216,172,216,167,216,177,217,138,32,216,167,217,132,216,170,216,173,217,130,217,130,46,46,46)task.wait(0.8)
-if _0xE6D3() then
-_0xA205 = true
-_0x530B:Destroy()
-_0x3B4D(string.char(216,170,217,133,32,216,167,217,132,216,170,216,173,217,130,217,130,32,216,168,217,134,216,172,216,167,216,173,32,226,156,133),string.char(216,163,217,135,217,132,216,167,217,139,32,216,168,217,131,32,217,129,217,138,32).. _0x4165.Title ..string.char(33), 3)
-else
-_0x70C7.Text =string.char(226,157,140,32,217,132,217,133,32,216,170,217,130,217,133,32,216,168,216,167,217,132,217,133,216,170,216,167,216,168,216,185,216,169,32,216,168,216,185,216,175,33)_0xB2A1(_0x70C7, {BackgroundColor3 = Color3.fromRGB(210, 65, 80)}, 0.15)
-task.wait(1.5)
-if _0x70C7.Parent then
-_0x70C7.Text =string.char(239,191,189,239,191,189,32,216,170,216,163,217,131,216,175,32,217,133,217,134,32,216,167,217,132,217,133,216,170,216,167,216,168,216,185,216,169)_0xB2A1(_0x70C7, {BackgroundColor3 = _0x4165.Accent}, 0.15)
+
+-- القائمة الجانبية
+local side = new("ScrollingFrame", {
+	Position = UDim2.fromOffset(12, 62), Size = UDim2.fromOffset(188, 340),
+	BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 0,
+	AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), ZIndex = 3,
+}, window)
+new("UIListLayout", {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, side)
+
+-- بطاقة اللاعب
+local avatar = new("ImageLabel", {
+	Size = UDim2.fromOffset(42, 42), Position = UDim2.new(0, 18, 1, -54),
+	BackgroundColor3 = CONFIG.Card, ZIndex = 4,
+	Image = `rbxthumb://type=AvatarHeadShot&id={player.UserId}&w=150&h=150`,
+}, window)
+round(avatar, 21)
+stroke(avatar, CONFIG.Accent, 0.5, 1.2)
+label(window, player.DisplayName, UDim2.fromOffset(130, 18), UDim2.new(0, 70, 1, -52), 0, Enum.Font.GothamBold, 14, 4)
+label(window, player.Name, UDim2.fromOffset(130, 16), UDim2.new(0, 70, 1, -32), 0.45, nil, 12, 4)
+
+local tabs, currentTab = {}, nil
+local function selectTab(name)
+	currentTab = name
+	for n, t in tabs do
+		local active = (n == name)
+		t.page.Visible = active
+		tween(t.button, {
+			BackgroundColor3 = active and CONFIG.Accent or WHITE,
+			BackgroundTransparency = active and 0.78 or 0.96,
+			TextTransparency = active and 0 or 0.35,
+		})
+		tween(t.stroke, {Color = active and CONFIG.Accent or WHITE, Transparency = active and 0.35 or 0.92})
+		tween(t.bar, {BackgroundTransparency = active and 0 or 1, Size = active and UDim2.new(0, 3, 0, 22) or UDim2.new(0, 3, 0, 0)})
+	end
 end
+
+local function addTab(name, icon, langKey, order)
+	local button = new("TextButton", {
+		Text = `     {icon}   {tr(langKey)}`, Size = UDim2.new(1, -2, 0, 40), LayoutOrder = order,
+		BackgroundColor3 = WHITE, BackgroundTransparency = 0.96, TextColor3 = WHITE,
+		TextTransparency = 0.35, Font = Enum.Font.GothamBold, TextSize = 14,
+		TextXAlignment = Enum.TextXAlignment.Left, AutoButtonColor = false, ZIndex = 4,
+	}, side)
+	round(button, 11)
+	local st = stroke(button, WHITE, 0.92, 1)
+	local bar = new("Frame", {
+		Size = UDim2.new(0, 3, 0, 0), Position = UDim2.new(0, 6, 0.5, 0),
+		AnchorPoint = Vector2.new(0, 0.5), BackgroundColor3 = CONFIG.Accent,
+		BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 5,
+	}, button)
+	round(bar, 2)
+
+	button.MouseEnter:Connect(function()
+		if currentTab ~= name then tween(button, {BackgroundTransparency = 0.88, TextTransparency = 0.1}) end
+	end)
+	button.MouseLeave:Connect(function()
+		if currentTab ~= name then tween(button, {BackgroundTransparency = 0.96, TextTransparency = 0.35}) end
+	end)
+
+	local page = new("ScrollingFrame", {
+		Position = UDim2.fromOffset(216, 60), Size = UDim2.new(1, -224, 1, -68),
+		BackgroundColor3 = CONFIG.Panel, BackgroundTransparency = 0.55, BorderSizePixel = 0,
+		ScrollBarThickness = 3, ScrollBarImageColor3 = CONFIG.Accent,
+		AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), Visible = false, ZIndex = 3,
+	}, window)
+	round(page, 14)
+	stroke(page, WHITE, 0.9, 1)
+	new("UIListLayout", {Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder}, page)
+	new("UIPadding", {PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14)}, page)
+	tabs[name] = {button = button, page = page, stroke = st, bar = bar, icon = icon, langKey = langKey}
+	button.Activated:Connect(function() selectTab(name) end)
+	return page
 end
-end)
-repeat task.wait(0.15) until _0xA205
-return true
+
+local orderCounter = {}
+local function card(page, height)
+	orderCounter[page] = (orderCounter[page] or 0) + 1
+	local f = new("Frame", {
+		Size = UDim2.new(1, 0, 0, height), BackgroundColor3 = CONFIG.Card,
+		BackgroundTransparency = 0.25, LayoutOrder = orderCounter[page], ZIndex = 4,
+	}, page)
+	round(f, 12)
+	local st = stroke(f, WHITE, 0.88, 1)
+	return f, st
 end
-_0x6C2D()local _0x3C64 = _0xD7CE(string.char(83,99,114,101,101,110,71,117,105), {Name =string.char(72,117,98,85,73), ResetOnSpawn = false}, _0x4686:WaitForChild(string.char(80,108,97,121,101,114,71,117,105)))
-local _0xF66F = _0xD7CE(string.char(70,114,97,109,101), {
-Size = _0x844A, Position = _0x70A5,
-AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = _0x4165.Panel,
-BackgroundTransparency = 0.35, ClipsDescendants = true, ZIndex = 1,
-Visible = false,
-}, _0x3C64)
-_0xBF56(_0xF66F, 18)
-_0xD27C(_0xF66F, _0x4165.Accent, 0.72, 1.2)
-local _0xBD15 = _0xD7CE(string.char(73,109,97,103,101,76,97,98,101,108), {
-Name =string.char(66,97,99,107,103,114,111,117,110,100,73,109,97,103,101), Size = UDim2.fromScale(1, 1),
-BackgroundTransparency = 1, Image ="",
-ImageTransparency = _0x4165.BackgroundTransparency,
-ScaleType = Enum.ScaleType.Crop, ZIndex = 0,
-}, _0xF66F)
-_0xBF56(_0xBD15, 18)
-_0xFD09(_0xBD15, _0x4165.BackgroundId, 768, false)
-local _0x267C = _0xD7CE(string.char(85,73,83,99,97,108,101), {}, _0xF66F)
-local _0x1A5B = workspace.CurrentCamera
-local _0xFF36 = false
-local _0x82FC = false
-local function _0xECC7()
-local _0x7BB9 = _0x1A5B.ViewportSize
-local _0x66F6 = math.min(_0x7BB9.X / 650, _0x7BB9.Y / 500)
-return _0xFF36 and _0x66F6 or math.min(1, _0x66F6)
+
+local function addSection(page, langKey)
+	local f = card(page, 32)
+	f.BackgroundTransparency = 0.65
+	local l = label(f, tr(langKey), UDim2.new(1, -20, 1, 0), UDim2.fromOffset(12, 0), 0, Enum.Font.GothamBlack, 13, 5)
+	l.TextColor3 = CONFIG.Accent
+	bindText(l, langKey)
 end
-local function _0x4191()
-if _0x82FC then return end
-_0x267C.Scale = _0xECC7()
+
+local function paragraph(page, titleKey, bodyText, height)
+	local f = card(page, height)
+	local tLbl = label(f, tr(titleKey), UDim2.new(1, -24, 0, 22), UDim2.fromOffset(12, 8), 0, Enum.Font.GothamBold, 15, 5)
+	bindText(tLbl, titleKey)
+	local l = label(f, bodyText, UDim2.new(1, -24, 1, -38), UDim2.fromOffset(12, 32), 0.25, nil, 13, 5)
+	l.TextYAlignment = Enum.TextYAlignment.Top
 end
-_0x1A5B:GetPropertyChangedSignal(string.char(86,105,101,119,112,111,114,116,83,105,122,101)):Connect(_0x4191)local _0x7AFE = _0xD7CE(string.char(70,114,97,109,101), {
-Size = UDim2.fromOffset(290, 96), Position = UDim2.fromScale(0.5, 0.5),
-AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = _0x4165.Card,
-BackgroundTransparency = 0.1, ZIndex = 20,
-}, _0x3C64)
-_0xBF56(_0x7AFE, 16)
-local _0x9A7E = _0xD27C(_0x7AFE, _0x4165.Accent, 0.25, 1.5)
-local _0x3344 = _0xD7CE(string.char(85,73,83,99,97,108,101), {Scale = 0.75}, _0x7AFE)
-local _0x7153 = _0xD7CE(string.char(73,109,97,103,101,76,97,98,101,108), {
-Size = UDim2.fromOffset(48, 48), Position = UDim2.fromOffset(18, 24),
-BackgroundColor3 = _0x4165.Panel, ScaleType = Enum.ScaleType.Crop, ZIndex = 21,
-}, _0x7AFE)
-_0xBF56(_0x7153, 10)
-_0xD27C(_0x7153, _0x4165.Accent, 0.35, 1.2)
-_0xFD09(_0x7153, _0x4165.LogoId, 150, true)
-local _0x62EB = _0x8481(_0x7AFE, _0x4165.Title, UDim2.fromOffset(195, 28), UDim2.fromOffset(78, 22), 0, Enum.Font.GothamBlack, 20, 21)
-local _0x110C = _0x8481(_0x7AFE,string.char(76,111,97,100,105,110,103,32,77,77,50,32,72,117,98,46,46,46), UDim2.fromOffset(195, 20), UDim2.fromOffset(78, 50), 0.35, Enum.Font.GothamMedium, 13, 21)
-local function _0xCBF7()
-_0x82FC = true
-_0xF66F.Visible = false
-_0x7AFE.Visible = true
-_0x7AFE.BackgroundTransparency = 0.1
-_0x9A7E.Transparency = 0.25
-_0x62EB.TextTransparency = 0
-_0x110C.TextTransparency = 0.35
-_0x7153.ImageTransparency = 0
-_0x3344.Scale = 0.75
-_0xB2A1(_0x3344, {Scale = 1.04}, 0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
-task.wait(0.75)
-_0xB2A1(_0x3344, {Scale = 1.18}, 0.22)
-_0xB2A1(_0x7AFE, {BackgroundTransparency = 1}, 0.22)
-_0xB2A1(_0x9A7E, {Transparency = 1}, 0.22)
-_0xB2A1(_0x62EB, {TextTransparency = 1}, 0.2)
-_0xB2A1(_0x110C, {TextTransparency = 1}, 0.2)
-_0xB2A1(_0x7153, {ImageTransparency = 1}, 0.2)
-task.wait(0.22)
-_0x7AFE.Visible = false
-local _0x7DA6 = _0xECC7()
-_0xF66F.Position = UDim2.new(0.5, 0, 0.56, 0)
-_0x267C.Scale = _0x7DA6 * 0.88
-_0xF66F.Visible = true
-_0xB2A1(_0xF66F, {Position = _0x70A5}, 0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
-local _0xC51B = _0xB2A1(_0x267C, {Scale = _0x7DA6}, 0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
-_0xC51B.Completed:Connect(function()
-_0x82FC = false
-_0x4191()
-end)
-endlocal _0x9F0B = _0xD7CE(string.char(70,114,97,109,101), {Size = UDim2.new(1, 0, 0, 56), BackgroundTransparency = 1, Active = true, ZIndex = 4}, _0xF66F)
-local _0x5E2F = _0xD7CE(string.char(73,109,97,103,101,76,97,98,101,108), {
-Size = UDim2.fromOffset(34, 34), Position = UDim2.fromOffset(18, 11),
-BackgroundColor3 = _0x4165.Card, BackgroundTransparency = 0.2,
-ScaleType = Enum.ScaleType.Crop, ZIndex = 5,
-}, _0x9F0B)
-_0xBF56(_0x5E2F, 8)
-_0xD27C(_0x5E2F, _0x4165.Accent, 0.35, 1.2)
-_0xFD09(_0x5E2F, _0x4165.LogoId, 150, true)
-_0x8481(_0x9F0B, _0x4165.Title, UDim2.fromOffset(300, 20), UDim2.fromOffset(62, 10), 0, Enum.Font.GothamBold, 15, 5)
-_0x8481(_0x9F0B, _0x4165.Discord, UDim2.fromOffset(360, 18), UDim2.fromOffset(62, 30), 0.3, nil, 12, 5)
-local function _0xC17A(text, offset, hoverColor, callback)
-local _0x5DB5 = _0xD7CE(string.char(84,101,120,116,66,117,116,116,111,110), {
-Text = text, Size = UDim2.fromOffset(32, 32), Position = UDim2.new(1, offset, 0, 12),
-BackgroundColor3 = _0x68E2, BackgroundTransparency = 0.92,
-TextColor3 = _0x68E2, TextSize = 16, Font = Enum.Font.GothamBold,
-AutoButtonColor = false, ZIndex = 5,
-}, _0x9F0B)
-_0xBF56(_0x5DB5, 10)
-local _0x5F71 = _0xD27C(_0x5DB5, _0x68E2, 0.85, 1)
-_0x5DB5.MouseEnter:Connect(function()
-_0xB2A1(_0x5DB5, {BackgroundColor3 = hoverColor or _0x4165.Accent, BackgroundTransparency = 0.55})
-_0xB2A1(_0x5F71, {Transparency = 0.4, Color = hoverColor or _0x4165.Accent})
-end)
-_0x5DB5.MouseLeave:Connect(function()
-_0xB2A1(_0x5DB5, {BackgroundColor3 = _0x68E2, BackgroundTransparency = 0.92})
-_0xB2A1(_0x5F71, {Transparency = 0.85, Color = _0x68E2})
-end)
-_0x5DB5.Activated:Connect(function() callback(_0x5DB5) end)
-return _0x5DB5
+
+local function addButton(page, langKey, callback)
+	local f, st = card(page, 44)
+	local b = new("TextButton", {Text = "", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, AutoButtonColor = false, ZIndex = 6}, f)
+	local titleLabel = label(f, tr(langKey), UDim2.new(1, -60, 1, 0), UDim2.fromOffset(14, 0), 0, Enum.Font.GothamBold, 13, 5)
+	local binding = {obj = titleLabel, key = langKey, prefix = ""}
+	table.insert(i18nBindings, binding)
+
+	local arrow = label(f, "›", UDim2.fromOffset(22, 44), UDim2.new(1, -30, 0, 0), 0, Enum.Font.GothamBold, 22, 5)
+	arrow.TextColor3 = CONFIG.Accent
+	arrow.TextXAlignment = Enum.TextXAlignment.Center
+
+	b.MouseEnter:Connect(function()
+		tween(f, {BackgroundColor3 = CONFIG.Accent, BackgroundTransparency = 0.72})
+		tween(st, {Color = CONFIG.Accent, Transparency = 0.25})
+		tween(arrow, {Position = UDim2.new(1, -24, 0, 0)})
+	end)
+	b.MouseLeave:Connect(function()
+		tween(f, {BackgroundColor3 = CONFIG.Card, BackgroundTransparency = 0.25})
+		tween(st, {Color = WHITE, Transparency = 0.88})
+		tween(arrow, {Position = UDim2.new(1, -30, 0, 0)})
+	end)
+	b.Activated:Connect(function() callback(titleLabel, binding) end)
 end
-local _0xBE1B = _0xD7CE(string.char(84,101,120,116,66,117,116,116,111,110), {
-Text =string.char(65,68,75,32,72,85,66), Size = UDim2.fromOffset(92, 36), Position = UDim2.fromOffset(12, 100),
-BackgroundColor3 = _0x4165.Card, BackgroundTransparency = 0.15,
-TextColor3 = _0x68E2, Font = Enum.Font.GothamBold,
-TextSize = 13, Visible = false, AutoButtonColor = false, ZIndex = 10,
-}, _0x3C64)
-_0xBF56(_0xBE1B, 12)
-_0xD27C(_0xBE1B, _0x4165.Accent, 0.4, 1.2)
-_0xBE1B.Activated:Connect(function()
-_0xBE1B.Visible = false
-_0xCBF7()
-end)
-local _0x14B7 = false
-local function _0x48A4()
-_0x14B7 = false
-_0xFF36 = false
-_0x4191()
-_0xB2A1(_0xF66F, {Size = _0x844A, Position = _0x70A5}, 0.22)
+
+local function addToggle(page, langKey, defaultVal, callback)
+	local state = defaultVal == true
+	local f = card(page, 44)
+	local lbl = label(f, tr(langKey), UDim2.new(1, -80, 1, 0), UDim2.fromOffset(14, 0), 0, Enum.Font.GothamBold, 13, 5)
+	bindText(lbl, langKey)
+
+	local track = new("Frame", {
+		Size = UDim2.fromOffset(48, 26), Position = UDim2.new(1, -60, 0.5, 0),
+		AnchorPoint = Vector2.new(0, 0.5),
+		BackgroundColor3 = state and CONFIG.Accent or Color3.fromRGB(70, 62, 92), ZIndex = 5,
+	}, f)
+	round(track, 13)
+	local knob = new("Frame", {
+		Size = UDim2.fromOffset(20, 20),
+		Position = state and UDim2.new(1, -23, 0.5, 0) or UDim2.new(0, 3, 0.5, 0),
+		AnchorPoint = Vector2.new(0, 0.5), BackgroundColor3 = WHITE, ZIndex = 6,
+	}, track)
+	round(knob, 10)
+
+	local hit = new("TextButton", {Text = "", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, AutoButtonColor = false, ZIndex = 7}, f)
+	hit.Activated:Connect(function()
+		state = not state
+		tween(track, {BackgroundColor3 = state and CONFIG.Accent or Color3.fromRGB(70, 62, 92)})
+		tween(knob, {Position = state and UDim2.new(1, -23, 0.5, 0) or UDim2.new(0, 3, 0.5, 0)})
+		callback(state)
+	end)
 end
-_0xC17A(string.char(226,128,148), -124, _0x4165.Accent, function()
-if not _0x14B7 then
-_0x14B7 = true
-_0xB2A1(_0xF66F, {Size = UDim2.fromOffset(620, 56)}, 0.22)
-else
-_0x48A4()
+
+local function addInput(page, langKey, defaultVal, placeholder, callback)
+	local f = card(page, 46)
+	local lbl = label(f, tr(langKey), UDim2.new(0.62, -16, 1, 0), UDim2.fromOffset(14, 0), 0, Enum.Font.GothamBold, 13, 5)
+	bindText(lbl, langKey)
+	local box = new("TextBox", {
+		Size = UDim2.new(0.35, -10, 0, 30), Position = UDim2.new(0.65, 0, 0.5, 0),
+		AnchorPoint = Vector2.new(0, 0.5), BackgroundColor3 = CONFIG.Panel,
+		Text = tostring(defaultVal or ""), PlaceholderText = placeholder or "",
+		TextColor3 = WHITE, PlaceholderColor3 = Color3.fromRGB(175, 165, 205),
+		Font = Enum.Font.GothamBold, TextSize = 12, ClearTextOnFocus = false, ZIndex = 6,
+	}, f)
+	round(box, 8)
+	stroke(box, CONFIG.Accent, 0.55, 1)
+	box.FocusLost:Connect(function() callback(box.Text) end)
 end
-end)
-local _0x5A24
-_0x5A24 = _0xC17A(string.char(43), -84, _0x4165.Accent, function()
-if _0x14B7 then
-_0x48A4()
-_0x5A24.Text =string.char(43)return
+
+local function addDropdown(page, langKey, values, callback)
+	local index = 1
+	local list = (#values > 0) and values or {"None"}
+	local f = card(page, 46)
+	local lbl = label(f, tr(langKey), UDim2.new(0.55, -14, 1, 0), UDim2.fromOffset(14, 0), 0, Enum.Font.GothamBold, 13, 5)
+	bindText(lbl, langKey)
+	local btn = new("TextButton", {
+		Size = UDim2.new(0.42, -10, 0, 32), Position = UDim2.new(0.58, 0, 0.5, 0),
+		AnchorPoint = Vector2.new(0, 0.5), BackgroundColor3 = CONFIG.Panel,
+		Text = tostring(list[1]) .. " ▾", TextColor3 = WHITE,
+		Font = Enum.Font.GothamBold, TextSize = 12, AutoButtonColor = false, ZIndex = 6,
+	}, f)
+	round(btn, 8)
+	stroke(btn, CONFIG.Accent, 0.55, 1)
+
+	local function refresh(newVals)
+		list = (#newVals > 0) and newVals or {"None"}
+		index = 1
+		btn.Text = tostring(list[1]) .. " ▾"
+	end
+
+	btn.Activated:Connect(function()
+		index = (index % #list) + 1
+		local chosen = list[index]
+		btn.Text = tostring(chosen) .. " ▾"
+		callback(chosen)
+	end)
+
+	return {SetValues = refresh}
 end
-_0xFF36 = not _0xFF36
-_0x4191()
-if not _0xFF36 then _0xF66F.Position = _0x70A5 end
-_0x5A24.Text = _0xFF36 andstring.char(226,128,148)orstring.char(43)end)
-_0xC17A(string.char(226,156,149), -44, Color3.fromRGB(255, 85, 95), function()
-_0xF66F.Visible = false
-_0xBE1B.Visible = true
-end)local _0x86EE, _0x7F13, _0xAB6E
-_0x9F0B.InputBegan:Connect(function(i)
-if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
-_0x86EE, _0x7F13, _0xAB6E = i, i.Position, _0xF66F.Position
-end
-end)
-_0x9083.InputChanged:Connect(function(i)
-if _0x86EE and (i == _0x86EE or i.UserInputType == Enum.UserInputType.MouseMovement) then
-local _0x6555 = i.Position - _0x7F13
-_0xF66F.Position = _0xAB6E + UDim2.fromOffset(_0x6555.X, _0x6555.Y)
-end
-end)
-_0x9083.InputEnded:Connect(function(i)
-if i == _0x86EE or i.UserInputType == Enum.UserInputType.MouseButton1 then _0x86EE = nil end
-end)local _0xEE78 = _0xD7CE(string.char(83,99,114,111,108,108,105,110,103,70,114,97,109,101), {
-Position = UDim2.fromOffset(12, 62), Size = UDim2.fromOffset(188, 340),
-BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 0,
-AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), ZIndex = 3,
-}, _0xF66F)
-_0xD7CE(string.char(85,73,76,105,115,116,76,97,121,111,117,116), {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder}, _0xEE78)local _0xEA44 = _0xD7CE(string.char(73,109,97,103,101,76,97,98,101,108), {
-Size = UDim2.fromOffset(42, 42), Position = UDim2.new(0, 18, 1, -54),
-BackgroundColor3 = _0x4165.Card, ZIndex = 4,
-Image = `rbxthumb://type=AvatarHeadShot&id={_0x4686.UserId}&w=150&_0x205C=150`,
-}, _0xF66F)
-_0xBF56(_0xEA44, 21)
-_0xD27C(_0xEA44, _0x4165.Accent, 0.5, 1.2)
-_0x8481(_0xF66F, _0x4686.DisplayName, UDim2.fromOffset(130, 18), UDim2.new(0, 70, 1, -52), 0, Enum.Font.GothamBold, 14, 4)
-_0x8481(_0xF66F, _0x4686.Name, UDim2.fromOffset(130, 16), UDim2.new(0, 70, 1, -32), 0.45, nil, 12, 4)
-local _0x7127, _0x7F69 = {}, nil
-local function _0xB54E(name)
-_0x7F69 = name
-for _0x9762, t in _0x7127 do
-local _0xE9BF = (_0x9762 == name)
-t.page.Visible = _0xE9BF
-_0xB2A1(t.button, {
-BackgroundColor3 = _0xE9BF and _0x4165.Accent or _0x68E2,
-BackgroundTransparency = _0xE9BF and 0.78 or 0.96,
-TextTransparency = _0xE9BF and 0 or 0.35,
-})
-_0xB2A1(t.stroke, {Color = _0xE9BF and _0x4165.Accent or _0x68E2, Transparency = _0xE9BF and 0.35 or 0.92})
-_0xB2A1(t.bar, {BackgroundTransparency = _0xE9BF and 0 or 1, Size = _0xE9BF and UDim2.new(0, 3, 0, 22) or UDim2.new(0, 3, 0, 0)})
-end
-end
-local function _0x171A(name, icon, langKey, order)
-local _0xCAF6 = _0xD7CE(string.char(84,101,120,116,66,117,116,116,111,110), {
-Text = ` {icon} {_0x4F79(langKey)}`, Size = UDim2.new(1, -2, 0, 40), LayoutOrder = order,
-BackgroundColor3 = _0x68E2, BackgroundTransparency = 0.96, TextColor3 = _0x68E2,
-TextTransparency = 0.35, Font = Enum.Font.GothamBold, TextSize = 14,
-TextXAlignment = Enum.TextXAlignment.Left, AutoButtonColor = false, ZIndex = 4,
-}, _0xEE78)
-_0xBF56(_0xCAF6, 11)
-local _0x5F71 = _0xD27C(_0xCAF6, _0x68E2, 0.92, 1)
-local _0x2413 = _0xD7CE(string.char(70,114,97,109,101), {
-Size = UDim2.new(0, 3, 0, 0), Position = UDim2.new(0, 6, 0.5, 0),
-AnchorPoint = Vector2.new(0, 0.5), BackgroundColor3 = _0x4165.Accent,
-BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 5,
-}, _0xCAF6)
-_0xBF56(_0x2413, 2)
-_0xCAF6.MouseEnter:Connect(function()
-if _0x7F69 ~= name then _0xB2A1(_0xCAF6, {BackgroundTransparency = 0.88, TextTransparency = 0.1}) end
-end)
-_0xCAF6.MouseLeave:Connect(function()
-if _0x7F69 ~= name then _0xB2A1(_0xCAF6, {BackgroundTransparency = 0.96, TextTransparency = 0.35}) end
-end)
-local _0x6472 = _0xD7CE(string.char(83,99,114,111,108,108,105,110,103,70,114,97,109,101), {
-Position = UDim2.fromOffset(216, 60), Size = UDim2.new(1, -224, 1, -68),
-BackgroundColor3 = _0x4165.Panel, BackgroundTransparency = 0.55, BorderSizePixel = 0,
-ScrollBarThickness = 3, ScrollBarImageColor3 = _0x4165.Accent,
-AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), Visible = false, ZIndex = 3,
-}, _0xF66F)
-_0xBF56(_0x6472, 14)
-_0xD27C(_0x6472, _0x68E2, 0.9, 1)
-_0xD7CE(string.char(85,73,76,105,115,116,76,97,121,111,117,116), {Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder}, _0x6472)
-_0xD7CE(string.char(85,73,80,97,100,100,105,110,103), {PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14)}, _0x6472)
-_0x7127[name] = {_0xCAF6 = _0xCAF6, _0x6472 = _0x6472, _0xD27C = _0x5F71, _0x2413 = _0x2413, icon = icon, langKey = langKey}
-_0xCAF6.Activated:Connect(function() _0xB54E(name) end)
-return _0x6472
-end
-local _0x7E4F = {}
-local function _0xEA5A(_0x6472, height)
-_0x7E4F[_0x6472] = (_0x7E4F[_0x6472] or 0) + 1
-local _0x14A8 = _0xD7CE(string.char(70,114,97,109,101), {
-Size = UDim2.new(1, 0, 0, height), BackgroundColor3 = _0x4165.Card,
-BackgroundTransparency = 0.25, LayoutOrder = _0x7E4F[_0x6472], ZIndex = 4,
-}, _0x6472)
-_0xBF56(_0x14A8, 12)
-local _0x5F71 = _0xD27C(_0x14A8, _0x68E2, 0.88, 1)
-return _0x14A8, _0x5F71
-end
-local function _0x39D1(_0x6472, langKey)
-local _0x14A8 = _0xEA5A(_0x6472, 32)
-_0x14A8.BackgroundTransparency = 0.65
-local _0x7207 = _0x8481(_0x14A8, _0x4F79(langKey), UDim2.new(1, -20, 1, 0), UDim2.fromOffset(12, 0), 0, Enum.Font.GothamBlack, 13, 5)
-_0x7207.TextColor3 = _0x4165.Accent
-_0xF677(_0x7207, langKey)
-end
-local function _0xCA25(_0x6472, titleKey, bodyText, height)
-local _0x14A8 = _0xEA5A(_0x6472, height)
-local _0x96EE = _0x8481(_0x14A8, _0x4F79(titleKey), UDim2.new(1, -24, 0, 22), UDim2.fromOffset(12, 8), 0, Enum.Font.GothamBold, 15, 5)
-_0xF677(_0x96EE, titleKey)
-local _0x7207 = _0x8481(_0x14A8, bodyText, UDim2.new(1, -24, 1, -38), UDim2.fromOffset(12, 32), 0.25, nil, 13, 5)
-_0x7207.TextYAlignment = Enum.TextYAlignment.Top
-end
-local function _0xD894(_0x6472, langKey, callback)
-local _0x14A8, _0x5F71 = _0xEA5A(_0x6472, 44)
-local _0x5DB5 = _0xD7CE(string.char(84,101,120,116,66,117,116,116,111,110), {Text ="", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, AutoButtonColor = false, ZIndex = 6}, _0x14A8)
-local _0x4BEB = _0x8481(_0x14A8, _0x4F79(langKey), UDim2.new(1, -60, 1, 0), UDim2.fromOffset(14, 0), 0, Enum.Font.GothamBold, 13, 5)
-local _0x4557 = {obj = _0x4BEB, key = langKey, prefix =""}
-table.insert(_0x112E, _0x4557)
-local _0x7DE1 = _0x8481(_0x14A8,string.char(226,128,186), UDim2.fromOffset(22, 44), UDim2.new(1, -30, 0, 0), 0, Enum.Font.GothamBold, 22, 5)
-_0x7DE1.TextColor3 = _0x4165.Accent
-_0x7DE1.TextXAlignment = Enum.TextXAlignment.Center
-_0x5DB5.MouseEnter:Connect(function()
-_0xB2A1(_0x14A8, {BackgroundColor3 = _0x4165.Accent, BackgroundTransparency = 0.72})
-_0xB2A1(_0x5F71, {Color = _0x4165.Accent, Transparency = 0.25})
-_0xB2A1(_0x7DE1, {Position = UDim2.new(1, -24, 0, 0)})
-end)
-_0x5DB5.MouseLeave:Connect(function()
-_0xB2A1(_0x14A8, {BackgroundColor3 = _0x4165.Card, BackgroundTransparency = 0.25})
-_0xB2A1(_0x5F71, {Color = _0x68E2, Transparency = 0.88})
-_0xB2A1(_0x7DE1, {Position = UDim2.new(1, -30, 0, 0)})
-end)
-_0x5DB5.Activated:Connect(function() callback(_0x4BEB, _0x4557) end)
-end
-local function _0x353A(_0x6472, langKey, defaultVal, callback)
-local _0xDD60 = defaultVal == true
-local _0x14A8 = _0xEA5A(_0x6472, 44)
-local _0xCAE0 = _0x8481(_0x14A8, _0x4F79(langKey), UDim2.new(1, -80, 1, 0), UDim2.fromOffset(14, 0), 0, Enum.Font.GothamBold, 13, 5)
-_0xF677(_0xCAE0, langKey)
-local _0x52FD = _0xD7CE(string.char(70,114,97,109,101), {
-Size = UDim2.fromOffset(48, 26), Position = UDim2.new(1, -60, 0.5, 0),
-AnchorPoint = Vector2.new(0, 0.5),
-BackgroundColor3 = _0xDD60 and _0x4165.Accent or Color3.fromRGB(70, 62, 92), ZIndex = 5,
-}, _0x14A8)
-_0xBF56(_0x52FD, 13)
-local _0x208B = _0xD7CE(string.char(70,114,97,109,101), {
-Size = UDim2.fromOffset(20, 20),
-Position = _0xDD60 and UDim2.new(1, -23, 0.5, 0) or UDim2.new(0, 3, 0.5, 0),
-AnchorPoint = Vector2.new(0, 0.5), BackgroundColor3 = _0x68E2, ZIndex = 6,
-}, _0x52FD)
-_0xBF56(_0x208B, 10)
-local _0xA461 = _0xD7CE(string.char(84,101,120,116,66,117,116,116,111,110), {Text ="", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, AutoButtonColor = false, ZIndex = 7}, _0x14A8)
-_0xA461.Activated:Connect(function()
-_0xDD60 = not _0xDD60
-_0xB2A1(_0x52FD, {BackgroundColor3 = _0xDD60 and _0x4165.Accent or Color3.fromRGB(70, 62, 92)})
-_0xB2A1(_0x208B, {Position = _0xDD60 and UDim2.new(1, -23, 0.5, 0) or UDim2.new(0, 3, 0.5, 0)})
-callback(_0xDD60)
-end)
-end
-local function _0x8EBC(_0x6472, langKey, defaultVal, placeholder, callback)
-local _0x14A8 = _0xEA5A(_0x6472, 46)
-local _0xCAE0 = _0x8481(_0x14A8, _0x4F79(langKey), UDim2.new(0.62, -16, 1, 0), UDim2.fromOffset(14, 0), 0, Enum.Font.GothamBold, 13, 5)
-_0xF677(_0xCAE0, langKey)
-local _0xB606 = _0xD7CE(string.char(84,101,120,116,66,111,120), {
-Size = UDim2.new(0.35, -10, 0, 30), Position = UDim2.new(0.65, 0, 0.5, 0),
-AnchorPoint = Vector2.new(0, 0.5), BackgroundColor3 = _0x4165.Panel,
-Text = tostring(defaultVal or""), PlaceholderText = placeholder or"",
-TextColor3 = _0x68E2, PlaceholderColor3 = Color3.fromRGB(175, 165, 205),
-Font = Enum.Font.GothamBold, TextSize = 12, ClearTextOnFocus = false, ZIndex = 6,
-}, _0x14A8)
-_0xBF56(_0xB606, 8)
-_0xD27C(_0xB606, _0x4165.Accent, 0.55, 1)
-_0xB606.FocusLost:Connect(function() callback(_0xB606.Text) end)
-end
-local function _0x26BE(_0x6472, langKey, values, callback)
-local _0xB5FE = 1
-local _0xE7BD = (#values > 0) and values or {string.char(78,111,110,101)}
-local _0x14A8 = _0xEA5A(_0x6472, 46)
-local _0xCAE0 = _0x8481(_0x14A8, _0x4F79(langKey), UDim2.new(0.55, -14, 1, 0), UDim2.fromOffset(14, 0), 0, Enum.Font.GothamBold, 13, 5)
-_0xF677(_0xCAE0, langKey)
-local _0x01AB = _0xD7CE(string.char(84,101,120,116,66,117,116,116,111,110), {
-Size = UDim2.new(0.42, -10, 0, 32), Position = UDim2.new(0.58, 0, 0.5, 0),
-AnchorPoint = Vector2.new(0, 0.5), BackgroundColor3 = _0x4165.Panel,
-Text = tostring(_0xE7BD[1]) ..string.char(32,226,150,190), TextColor3 = _0x68E2,
-Font = Enum.Font.GothamBold, TextSize = 12, AutoButtonColor = false, ZIndex = 6,
-}, _0x14A8)
-_0xBF56(_0x01AB, 8)
-_0xD27C(_0x01AB, _0x4165.Accent, 0.55, 1)
-local function _0x898C(newVals)
-_0xE7BD = (#newVals > 0) and newVals or {string.char(78,111,110,101)}
-_0xB5FE = 1
-_0x01AB.Text = tostring(_0xE7BD[1]) ..string.char(32,226,150,190)end
-_0x01AB.Activated:Connect(function()
-_0xB5FE = (_0xB5FE % #_0xE7BD) + 1
-local _0x87D8 = _0xE7BD[_0xB5FE]
-_0x01AB.Text = tostring(_0x87D8) ..string.char(32,226,150,190)callback(_0x87D8)
-end)
-return {SetValues = _0x898C}
-endlocal _0x57AA = {
-value14 = false,
-value16 = false,
-value21 = false,
-value22 = false,
-value23 = 15,
-value24 = false,
-value27 = false,
-value29 = false,
-value31 = false,
-value41 = false,
-value44 = 25,
+
+-- ==================== منطق MM2 ====================
+local t2 = {
+	value14 = false,
+	value16 = false,
+	value21 = false,
+	value22 = false,
+	value23 = 15,
+	value24 = false,
+	value27 = false,
+	value29 = false,
+	value31 = false,
+	value41 = false,
+	value44 = 25,
 }
 _G.FollowActive = false
-local function _0x1DB0(title, _0xC0ED, _0x381A, callback)
-local _0xDC5F = _0xD7CE(string.char(83,99,114,101,101,110,71,117,105), {Name =string.char(65,68,75,95,70,108,111,97,116,105,110,103,95).. title, ResetOnSpawn = false}, _0x4686:WaitForChild(string.char(80,108,97,121,101,114,71,117,105)))
-local _0x5DB5 = _0xD7CE(string.char(84,101,120,116,66,117,116,116,111,110), {
-Size = UDim2.fromOffset(124, 38), Position = _0x381A, Text = title,
-BackgroundColor3 = _0xC0ED, TextColor3 = _0x68E2, Font = Enum.Font.GothamBlack,
-TextSize = 13, Active = true, Draggable = true, ZIndex = 30,
-}, _0xDC5F)
-_0xBF56(_0x5DB5, 10)
-_0xD27C(_0x5DB5, _0x68E2, 0.7, 1)
-_0x5DB5.MouseButton1Click:Connect(callback)
-return _0xDC5F
+
+local function makeFloatingButton(title, color, pos, callback)
+	local sg = new("ScreenGui", {Name = "ADK_Floating_" .. title, ResetOnSpawn = false}, player:WaitForChild("PlayerGui"))
+	local b = new("TextButton", {
+		Size = UDim2.fromOffset(124, 38), Position = pos, Text = title,
+		BackgroundColor3 = color, TextColor3 = WHITE, Font = Enum.Font.GothamBlack,
+		TextSize = 13, Active = true, Draggable = true, ZIndex = 30,
+	}, sg)
+	round(b, 10)
+	stroke(b, WHITE, 0.7, 1)
+	b.MouseButton1Click:Connect(callback)
+	return sg
 end
-function _0x57AA.value32(p1)
-local _0x840E = _0x4686.Character and _0x4686.Character:FindFirstChild(string.char(72,117,109,97,110,111,105,100,82,111,111,116,80,97,114,116))
-if not _0x840E then return end
-local _0xC4BD = _0x840E.Velocity
-_0x840E.Velocity = _0xC4BD * 10000 + Vector3.new(0, 10000, 0)
-_0xBCBA.RenderStepped:Wait()
-if _0x840E.Parent then _0x840E.Velocity = _0xC4BD end
-_0xBCBA.Stepped:Wait()
-if _0x840E.Parent then _0x840E.Velocity = _0xC4BD + Vector3.new(0, 0.1, 0) end
-if p1 then
-_0x840E.CFrame = _0x840E.CFrame * CFrame.new(math.random(-3, 3), math.random(-2, 2), math.random(-3, 3))
+
+function t2.value32(p1)
+	local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if not hrp then return end
+	local vel = hrp.Velocity
+	hrp.Velocity = vel * 10000 + Vector3.new(0, 10000, 0)
+	RunService.RenderStepped:Wait()
+	if hrp.Parent then hrp.Velocity = vel end
+	RunService.Stepped:Wait()
+	if hrp.Parent then hrp.Velocity = vel + Vector3.new(0, 0.1, 0) end
+	if p1 then
+		hrp.CFrame = hrp.CFrame * CFrame.new(math.random(-3, 3), math.random(-2, 2), math.random(-3, 3))
+	end
 end
-end
+
 task.spawn(function()
-while true do
-repeat _0xBCBA.Heartbeat:Wait() until _0x57AA.value14
-_0x57AA.value32(_G.FollowActive)
-end
+	while true do
+		repeat RunService.Heartbeat:Wait() until t2.value14
+		t2.value32(_G.FollowActive)
+	end
 end)
-local function _0x1B15(toolName)
-for _, plr in ipairs(_0x2A86:GetPlayers()) do
-if plr ~= _0x4686 then
-local _0x52AF = (plr.Character and plr.Character:FindFirstChild(toolName))
-or (plr:FindFirstChild(string.char(66,97,99,107,112,97,99,107)) and plr.Backpack:FindFirstChild(toolName))
-if _0x52AF then return plr end
+
+local function findRoleHolder(toolName)
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if plr ~= player then
+			local hasTool = (plr.Character and plr.Character:FindFirstChild(toolName))
+				or (plr:FindFirstChild("Backpack") and plr.Backpack:FindFirstChild(toolName))
+			if hasTool then return plr end
+		end
+	end
+	return nil
 end
+
+function t2.value34()
+	local list = {}
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if plr ~= player then table.insert(list, plr.Name) end
+	end
+	return list
 end
-return nil
+
+function t2.value36()
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if plr ~= player and plr.Character then
+			if not plr.Character:FindFirstChild("LuxAdkHighlight") then
+				local h = Instance.new("Highlight", plr.Character)
+				h.Name = "LuxAdkHighlight"
+				h.FillTransparency = 0.5
+				h.OutlineTransparency = 0.1
+			end
+			local head = plr.Character:FindFirstChild("Head")
+			if head and not head:FindFirstChild("LuxAdk_ESP_Tag") then
+				local bg = Instance.new("BillboardGui", head)
+				bg.Name = "LuxAdk_ESP_Tag"
+				bg.Size = UDim2.fromOffset(150, 30)
+				bg.StudsOffset = Vector3.new(0, 2.5, 0)
+				bg.AlwaysOnTop = true
+				local lbl = Instance.new("TextLabel", bg)
+				lbl.Name = "Label"
+				lbl.Size = UDim2.fromScale(1, 1)
+				lbl.BackgroundTransparency = 1
+				lbl.TextColor3 = WHITE
+				lbl.TextStrokeTransparency = 0
+				lbl.Font = Enum.Font.GothamBold
+				lbl.TextSize = 13
+			end
+		end
+	end
 end
-function _0x57AA.value34()
-local _0xE7BD = {}
-for _, plr in ipairs(_0x2A86:GetPlayers()) do
-if plr ~= _0x4686 then table.insert(_0xE7BD, plr.Name) end
+
+function t2.value38()
+	local murder = findRoleHolder("Knife")
+	local sheriff = findRoleHolder("Gun")
+	local gunDrop = workspace:FindFirstChild("GunDrop", true) or workspace:FindFirstChild("Pickup", true)
+	local myHrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if plr ~= player and plr.Character then
+			local h = plr.Character:FindFirstChild("LuxAdkHighlight")
+			local color = Color3.fromRGB(0, 225, 0)
+			if murder and plr == murder then
+				color = Color3.fromRGB(225, 0, 0)
+			elseif sheriff and plr == sheriff then
+				color = Color3.fromRGB(0, 120, 255)
+			elseif gunDrop and not sheriff then
+				color = Color3.fromRGB(255, 250, 0)
+			end
+			if h then h.FillColor = color end
+
+			local head = plr.Character:FindFirstChild("Head")
+			local tag = head and head:FindFirstChild("LuxAdk_ESP_Tag")
+			local lbl = tag and tag:FindFirstChild("Label")
+			if lbl then
+				local txt = t2.value21 and plr.Name or ""
+				if t2.value22 and myHrp and head then
+					local dist = math.floor((head.Position - myHrp.Position).Magnitude)
+					txt = txt .. (t2.value21 and " [" or "[") .. dist .. "m]"
+				end
+				lbl.Text = txt
+				lbl.TextColor3 = color
+			end
+		end
+	end
 end
-return _0xE7BD
+
+function t2.value39()
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if plr.Character then
+			local h = plr.Character:FindFirstChild("LuxAdkHighlight")
+			if h then h:Destroy() end
+			local head = plr.Character:FindFirstChild("Head")
+			local tag = head and head:FindFirstChild("LuxAdk_ESP_Tag")
+			if tag then tag:Destroy() end
+		end
+	end
 end
-function _0x57AA.value36()
-for _, plr in ipairs(_0x2A86:GetPlayers()) do
-if plr ~= _0x4686 and plr.Character then
-if not plr.Character:FindFirstChild(string.char(76,117,120,65,100,107,72,105,103,104,108,105,103,104,116)) then
-local _0x205C = Instance.new(string.char(72,105,103,104,108,105,103,104,116), plr.Character)
-_0x205C.Name =string.char(76,117,120,65,100,107,72,105,103,104,108,105,103,104,116)_0x205C.FillTransparency = 0.5
-_0x205C.OutlineTransparency = 0.1
-end
-local _0x39EE = plr.Character:FindFirstChild(string.char(72,101,97,100))
-if _0x39EE and not _0x39EE:FindFirstChild(string.char(76,117,120,65,100,107,95,69,83,80,95,84,97,103)) then
-local _0x7811 = Instance.new(string.char(66,105,108,108,98,111,97,114,100,71,117,105), _0x39EE)
-_0x7811.Name =string.char(76,117,120,65,100,107,95,69,83,80,95,84,97,103)_0x7811.Size = UDim2.fromOffset(150, 30)
-_0x7811.StudsOffset = Vector3.new(0, 2.5, 0)
-_0x7811.AlwaysOnTop = true
-local _0xCAE0 = Instance.new(string.char(84,101,120,116,76,97,98,101,108), _0x7811)
-_0xCAE0.Name =string.char(76,97,98,101,108)_0xCAE0.Size = UDim2.fromScale(1, 1)
-_0xCAE0.BackgroundTransparency = 1
-_0xCAE0.TextColor3 = _0x68E2
-_0xCAE0.TextStrokeTransparency = 0
-_0xCAE0.Font = Enum.Font.GothamBold
-_0xCAE0.TextSize = 13
-end
-end
-end
-end
-function _0x57AA.value38()
-local _0x11C0 = _0x1B15(string.char(75,110,105,102,101))
-local _0x8C64 = _0x1B15(string.char(71,117,110))
-local _0x56FB = workspace:FindFirstChild(string.char(71,117,110,68,114,111,112), true) or workspace:FindFirstChild(string.char(80,105,99,107,117,112), true)
-local _0x42C0 = _0x4686.Character and _0x4686.Character:FindFirstChild(string.char(72,117,109,97,110,111,105,100,82,111,111,116,80,97,114,116))
-for _, plr in ipairs(_0x2A86:GetPlayers()) do
-if plr ~= _0x4686 and plr.Character then
-local _0x205C = plr.Character:FindFirstChild(string.char(76,117,120,65,100,107,72,105,103,104,108,105,103,104,116))
-local _0xC0ED = Color3.fromRGB(0, 225, 0)
-if _0x11C0 and plr == _0x11C0 then
-_0xC0ED = Color3.fromRGB(225, 0, 0)
-elseif _0x8C64 and plr == _0x8C64 then
-_0xC0ED = Color3.fromRGB(0, 120, 255)
-elseif _0x56FB and not _0x8C64 then
-_0xC0ED = Color3.fromRGB(255, 250, 0)
-end
-if _0x205C then _0x205C.FillColor = _0xC0ED end
-local _0x39EE = plr.Character:FindFirstChild(string.char(72,101,97,100))
-local _0x06C8 = _0x39EE and _0x39EE:FindFirstChild(string.char(76,117,120,65,100,107,95,69,83,80,95,84,97,103))
-local _0xCAE0 = _0x06C8 and _0x06C8:FindFirstChild(string.char(76,97,98,101,108))
-if _0xCAE0 then
-local _0xDA6F = _0x57AA.value21 and plr.Name or""if _0x57AA.value22 and _0x42C0 and _0x39EE then
-local _0xD8C8 = math.floor((_0x39EE.Position - _0x42C0.Position).Magnitude)
-_0xDA6F = _0xDA6F .. (_0x57AA.value21 andstring.char(32,91)orstring.char(91)) .. _0xD8C8 ..string.char(109,93)end
-_0xCAE0.Text = _0xDA6F
-_0xCAE0.TextColor3 = _0xC0ED
-end
-end
-end
-end
-function _0x57AA.value39()
-for _, plr in ipairs(_0x2A86:GetPlayers()) do
-if plr.Character then
-local _0x205C = plr.Character:FindFirstChild(string.char(76,117,120,65,100,107,72,105,103,104,108,105,103,104,116))
-if _0x205C then _0x205C:Destroy() end
-local _0x39EE = plr.Character:FindFirstChild(string.char(72,101,97,100))
-local _0x06C8 = _0x39EE and _0x39EE:FindFirstChild(string.char(76,117,120,65,100,107,95,69,83,80,95,84,97,103))
-if _0x06C8 then _0x06C8:Destroy() end
-end
-end
-end
-local _0x6CC0
+
+local emoteRemote
 pcall(function()
-_0x6CC0 = _0x6F89:WaitForChild(string.char(82,101,109,111,116,101,115)):WaitForChild(string.char(77,105,115,99)):WaitForChild(string.char(80,108,97,121,69,109,111,116,101))
+	emoteRemote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Misc"):WaitForChild("PlayEmote")
 end)
-function _0x57AA.value40(name)
-pcall(function()
-if _0x6CC0 then _0x6CC0:Fire(name) end
+
+function t2.value40(name)
+	pcall(function()
+		if emoteRemote then emoteRemote:Fire(name) end
+	end)
+end
+
+function t2.value50()
+	for _, child in ipairs(workspace:GetChildren()) do
+		if child:GetAttribute("MapID") and child:FindFirstChild("CoinContainer") then
+			return child
+		end
+	end
+	return nil
+end
+
+function t2.value54()
+	t2.value41 = false
+	if t2.value43 then pcall(function() t2.value43:Cancel() end) t2.value43 = nil end
+	if t2.value42 then task.cancel(t2.value42) t2.value42 = nil end
+end
+
+function t2.value56()
+	if t2.value42 then return end
+	t2.value41 = true
+	t2.value42 = task.spawn(function()
+		while t2.value41 do
+			local map = t2.value50()
+			local container = map and map:FindFirstChild("CoinContainer")
+			local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			if container and hrp then
+				local closest, dist = nil, math.huge
+				for _, coin in ipairs(container:GetChildren()) do
+					local vis = coin:FindFirstChild("CoinVisual")
+					if vis and not vis:GetAttribute("Collected") then
+						local pos = coin:IsA("BasePart") and coin.Position or coin:GetPivot().Position
+						local d = (hrp.Position - pos).Magnitude
+						if d < dist then dist, closest = d, pos end
+					end
+				end
+				if closest then
+					local tw = TweenService:Create(hrp, TweenInfo.new(math.max(0.05, dist / t2.value44), Enum.EasingStyle.Linear), {CFrame = CFrame.new(closest)})
+					t2.value43 = tw
+					tw:Play()
+					tw.Completed:Wait()
+				end
+			end
+			task.wait(0.15)
+		end
+		t2.value42 = nil
+	end)
+end
+
+-- ==================== التبويبات والخيارات ====================
+local infoTab = addTab("Info", "ⓘ", "TabInfo", 1)
+local mainTab = addTab("Main", "🏠", "TabMain", 2)
+local emotesTab = addTab("Emotes", "😄", "TabEmotes", 3)
+local visionTab = addTab("Vision", "👁", "TabVision", 4)
+local murderTab = addTab("Murder", "🗡", "TabMurder", 5)
+local sheriffTab = addTab("Sheriff", "🎯", "TabSheriff", 6)
+local flingTab = addTab("Fling", "⚡", "TabFling", 7)
+local playerTab = addTab("Player", "👤", "TabPlayer", 8)
+local settingsTab = addTab("Settings", "🌐", "TabSettings", 9)
+
+-- Info
+paragraph(infoTab, "Community", CONFIG.Discord, 70)
+addButton(infoTab, "CopyDiscord", function(titleLabel, binding)
+	local ok = safeClipboard(CONFIG.Discord)
+	binding.key = ok and "CopiedDiscord" or "CopyDiscord"
+	titleLabel.Text = ok and tr("CopiedDiscord") or "Discord Printed in Output"
+	task.delay(1.8, function()
+		if titleLabel.Parent then
+			binding.key = "CopyDiscord"
+			titleLabel.Text = tr("CopyDiscord")
+		end
+	end)
 end)
-end
-function _0x57AA.value50()
-for _, child in ipairs(workspace:GetChildren()) do
-if child:GetAttribute(string.char(77,97,112,73,68)) and child:FindFirstChild(string.char(67,111,105,110,67,111,110,116,97,105,110,101,114)) then
-return child
-end
-end
-return nil
-end
-function _0x57AA.value54()
-_0x57AA.value41 = false
-if _0x57AA.value43 then pcall(function() _0x57AA.value43:Cancel() end) _0x57AA.value43 = nil end
-if _0x57AA.value42 then task.cancel(_0x57AA.value42) _0x57AA.value42 = nil end
-end
-function _0x57AA.value56()
-if _0x57AA.value42 then return end
-_0x57AA.value41 = true
-_0x57AA.value42 = task.spawn(function()
-while _0x57AA.value41 do
-local _0xF4FD = _0x57AA.value50()
-local _0x5B6D = _0xF4FD and _0xF4FD:FindFirstChild(string.char(67,111,105,110,67,111,110,116,97,105,110,101,114))
-local _0x840E = _0x4686.Character and _0x4686.Character:FindFirstChild(string.char(72,117,109,97,110,111,105,100,82,111,111,116,80,97,114,116))
-if _0x5B6D and _0x840E then
-local _0x9BB2, _0xD8C8 = nil, math.huge
-for _, coin in ipairs(_0x5B6D:GetChildren()) do
-local _0x18E4 = coin:FindFirstChild(string.char(67,111,105,110,86,105,115,117,97,108))
-if _0x18E4 and not _0x18E4:GetAttribute(string.char(67,111,108,108,101,99,116,101,100)) then
-local _0x381A = coin:IsA(string.char(66,97,115,101,80,97,114,116)) and coin.Position or coin:GetPivot().Position
-local _0x6555 = (_0x840E.Position - _0x381A).Magnitude
-if _0x6555 < _0xD8C8 then _0xD8C8, _0x9BB2 = _0x6555, _0x381A end
-end
-end
-if _0x9BB2 then
-local _0xD7E3 = _0xDBF9:Create(_0x840E, TweenInfo.new(math.max(0.05, _0xD8C8 / _0x57AA.value44), Enum.EasingStyle.Linear), {CFrame = CFrame.new(_0x9BB2)})
-_0x57AA.value43 = _0xD7E3
-_0xD7E3:Play()
-_0xD7E3.Completed:Wait()
-end
-end
-task.wait(0.15)
-end
-_0x57AA.value42 = nil
+
+-- Main
+addToggle(mainTab, "CoinFarm", false, function(on)
+	if on then t2.value56() else t2.value54() end
 end)
-endlocal _0x3F9B = _0x171A(string.char(73,110,102,111),string.char(226,147,152),string.char(84,97,98,73,110,102,111), 1)
-local _0x2282 = _0x171A(string.char(77,97,105,110),string.char(239,191,189,239,191,189),string.char(84,97,98,77,97,105,110), 2)
-local _0x6C40 = _0x171A(string.char(69,109,111,116,101,115),string.char(239,191,189,239,191,189),string.char(84,97,98,69,109,111,116,101,115), 3)
-local _0x0655 = _0x171A(string.char(86,105,115,105,111,110),string.char(239,191,189,239,191,189),string.char(84,97,98,86,105,115,105,111,110), 4)
-local _0xB3F5 = _0x171A(string.char(77,117,114,100,101,114),string.char(239,191,189,239,191,189),string.char(84,97,98,77,117,114,100,101,114), 5)
-local _0xF2FB = _0x171A(string.char(83,104,101,114,105,102,102),string.char(239,191,189,239,191,189),string.char(84,97,98,83,104,101,114,105,102,102), 6)
-local _0x0EE8 = _0x171A(string.char(70,108,105,110,103),string.char(226,154,161),string.char(84,97,98,70,108,105,110,103), 7)
-local _0x42F7 = _0x171A(string.char(80,108,97,121,101,114),string.char(239,191,189,239,191,189),string.char(84,97,98,80,108,97,121,101,114), 8)
-local _0x0243 = _0x171A(string.char(83,101,116,116,105,110,103,115),string.char(239,191,189,239,191,189),string.char(84,97,98,83,101,116,116,105,110,103,115), 9)_0xCA25(_0x3F9B,string.char(67,111,109,109,117,110,105,116,121), _0x4165.Discord, 70)
-_0xD894(_0x3F9B,string.char(67,111,112,121,68,105,115,99,111,114,100), function(_0x4BEB, _0x4557)
-local _0x6375 = _0xCE04(_0x4165.Discord)
+addButton(mainTab, "TPMap", function()
+	local container = t2.value50() and t2.value50():FindFirstChild("CoinContainer")
+	local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if container and hrp then
+		for _, coin in ipairs(container:GetChildren()) do
+			local pos = coin:IsA("BasePart") and coin.Position or coin:GetPivot().Position
+			hrp.CFrame = CFrame.new(pos)
+			break
+		end
+	end
+end)
+addToggle(mainTab, "AutoGetGun", false, function(on)
+	_G.AutoGet = on
+	task.spawn(function()
+		while _G.AutoGet do
+			local drop = workspace:FindFirstChild("GunDrop", true) or workspace:FindFirstChild("Pickup", true)
+			local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			if drop and hrp then pcall(function() drop.CFrame = hrp.CFrame end) end
+			task.wait(0.2)
+		end
+	end)
+end)
+
+-- Emotes
+addSection(emotesTab, "EmotesSection")
+for _, e in ipairs({
+	{"Sit", "sit"}, {"Zen", "zen"}, {"Dab", "dab"},
+	{"Floss", "floss"}, {"Zombie", "zombie"}, {"Headless", "headless"},
+}) do
+	addButton(emotesTab, "TabEmotes", function() t2.value40(e[2]) end)
+	i18nBindings[#i18nBindings].prefix = e[1] .. " - "
+	i18nBindings[#i18nBindings].obj.Text = e[1] .. " - " .. tr("TabEmotes")
+end
+
+-- Vision
+addSection(visionTab, "VisionSection")
+addToggle(visionTab, "ESPToggle", false, function(on)
+	t2.value16 = on
+	if not on then t2.value39() return end
+	task.spawn(function()
+		while t2.value16 do
+			t2.value36()
+			t2.value38()
+			task.wait(0.7)
+		end
+	end)
+end)
+addToggle(visionTab, "ESPNames", false, function(on) t2.value21 = on end)
+addToggle(visionTab, "ESPDist", false, function(on) t2.value22 = on end)
+addToggle(visionTab, "GunESP", false, function(on)
+	_G.GunESP = on
+	task.spawn(function()
+		while _G.GunESP do
+			local drop = workspace:FindFirstChild("GunDrop", true) or workspace:FindFirstChild("Pickup", true)
+			if drop and not drop:FindFirstChild("GunHighlight") then
+				local h = Instance.new("Highlight", drop)
+				h.Name = "GunHighlight"
+				h.FillColor = Color3.fromRGB(255, 255, 0)
+			end
+			task.wait(1)
+		end
+	end)
+end)
+addButton(visionTab, "NoFog", function() Lighting.FogEnd = 9e9 end)
+addButton(visionTab, "FullBright", function() Lighting.Ambient = WHITE; Lighting.Brightness = 2 end)
+addButton(visionTab, "Xray", function()
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") and player.Character and not d:IsDescendantOf(player.Character) then
+			d.LocalTransparencyModifier = 0.5
+		end
+	end
+end)
+addButton(visionTab, "UnXray", function()
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") then d.LocalTransparencyModifier = 0 end
+	end
+end)
+
+-- Murder
+addSection(murderTab, "MurderSection")
+addInput(murderTab, "HitboxSize", "15", "5 - 50...", function(txt)
+	local n = tonumber(txt)
+	if n then t2.value23 = math.clamp(n, 5, 50) end
+end)
+addToggle(murderTab, "HitboxToggle", false, function(on)
+	t2.value24 = on
+	task.spawn(function()
+		while t2.value24 do
+			for _, plr in ipairs(Players:GetPlayers()) do
+				local hrp = plr ~= player and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+				if hrp then
+					hrp.Size = Vector3.new(t2.value23, t2.value23, t2.value23)
+					hrp.Transparency = 0.7
+					hrp.BrickColor = BrickColor.new("Really red")
+					hrp.CanCollide = false
+				end
+			end
+			task.wait(0.5)
+		end
+		for _, plr in ipairs(Players:GetPlayers()) do
+			local hrp = plr ~= player and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+			if hrp then hrp.Size = Vector3.new(2, 2, 1); hrp.Transparency = 1 end
+		end
+	end)
+end)
+addToggle(murderTab, "KillAll", false, function(on)
+	if on then
+		_G.KAGui = makeFloatingButton("KILL ALL", Color3.fromRGB(150, 0, 0), UDim2.new(0.5, -62, 0.2, 0), function()
+			local knife = player.Backpack:FindFirstChild("Knife") or (player.Character and player.Character:FindFirstChild("Knife"))
+			if not knife or not player.Character then return end
+			player.Character.Humanoid:EquipTool(knife)
+			for _, plr in ipairs(Players:GetPlayers()) do
+				local hrp = plr ~= player and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+				local myHrp = player.Character:FindFirstChild("HumanoidRootPart")
+				if hrp and myHrp then hrp.CFrame = myHrp.CFrame * CFrame.new(0, 0, -1.2) end
+			end
+			knife:Activate()
+		end)
+	elseif _G.KAGui then
+		_G.KAGui:Destroy()
+		_G.KAGui = nil
+	end
+end)
+addButton(murderTab, "TPSheriff", function()
+	local sheriff = findRoleHolder("Gun")
+	local sHrp = sheriff and sheriff.Character and sheriff.Character:FindFirstChild("HumanoidRootPart")
+	local myHrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if sHrp and myHrp then myHrp.CFrame = sHrp.CFrame * CFrame.new(0, 0, 3) end
+end)
+addButton(murderTab, "PullPlayers", function()
+	local myHrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if not myHrp then return end
+	for _, plr in ipairs(Players:GetPlayers()) do
+		local hrp = plr ~= player and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+		if hrp then hrp.CFrame = myHrp.CFrame * CFrame.new(0, 0, -2) end
+	end
+end)
+addToggle(murderTab, "AutoKillSheriff", false, function(on)
+	_G.AutoKillSheriff = on
+	task.spawn(function()
+		while _G.AutoKillSheriff do
+			local sheriff = findRoleHolder("Gun")
+			local sHrp = sheriff and sheriff.Character and sheriff.Character:FindFirstChild("HumanoidRootPart")
+			local knife = player.Backpack:FindFirstChild("Knife") or (player.Character and player.Character:FindFirstChild("Knife"))
+			local myHrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			if sHrp and knife and myHrp then
+				player.Character.Humanoid:EquipTool(knife)
+				myHrp.CFrame = sHrp.CFrame * CFrame.new(0, 0, -1)
+				knife:Activate()
+			end
+			task.wait(0.1)
+		end
+	end)
+end)
+
+-- Sheriff
+addSection(sheriffTab, "SheriffSection")
+addToggle(sheriffTab, "ShootMurder", false, function(on)
+	if on then
+		_G.ShootGui = makeFloatingButton("SHOOT MURDER", Color3.fromRGB(0, 100, 255), UDim2.new(0.5, -62, 0.3, 0), function()
+			local murder = findRoleHolder("Knife")
+			local gun = player.Backpack:FindFirstChild("Gun") or (player.Character and player.Character:FindFirstChild("Gun"))
+			local mHrp = murder and murder.Character and murder.Character:FindFirstChild("HumanoidRootPart")
+			local hand = player.Character and player.Character:FindFirstChild("RightHand")
+			if gun and mHrp and hand then
+				player.Character.Humanoid:EquipTool(gun)
+				pcall(function()
+					gun:WaitForChild("Shoot"):FireServer(CFrame.new(hand.Position), CFrame.new(mHrp.Position))
+				end)
+			end
+		end)
+	elseif _G.ShootGui then
+		_G.ShootGui:Destroy()
+		_G.ShootGui = nil
+	end
+end)
+addToggle(sheriffTab, "GetGunBtn", false, function(on)
+	if on then
+		_G.GetGBtn = makeFloatingButton("GET GUN", Color3.fromRGB(200, 150, 0), UDim2.new(0.5, -62, 0.4, 0), function()
+			local drop = workspace:FindFirstChild("GunDrop", true) or workspace:FindFirstChild("Pickup", true)
+			local myHrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			if drop and myHrp then pcall(function() drop.CFrame = myHrp.CFrame end) end
+		end)
+	elseif _G.GetGBtn then
+		_G.GetGBtn:Destroy()
+		_G.GetGBtn = nil
+	end
+end)
+addButton(sheriffTab, "TPGun", function()
+	local drop = workspace:FindFirstChild("GunDrop", true) or workspace:FindFirstChild("Pickup", true)
+	local myHrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if drop and myHrp then myHrp.CFrame = drop.CFrame end
+end)
+addButton(sheriffTab, "TPSafe", function()
+	local murder = findRoleHolder("Knife")
+	local mHrp = murder and murder.Character and murder.Character:FindFirstChild("HumanoidRootPart")
+	local myHrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if mHrp and myHrp then myHrp.CFrame = mHrp.CFrame * CFrame.new(0, 0, 50) end
+end)
+
+-- Fling
+addSection(flingTab, "FlingSection")
+addToggle(flingTab, "TouchFling", false, function(on)
+	t2.value14 = on
+	_G.FollowActive = false
+end)
+
+local function runFlingLoop(flagName, targetGetter)
+	local myHrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	local target = targetGetter()
+	if not myHrp or not target then return end
+	local oldCf = myHrp.CFrame
+	_G.FollowActive = true
+	task.spawn(function()
+		while _G[flagName] do
+			local curTarget = targetGetter()
+			local tHrp = curTarget and curTarget.Character and curTarget.Character:FindFirstChild("HumanoidRootPart")
+			local curMyHrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			if not tHrp or not curMyHrp then break end
+			curMyHrp.CFrame = tHrp.CFrame
+			task.wait()
+		end
+		_G.FollowActive = false
+		local curMyHrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if curMyHrp then curMyHrp.CFrame = oldCf end
+	end)
+end
+
+addToggle(flingTab, "FlingMurder", false, function(on)
+	_G.KM_Fling = on
+	if on then runFlingLoop("KM_Fling", function() return findRoleHolder("Knife") end) end
+end)
+addToggle(flingTab, "FlingSheriff", false, function(on)
+	_G.KS_Fling = on
+	if on then runFlingLoop("KS_Fling", function() return findRoleHolder("Gun") end) end
+end)
+
+local targetDropdown
+targetDropdown = addDropdown(flingTab, "SelectTarget", t2.value34(), function(name)
+	t2.value25 = name
+end)
+addButton(flingTab, "RefreshList", function()
+	targetDropdown.SetValues(t2.value34())
+end)
+addToggle(flingTab, "TargetFling", false, function(on)
+	_G.Target_Fling = on
+	if on and t2.value25 then
+		runFlingLoop("Target_Fling", function() return Players:FindFirstChild(t2.value25) end)
+	else
+		_G.FollowActive = false
+	end
+end)
+
+-- Player
+addSection(playerTab, "PlayerSection")
+addInput(playerTab, "WalkSpeed", "16", "16...", function(txt)
+	local n = tonumber(txt)
+	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if n and hum then hum.WalkSpeed = n end
+end)
+addInput(playerTab, "JumpPower", "50", "50...", function(txt)
+	local n = tonumber(txt)
+	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if n and hum then hum.UseJumpPower = true; hum.JumpPower = n end
+end)
+addInput(playerTab, "Gravity", "196", "196...", function(txt)
+	local n = tonumber(txt)
+	if n then workspace.Gravity = n end
+end)
+addInput(playerTab, "FOV", "70", "70...", function(txt)
+	local n = tonumber(txt)
+	if n and workspace.CurrentCamera then workspace.CurrentCamera.FieldOfView = n end
+end)
+addInput(playerTab, "HipHeight", "2", "2...", function(txt)
+	local n = tonumber(txt)
+	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if n and hum then hum.HipHeight = n end
+end)
+
+UIS.JumpRequest:Connect(function()
+	local hum = t2.value29 and player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if hum then hum:ChangeState("Jumping") end
+end)
+addToggle(playerTab, "InfJump", false, function(on) t2.value29 = on end)
+
+addToggle(playerTab, "Noclip", false, function(on)
+	t2.value27 = on
+	if t2.value28 then t2.value28:Disconnect(); t2.value28 = nil end
+	if on then
+		t2.value28 = RunService.Stepped:Connect(function()
+			if not player.Character then return end
+			for _, d in ipairs(player.Character:GetDescendants()) do
+				if d:IsA("BasePart") then d.CanCollide = false end
+			end
+		end)
+	end
+end)
+
+addToggle(playerTab, "Float", false, function(on)
+	t2.value31 = on
+	if on then
+		local part = Instance.new("Part", workspace)
+		part.Size = Vector3.new(6, 1, 6)
+		part.Anchored = true
+		part.Transparency = 0.5
+		part.BrickColor = BrickColor.new("Really blue")
+		t2.value30 = part
+		task.spawn(function()
+			while t2.value31 and part.Parent do
+				local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+				if hrp then part.CFrame = hrp.CFrame * CFrame.new(0, -3.5, 0) end
+				task.wait()
+			end
+			if part.Parent then part:Destroy() end
+		end)
+	elseif t2.value30 then
+		t2.value30:Destroy()
+		t2.value30 = nil
+	end
+end)
+
+addButton(playerTab, "Reset", function()
+	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if hum then hum.Health = 0 end
+end)
+addButton(playerTab, "FPSBoost", function()
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") then d.Material = Enum.Material.SmoothPlastic end
+	end
+end)
+addButton(playerTab, "Freeze", function()
+	local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if hrp then hrp.Anchored = true end
+end)
+addButton(playerTab, "Unfreeze", function()
+	local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if hrp then hrp.Anchored = false end
+end)
+
+-- Settings: اللغة فقط (العربية و English)
+addSection(settingsTab, "LangSection")
+local function applyLanguage(langCode)
+	currentLang = (langCode == "EN") and "EN" or "AR"
+	for _, b in ipairs(i18nBindings) do
+		if b.obj and b.obj.Parent then
+			b.obj.Text = (b.prefix or "") .. tr(b.key)
+		end
+	end
+	for _, t in pairs(tabs) do
+		t.button.Text = `     {t.icon}   {tr(t.langKey)}`
+	end
+	notify(CONFIG.Title, tr("LangChanged"), 2)
+end
+
+addButton(settingsTab, "LangAR", function() applyLanguage("AR") end)
+addButton(settingsTab, "LangEN", function() applyLanguage("EN") end)
+
+selectTab("Info")
+task.spawn(playOpenAnimation)
